@@ -1,5 +1,37 @@
 {
 "meta": {
+"plan": [
+{
+"round": "1 \u00b7 Ian",
+"proposed": 50,
+"redundant": 8,
+"kept": 42,
+"gpu_h_all": 430,
+"gpu_h_kept": 328,
+"score4": 14,
+"score3": 15
+},
+{
+"round": "2 \u00b7 Jacob",
+"proposed": 47,
+"redundant": 0,
+"kept": 47,
+"gpu_h_all": 68,
+"gpu_h_kept": 68,
+"score4": 12,
+"score3": 8
+},
+{
+"round": "3 \u00b7 Gap-filling",
+"proposed": 120,
+"redundant": 0,
+"kept": 120,
+"gpu_h_all": 166,
+"gpu_h_kept": 166,
+"score4": 0,
+"score3": 2
+}
+],
 "groups": [
 "Animals",
 "Fungi",
@@ -53,7 +85,10 @@
 "note": "Aphelids are the closest relatives of true fungi (with Rozella and Microsporidia they form Opisthosporidia); none in DTOL+.",
 "caveat": "Short-read but contiguous: 290 contigs, contig N50 1.1 Mb.",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "2 \u00b7 Jacob",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -82,7 +117,10 @@
 "note": "Smut subphylum absent; complete genome.",
 "caveat": "ONT + Illumina.",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "2 \u00b7 Jacob",
+"family_key": "Ustilaginaceae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -111,7 +149,10 @@
 "note": "Zoosporic fungi; chromosome-level Bd.",
 "caveat": "ONT-only (exception needed).",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "2 \u00b7 Jacob",
+"family_key": "Rhizophydiales",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -140,7 +181,10 @@
 "note": "Earliest Pezizomycotina class (morels).",
 "caveat": "PacBio read type unresolved + Illumina.",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "2 \u00b7 Jacob",
+"family_key": "Morchellaceae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -169,7 +213,10 @@
 "note": "Second zoosporic phylum; chromosome-level.",
 "caveat": "PacBio read type unresolved.",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "2 \u00b7 Jacob",
+"family_key": "Physodermataceae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -198,7 +245,10 @@
 "note": "Whole zygomycete phylum absent.",
 "caveat": "Short-read, 395 contigs.",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "2 \u00b7 Jacob",
+"family_key": "Piptocephalidaceae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -227,7 +277,10 @@
 "note": "Arbuscular mycorrhizal fungi; 42 contigs.",
 "caveat": "ONT-only (exception needed).",
 "gpu_h": 0.6,
-"citation": ""
+"citation": "",
+"round": "2 \u00b7 Jacob",
+"family_key": "Glomeraceae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -256,7 +309,10 @@
 "note": "Rust/red-yeast subphylum absent; Rhodosporidiobolus is a complete HiFi genome (25 Mb).",
 "caveat": "Puccinia graminis (rust, 180 Mb, ONT) is the alternative.",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "2 \u00b7 Jacob",
+"family_key": "Sporidiobolaceae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -285,7 +341,10 @@
 "note": "Earliest-branching fungal lineage (Opisthosporidia); roots Fungi.",
 "caveat": "Use the 2013 PacBio + Illumina assembly (1,150 contigs, contig N50 49 kb), not the 2018 re-assembly GCA_003614725.1 (4,379 contigs, N50 6 kb).",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "2 \u00b7 Jacob",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -314,7 +373,10 @@
 "note": "The reference eukaryote genome; budding-yeast model.",
 "caveat": "Reference (Sanger era), complete.",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "2 \u00b7 Jacob",
+"family_key": "Saccharomycetaceae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -343,7 +405,10 @@
 "note": "Whole ascomycete subphylum absent; S. pombe reference.",
 "caveat": "Reference (Sanger), chromosome-level.",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "2 \u00b7 Jacob",
+"family_key": "Schizosaccharomycetaceae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -372,7 +437,10 @@
 "note": "Unicellular holozoan, sister to choanoflagellates + animals.",
 "caveat": "ONT-only: needs an exception to the ONT-only exclusion rule (complete, 18 chromosomes).",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "1 \u00b7 Ian",
+"family_key": "Capsasporidae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -401,7 +469,10 @@
 "note": "DTOL+ has one amoebozoan (Balamuthia, Discosea); Dictyostelium is the Evosea model, 40 contigs.",
 "caveat": "PacBio read type unresolved.",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "1 \u00b7 Ian",
+"family_key": "Dictyosteliaceae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -430,7 +501,10 @@
 "note": "2026 Revio complete genome (37 contigs).",
 "caveat": "",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "1 \u00b7 Ian",
+"family_key": "Endamoebidae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -459,7 +533,10 @@
 "note": "Tech says RSII but assembled with hifiasm; read type unclear.",
 "caveat": "",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "1 \u00b7 Ian",
+"family_key": "Acytosteliaceae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -488,7 +565,10 @@
 "note": "Third holozoan lineage (with choanos and filastereans); none in DTOL+.",
 "caveat": "Scaffold-level; ONT + Illumina. More contiguous than Sphaeroforma (contig N50 2.2 Mb vs 244 kb).",
 "gpu_h": 0.8,
-"citation": ""
+"citation": "",
+"round": "2 \u00b7 Jacob",
+"family_key": "Amoebidiaceae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -517,7 +597,10 @@
 "note": "Closest living relatives of animals; no choanoflagellate in DTOL+. C. flexa is the most contiguous choano assembly (PacBio, contig N50 454 kb); already downloaded locally.",
 "caveat": "Scaffold-level (not in Ian's chromosome-only list); best choano available. S. rosetta (GCA_033442325.1) is the model but short-read (3,090 contigs).",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "2 \u00b7 Jacob",
+"family_key": "Salpingoecidae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -546,7 +629,10 @@
 "note": "Holozoan lineage between Ichthyosporea and Filozoa (filastereans + choanos + animals); completes the unicellular relatives of animals.",
 "caveat": "Scaffold-level, 1,507 scaffolds; check read type/BUSCO.",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "2 \u00b7 Jacob",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -575,7 +661,10 @@
 "note": "Earliest-branching relative of fungi; roots the fungal side of Opisthokonta.",
 "caveat": "Short-read, 5,693 contigs: only genome for the lineage.",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "2 \u00b7 Jacob",
+"family_key": "Fonticulaceae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -604,7 +693,10 @@
 "note": "Only nucleariid genome (formerly Nuclearia sp. ATCC 50694). With Fonticula gives both Rotosphaerida branches, so the non-fungal side of Holomycota is not a single fast-evolving genome.",
 "caveat": "Short-read, 2,590 contigs (contig N50 26 kb, better than Fonticula's 8 kb).",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "2 \u00b7 Jacob",
+"family_key": "Rotosphaerida",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -633,7 +725,10 @@
 "note": "Sister of Opisthokonta; only apusomonad genome.",
 "caveat": "454/Sanger, 1,650 scaffolds: only genome for the lineage. Keep for placement; flag in QC.",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "2 \u00b7 Jacob",
+"family_key": "Apusomonadidae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -662,7 +757,10 @@
 "note": "Third amoebozoan phylum; with Balamuthia and Dictyostelium gives all three.",
 "caveat": "Scaffold-level; ONT + Illumina, 150 contigs.",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "2 \u00b7 Jacob",
+"family_key": "Vermamoebidae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -691,7 +789,10 @@
 "note": "2.37 Gb with 29k contigs; huge and repetitive. Hi-C/Bionano scaffolds.",
 "caveat": "",
 "gpu_h": 10.0,
-"citation": ""
+"citation": "",
+"round": "1 \u00b7 Ian",
+"family_key": "Euglenaceae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -720,7 +821,10 @@
 "note": "Photosynthetic euglenids absent (DTOL+ has only kinetoplastids/diplonemids). Eutreptiella is HiFi (Sanger ToL), far better than Euglena gracilis (CLR, 29k contigs).",
 "caveat": "2.3 Gb: largest protist here.",
 "gpu_h": 9.6,
-"citation": ""
+"citation": "",
+"round": "1 \u00b7 Ian",
+"family_key": "Eutreptiaceae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -749,7 +853,10 @@
 "note": "",
 "caveat": "",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "1 \u00b7 Ian",
+"family_key": "Naegleriidae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -778,7 +885,10 @@
 "note": "Most bacteria-like mitochondrial genome; key for rooting eukaryotes.",
 "caveat": "454, 211 contigs: only option.",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "2 \u00b7 Jacob",
+"family_key": "Andaluciidae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -807,7 +917,10 @@
 "note": "No Metamonada in DTOL+ at all. Giardia: 6 contigs on 5 chromosomes.",
 "caveat": "ONT-only (exception needed). Alternative Spironucleus is CLR.",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "1 \u00b7 Ian",
+"family_key": "Hexamitidae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -836,7 +949,10 @@
 "note": "Reassembly of the 2014 genome with PacBio.",
 "caveat": "",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "1 \u00b7 Ian",
+"family_key": "Hexamitidae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -865,7 +981,10 @@
 "note": "Second metamonad lineage; T. vaginalis is the reference parabasalid.",
 "caveat": "ONT + Illumina.",
 "gpu_h": 0.7,
-"citation": ""
+"citation": "",
+"round": "1 \u00b7 Ian",
+"family_key": "Trichomonadidae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -894,7 +1013,10 @@
 "note": "ONT + Hi-C, 5 chromosomes.",
 "caveat": "",
 "gpu_h": 0.6,
-"citation": ""
+"citation": "",
+"round": "1 \u00b7 Ian",
+"family_key": "Tritrichomonadidae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -923,7 +1045,10 @@
 "note": "Deep metamonad lineage; best metamonad assembly anywhere (76 contigs, contig N50 12.8 Mb).",
 "caveat": "Contig-level; ONT + Illumina.",
 "gpu_h": 1.1,
-"citation": ""
+"citation": "",
+"round": "2 \u00b7 Jacob",
+"family_key": "Anaeramoebidae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -952,7 +1077,10 @@
 "note": "Deep metamonad branch (sister to Fornicata+Parabasalia region); none otherwise.",
 "caveat": "Scaffold-level, 1,083 scaffolds.",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "2 \u00b7 Jacob",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -981,7 +1109,10 @@
 "note": "Third metamonad lineage; Monocercomonoides is the eukaryote that lost its mitochondrion entirely.",
 "caveat": "Contig-level; ONT + Illumina, 101 contigs.",
 "gpu_h": 0.3,
-"citation": ""
+"citation": "",
+"round": "2 \u00b7 Jacob",
+"family_key": "Polymastigidae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -1010,7 +1141,10 @@
 "note": "Heterotrophic stramenopile branch (bicosoecids) absent; DTOL+ stramenopiles are all ochrophytes/oomycetes.",
 "caveat": "PacBio + Arima (Sanger ToL, likely HiFi). Chromosome-level.",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "1 \u00b7 Ian",
+"family_key": "Bicosoecida",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -1039,7 +1173,10 @@
 "note": "Only good eustigmatophyte (Nannochloropsis); ochrophyte class absent from DTOL+.",
 "caveat": "PacBio CLR; chromosome-level, 68 contigs.",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "1 \u00b7 Ian",
+"family_key": "Monodopsidaceae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -1068,7 +1205,10 @@
 "note": "Complete: 6 chromosomes. You already have Pelagomonas sp. RCC986 and Veerella (also a pelagophyte).",
 "caveat": "",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "1 \u00b7 Ian",
+"family_key": "Pelagomonadaceae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -1097,7 +1237,10 @@
 "note": "No Rhizaria in DTOL+. Complete genome, 20 chromosomes.",
 "caveat": "PacBio read type unresolved + ONT.",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "1 \u00b7 Ian",
+"family_key": "Plasmodiophoridae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -1126,7 +1269,10 @@
 "note": "Chlorarachniophyte with secondary green plastid; second Cercozoa lineage.",
 "caveat": "Use this NUCLEAR assembly (91 Mb, 3,736 contigs). GCA_000002455.1 ('chromosome', 3 contigs) is only the 373 kb nucleomorph.",
 "gpu_h": 0.4,
-"citation": ""
+"citation": "",
+"round": "2 \u00b7 Jacob",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -1155,7 +1301,10 @@
 "note": "Second rhizarian phylum; 14 contigs, contig N50 5.8 Mb.",
 "caveat": "Contig-level; PacBio Sequel CLR. Unnamed species.",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "2 \u00b7 Jacob",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -1184,7 +1333,10 @@
 "note": "Photosynthetic sister of Apicomplexa; anchors the apicomplexans that currently attract long branches.",
 "caveat": "No tech recorded; 10,424 contigs. Only good chromerid option.",
 "gpu_h": 0.8,
-"citation": ""
+"citation": "",
+"round": "2 \u00b7 Jacob",
+"family_key": "Chromeraceae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -1213,7 +1365,10 @@
 "note": "Sister group of dinoflagellates; 45 scaffolds.",
 "caveat": "PacBio CLR (RSII) + Illumina.",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "2 \u00b7 Jacob",
+"family_key": "Perkinsidae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -1242,7 +1397,10 @@
 "note": "Chromosome-scale but contig N50 117 kb (CLR).",
 "caveat": "",
 "gpu_h": 0.4,
-"citation": ""
+"citation": "",
+"round": "1 \u00b7 Ian",
+"family_key": "Isochrysidaceae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -1271,7 +1429,10 @@
 "note": "Whole supergroup absent.",
 "caveat": "Scaffold-level; PacBio + Hi-C (Sanger ToL style, likely HiFi). Rhodomonas lacustris is more contiguous but ONT-only.",
 "gpu_h": 0.9,
-"citation": ""
+"citation": "",
+"round": "2 \u00b7 Jacob",
+"family_key": "Cryptomonadaceae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -1300,7 +1461,10 @@
 "note": "Candidate lineage near the eukaryotic root; whole supergroup otherwise absent.",
 "caveat": "WARNING: 4 Mb total, short-read; probably incomplete. BUSCO decides whether it stays.",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "2 \u00b7 Jacob",
+"family_key": "Malawimonadidae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -1329,7 +1493,10 @@
 "note": "Whole supergroup absent; Mantamonas is the only CRuMs genome, 78 contigs.",
 "caveat": "Contig-level; PacBio CLR (RSII).",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "2 \u00b7 Jacob",
+"family_key": "Mantamonadidae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -1358,7 +1525,10 @@
 "note": "Complete 20-chromosome assembly. NCBI files Cyanidiales under Bangiophyceae.",
 "caveat": "",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "1 \u00b7 Ian",
+"family_key": "Cyanidiaceae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -1387,7 +1557,10 @@
 "note": "ONT + Hi-C; 5 chromosomes, contig N50 129 kb.",
 "caveat": "",
 "gpu_h": 0.6,
-"citation": ""
+"citation": "",
+"round": "1 \u00b7 Ian",
+"family_key": "Bangiaceae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -1416,7 +1589,10 @@
 "note": "DTOL+ reds are Florideophyceae + one Cyanidiales; Bangiales (nori) is the other major class.",
 "caveat": "PacBio CLR; 256 contigs, contig N50 650 kb (better than Porphyra dioica, ONT, 129 kb).",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "1 \u00b7 Ian",
+"family_key": "Bangiaceae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -1445,7 +1621,10 @@
 "note": "One of the three Archaeplastida lineages; none in DTOL+.",
 "caveat": "Contig-level; PacBio CLR (RSII), 704 contigs.",
 "gpu_h": 0.4,
-"citation": ""
+"citation": "",
+"round": "2 \u00b7 Jacob",
+"family_key": "Cyanophoraceae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -1474,7 +1653,10 @@
 "note": "Proteorhodophytina: a whole red-algal subphylum absent; 17 contigs.",
 "caveat": "Contig-level; ONT-only (exception needed).",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "2 \u00b7 Jacob",
+"family_key": "Stylonemataceae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -1503,7 +1685,10 @@
 "note": "No Ulvophyceae in DTOL+; Caulerpa is HiFi, chromosome-level.",
 "caveat": "PacBio + Arima (likely HiFi). Ulva prolifera (CLR) is the alternative.",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "1 \u00b7 Ian",
+"family_key": "Caulerpaceae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -1532,7 +1717,10 @@
 "note": "",
 "caveat": "",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "1 \u00b7 Ian",
+"family_key": "Chlorellaceae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -1561,7 +1749,10 @@
 "note": "Early-diverging chlorophyte class, sister to core chlorophytes.",
 "caveat": "PacBio + Arima (likely HiFi).",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "1 \u00b7 Ian",
+"family_key": "Marsupiomonadaceae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -1590,7 +1781,10 @@
 "note": "",
 "caveat": "",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "1 \u00b7 Ian",
+"family_key": "Ulvaceae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -1619,7 +1813,10 @@
 "note": "Our chromosome-level Draparnaldia erecta (33 chromosomes, 392 Mb), released with our paper; NCBI placeholder GCA_964274485.1 has 2,878 contigs.",
 "caveat": "Not public yet; QC from our own assembly.",
 "gpu_h": 0.8,
-"citation": ""
+"citation": "",
+"round": "2 \u00b7 Jacob",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -1648,7 +1845,10 @@
 "note": "Third Viridiplantae lineage, sister to Chlorophyta + Streptophyta.",
 "caveat": "Short-read, 3,324 contigs: only option.",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "2 \u00b7 Jacob",
+"family_key": "Prasinococcaceae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -1677,7 +1877,10 @@
 "note": "Sister group of land plants: the single most important algal sample.",
 "caveat": "ONT + Illumina; chromosome-level but contig N50 32 kb (5,543 contigs).",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "1 \u00b7 Ian",
+"family_key": "Zygnemataceae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -1706,7 +1909,10 @@
 "note": "Stoneworts; morphologically complex streptophyte algae.",
 "caveat": "Short-read, 208k contigs, contig N50 12 kb: only option. Likely poor BUSCO; keep only if BUSCO >= 70%.",
 "gpu_h": 3.7,
-"citation": ""
+"citation": "",
+"round": "2 \u00b7 Jacob",
+"family_key": "Characeae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -1735,7 +1941,10 @@
 "note": "Next streptophyte grade; only genome.",
 "caveat": "454 + Illumina, 3,729 contigs: only option.",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "2 \u00b7 Jacob",
+"family_key": "Klebsormidiaceae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -1764,7 +1973,10 @@
 "note": "No streptophyte alga in DTOL+ at all. Mesostigma + Chlorokybus are the earliest streptophytes.",
 "caveat": "Scaffold-level; PacBio CLR (RSII) + Illumina + Bionano.",
 "gpu_h": 0.9,
-"citation": ""
+"citation": "",
+"round": "2 \u00b7 Jacob",
+"family_key": "Mesostigmataceae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -1793,7 +2005,10 @@
 "note": "One of the three bryophyte lineages; none in DTOL+.",
 "caveat": "Scaffold-level; ONT, contig N50 797 kb.",
 "gpu_h": 0.3,
-"citation": ""
+"citation": "",
+"round": "2 \u00b7 Jacob",
+"family_key": "Anthocerotaceae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -1822,7 +2037,10 @@
 "note": "Your tier A. JGI v3.1. Huperzia asiatica (same paper) is not in NCBI.",
 "caveat": "",
 "gpu_h": 3.7,
-"citation": ""
+"citation": "",
+"round": "1 \u00b7 Ian",
+"family_key": "Lycopodiaceae",
+"redundant": "Lycopodiaceae: DTOL+ already has Diphasiastrum alpinum (same genus) (saves 4 GPU-h)"
 },
 {
 "set": "candidate",
@@ -1851,7 +2069,10 @@
 "note": "Genome size: Large (homosporous)",
 "caveat": "Download: No login. File huperzia.asiatica.genome.fa.gz, 2,375,262,190 bytes, md5 548d6b8059c1869b0b47d81064d1bbab (checked with the figshare API; not downloaded). Landing page: https://doi.org/10.6084/m9.figshare.23300270.v1; project page: https://figshare.com/projects/Huperzia_asiatica_genome/169145. Annotation is in separate figshare articles: gff 23299679, pep 23299682, cds 23299685. The lead was wrong about JGI/Phytozome: in this paper Phytozome hosts only Diphasiastrum complanatum v3.1. Raw reads are at CNCB-NGDC GSA, BioProject PRJCA013778 (CRA009247 PacBio, CRA009235 WGS, CRA009223 Hi-C, CRA009204 RNA). That BioProject lists no GWH assembly.; Metrics from Dataset S1 (contig/scaffold/chromosome stats, gene number, genome-size estimate); Dataset S4 (BUSCO, genome mode); Dataset S9 and SI Appendix Methods (sequencing yields and coverage); main-text Results (7.94 Gb, N50 57.02 Mb, 138 + 2,191). Supplements were downloaded from Europe PMC (PMC10823260).; (1) The BUSCO fields are for the genome assembly (Dataset S4: C 69.8%). The 90.4% in the main text is the annotated proteome (C 90.4, S 27.1, D 63.3, F 7.1, M 2.5). Per subgenome, genome mode: subA C 51.5%, subB C 52.3%. (2) In Dataset S1, total contig size (8.00 Gb) is larger than total scaffold size (7.94 Gb); both are recorded as reported. Pseudochromosomes total 7.83 Gb (98.56% anchored). (3) The SI Fig. S2 legend seems to swap the two species' k-mer sizes ('H. asiatica 1.46 Gb and D. complanatum 7.88 Gb (1.97 Gb x 4)'). The genome-size estimate here uses the main text and Dataset S1 (~7.8 Gb). (4) The assembly is one haploid-level sequence set with both homoeologous subgenomes separated (69 + 69 chromosomes); homologous haplotypes are collapsed. (5) n_scaffolds 2,329 (Dataset S1) = 138 chromosomes + 2,191 unanchored. (6) I did not download the 2.4 GB FASTA, so the sequence count and length are not independently verified.",
 "gpu_h": 16.7,
-"citation": "Li C, Wickell D, Kuo L-Y, Chen X, Nie B, et al. 2024. PNAS 121(4):e2312607121 doi:10.1073/pnas.2312607121"
+"citation": "Li C, Wickell D, Kuo L-Y, Chen X, Nie B, et al. 2024. PNAS 121(4):e2312607121 doi:10.1073/pnas.2312607121",
+"round": "1 \u00b7 Ian",
+"family_key": "Lycopodiaceae",
+"redundant": "Lycopodiaceae: DTOL+ already has Diphasiastrum alpinum (different genus: check) (saves 17 GPU-h)"
 },
 {
 "set": "candidate",
@@ -1880,7 +2101,10 @@
 "note": "",
 "caveat": "Download: No login. On GigaDB the assembly is split into two files. Concatenate both to get the full assembly. (a) https://s3.ap-northeast-1.wasabisys.com/gigadb-datasets/live/pub/10.5524/102001_103000/102447/Genomic_assembly_information/01.subgenome_assemblies/Isoetes_sinensis_SubgenomeA.fasta.gz (309,332,507 bytes; Chr_A01-A11 + 3,719 unplaced scaffolds; 1,183,586,531 bp). (b) .../Isoetes_sinensis_SubgenomeB.fasta.gz (251,883,243 bytes; Chr_B01-B11 only; 948,170,157 bp). I streamed both files: 3,741 sequences totalling 2,131,756,688 bp, which matches Table 1 exactly. Annotation: gene.gff3.gz, cds/pep fasta in the same dataset. Some small GigaDB files (short_summary_all.txt, readme) returned AccessDenied. The CNGBdb CNA0072254 page is a JavaScript app, so I could not confirm its contents. Raw reads: NCBI SRA BioProject PRJNA787386 (SRR17422691 Illumina; SRR17422559-62 Hi-C; SRR17640823-26 PacBio). RNA: GEO GSE198197.; Metrics from Table 1 (total length, contig number, contig N50, scaffold N50, gene number); Results text (3,741 scaffolds, sequencing yields and coverage, k-mer estimate, 22 pseudochromosomes); Methods (hifiasm, ALLHiC, 90.10% anchored). BUSCO counts are my tally (unique BUSCO IDs per status) of the authors' whole-genome full_table_all.tsv in GigaDB 10.5524/102447 (BUSCO v5.4.5, viridiplantae_odb10): 46 S, 356 D, 18 F, 5 M of 425. The paper's Supp Table S5 could not be obtained.; (1) The paper's BUSCO figures conflict and give no lineage or breakdown: Results say 'BUSCO (96.5%)', Methods say '84.7% complete and 3.2% fragmented'. Neither matches the GigaDB whole-genome table (C 94.6%). GigaDB per-subgenome BUSCO (viridiplantae_odb10): A C91.6 [S79.1, D12.5] F5.4 M3.0; B C87.3 [S79.3, D8.0] F5.9 M6.8. (2) Contig N50 is 2,139,932 bp in Table 1 but 'up to 2,673 kb' in Methods; Table 1 is used here. (3) The assembly is a 22-pseudochromosome representation (2 subgenomes x 11) of a 2n = 44 tetraploid, so homologs within each subgenome are collapsed. The paper says k-mer and SubPhaser could not separate the subgenomes (Supp Fig S3), so the A/B labels rest on chromosome pairing and length, not proven ancestry. (4) Read type: the paper says SMRT HiFi and used hifiasm. The SRA runs are named '*.subreads', but their read counts and lengths (~1.6-2.0 M reads, ~13.5 kb mean, 21-27 Gb per cell) fit CCS/HiFi rather than raw subreads. (5) Supplementary Tables S1-S5 (sequencing and assembly stats, BUSCO) are cited but were not in the published supplementary zip, which holds only the figure/dataset docx files.",
 "gpu_h": 4.5,
-"citation": "Cui J, Zhu Y, Du H, Liu Z, Shen S, Wang T, Cui W, Zhang R, Jiang S, Wu Y, Gu X, Yu H, Liang Z. 2023. GigaScience 12:giad079 doi:10.1093/gigascience/giad079"
+"citation": "Cui J, Zhu Y, Du H, Liu Z, Shen S, Wang T, Cui W, Zhang R, Jiang S, Wu Y, Gu X, Yu H, Liang Z. 2023. GigaScience 12:giad079 doi:10.1093/gigascience/giad079",
+"round": "1 \u00b7 Ian",
+"family_key": "Isoetaceae",
+"redundant": "Isoetaceae: kept Isoetes taiwanensis (saves 4 GPU-h)"
 },
 {
 "set": "candidate",
@@ -1909,7 +2133,10 @@
 "note": "DTOL+ has only one lycophyte (Lycopodiales); 10 chromosomes in 32 contigs, 217 Mb.",
 "caveat": "PacBio CLR (RSII).",
 "gpu_h": 0.5,
-"citation": ""
+"citation": "",
+"round": "1 \u00b7 Ian",
+"family_key": "Selaginellaceae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -1938,7 +2165,10 @@
 "note": "Genome size: Small (~100\u2013200 Mb)",
 "caveat": "Download: No login. The paper's Data Availability points to https://www.depts.ttu.edu/igcast/Genomic/, which links to https://www.depts.ttu.edu/igcast/hplcData/ ('Vegetative desiccation tolerance'). I downloaded Ssello_HiC.fasta.gz (21.7 MB): 685 sequences, 72,147,376 bp, matching Fig 1b exactly. Same page: Ssello_annotation.gff3.gz, CDS/mRNA/protein fasta, GO associations. No INSDC/GWH/figshare assembly accession. Raw reads: NCBI BioProject PRJNA1126682 (PacBio SRR29490578; Hi-C SRR29490552; Illumina WGS SRR29490566, whose sample lacks organism metadata and is assigned by library name J_42 / H-42).; Metrics from Fig 1b table (total length 72,147,376; 685 sequences; scaffold N50 5,894,053, L50 6; largest 8,227,566; 17,406 genes); Method S1 Table M2, column m2 (pre-Hi-C contigs 1,118, contig N50 163,891); Supp Fig S3 (BUSCO viridiplantae bar labels S/D/F/M; C = S + D computed by me); Supp Fig S2 (findGSE). The paper is read from the NSF PAR accepted manuscript; supplements from Europe PMC (PMC11711927).; (1) Contig count and N50 are for the pre-scaffolding MaSuRCA+Pilon assembly (Table M2 'm2'), not contigs split back out of the final Hi-C assembly. (2) BUSCO comes from bar-chart labels in Supp Fig S3, labelled as genome-assembly completeness (viridiplantae_odb10). Fig 2a has separate annotation BUSCO, not recorded. Table M2 has a eukaryota_odb10 BUSCO for the pre-Hi-C assembly: C 92.5 [S 84.7, D 7.8] F 4.7 M 2.8. (3) Ploidy is not stated. The assembly is treated as haploid with 10 pseudochromosomes, but I left the field empty. (4) PacBio read type is not named in the paper ('PacBio (Sequel system)'). CLR is inferred from Sequel (not Sequel II), the error-correcting pipelines (Canu-corrected reads, MaSuRCA mega-reads) and the ~7.4 kb SRA mean read length. (5) The genome-size estimate is read from a small legend in Fig S2 and is not stated in the text. (6) Citation year: published online Dec 2024 in the 2025 volume 121 issue 1. (7) Hosted on a lab website only, so long-term availability is not guaranteed. I recommend mirroring it.",
 "gpu_h": 0.2,
-"citation": "Alejo-Jacuinde G, Ch\u00e1vez Montes RA, Gutierrez Reyes CD, Yong-Villalobos L, Simpson J, Herrera-Estrella L. 2025 (online 12 Dec 2024). The Plant Journal 121(1):e17169 doi:10.1111/tpj.17169"
+"citation": "Alejo-Jacuinde G, Ch\u00e1vez Montes RA, Gutierrez Reyes CD, Yong-Villalobos L, Simpson J, Herrera-Estrella L. 2025 (online 12 Dec 2024). The Plant Journal 121(1):e17169 doi:10.1111/tpj.17169",
+"round": "1 \u00b7 Ian",
+"family_key": "Selaginellaceae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -1967,7 +2197,10 @@
 "note": "Genome size: Small",
 "caveat": "Download: No login. Landing page: https://www.depts.ttu.edu/igcast/hplcData/ (linked from the paper's URL https://www.depts.ttu.edu/igcast/Genomic/). I downloaded Ssilve_phased_HiC.fasta.gz (21.9 MB): 646 sequences, 74,033,417 bp, matching Fig 1b exactly. Same page: Ssilve_annotation.gff3.gz, CDS/mRNA/protein fasta, GO associations. No INSDC/GWH/figshare assembly accession. Raw reads: NCBI BioProject PRJNA1126682 (Hi-C SRR29490551; Illumina WGS SRR29490555; PacBio SRR29490577, whose sample lacks organism metadata and is assigned by library name A_71 / I_71).; Metrics from Fig 1b table (total length 74,033,417; 646 sequences; scaffold N50 5,632,811, L50 6; largest 7,934,426; 19,063 genes); Method S1 Table M1, column m2 (pre-Hi-C primary contigs 641, contig N50 242,576); Supp Fig S3 (BUSCO viridiplantae S/D/F/M; C = S + D computed by me); Supp Fig S2 (findGSE). Supplements from Europe PMC (PMC11711927).; (1) This is a primary haploid assembly. MaSuRCA contigs were run through Purge Haplotigs because heterozygosity is higher (duplicated eukaryota BUSCO fell from 12.9% to 6.6%); the file is named 'phased_HiC'. (2) Contig count and N50 are for the pre-scaffolding m2 assembly (Table M1), not the final Hi-C assembly. (3) BUSCO comes from Supp Fig S3 bar labels (genome assembly, viridiplantae_odb10). Table M1 has a eukaryota_odb10 BUSCO for the pre-Hi-C assembly: C 94.5 [S 85.5, D 9.0] F 3.1 M 2.4. (4) The findGSE estimate (91.3 Mb) is well above the 74.0 Mb assembly. It is read from a small figure legend and not stated in the text. (5) Ploidy is not stated, so the field is empty. (6) PacBio CLR is inferred (Sequel instrument, correction-based pipelines, ~7.8 kb mean read length), not stated. (7) Hosted on a lab website only. I recommend mirroring it.",
 "gpu_h": 0.2,
-"citation": "Alejo-Jacuinde G, Ch\u00e1vez Montes RA, Gutierrez Reyes CD, Yong-Villalobos L, Simpson J, Herrera-Estrella L. 2025 (online 12 Dec 2024). The Plant Journal 121(1):e17169 doi:10.1111/tpj.17169"
+"citation": "Alejo-Jacuinde G, Ch\u00e1vez Montes RA, Gutierrez Reyes CD, Yong-Villalobos L, Simpson J, Herrera-Estrella L. 2025 (online 12 Dec 2024). The Plant Journal 121(1):e17169 doi:10.1111/tpj.17169",
+"round": "1 \u00b7 Ian",
+"family_key": "Selaginellaceae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -1996,7 +2229,10 @@
 "note": "Third lycophyte order (quillworts).",
 "caveat": "Scaffold-level; ONT + Illumina.",
 "gpu_h": 3.5,
-"citation": ""
+"citation": "",
+"round": "2 \u00b7 Jacob",
+"family_key": "Isoetaceae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -2025,7 +2261,10 @@
 "note": "DTOL+ has only Equisetum; Polypodiales is ~80% of fern species. Adiantum contig N50 16 Mb.",
 "caveat": "PacBio CLR. 4.8 Gb.",
 "gpu_h": 10.1,
-"citation": ""
+"citation": "",
+"round": "1 \u00b7 Ian",
+"family_key": "Pteridaceae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -2054,7 +2293,10 @@
 "note": "Genome size: 6.23 Gb (est.)",
 "caveat": "Download: No login. Single zip 'Alsophila spinulosa genome.zip' (1.75 GB) from figshare landing page https://doi.org/10.6084/m9.figshare.19075346; zip central directory (checked by HTTP range request) contains 'Alsophila spinulosa genome/Alsophila spinulosa_genome.fasta' (6,234,338,169 bytes uncompressed, i.e. unwrapped 69 pseudochromosomes only, matching Supp Table 2 total 6,234,337,617 bp) plus GeneModels.gff3, protein/CDS/cDNA/gene FASTA and functional annotation. NGDC GWH lookup by BioProject PRJCA006485 returns 0 assemblies; raw reads in NGDC GSA CRA005447 (PacBio), CRA005407 (Illumina), CRA005406 (Hi-C) per BioProject page, plus CRA005445/CRA005463/CRA005430 (resequencing, RNA-seq, WGBS/sRNA).; Metrics from Main text Results (6.27 Gb assembled, 6.23 Gb on 69 pseudochromosomes, contig N50 1.80 Mb, scaffold N50 92.48 Mb); Supp Table 1 (sequencing); Supp Table 2 (N50s, counts, total length); Supp Table 3 (BUSCO, assembly); Supp Table 5 (gene count); Extended Data Fig. 1a (GenomeScope k-mer estimate 6.23 Gb, het 0.28%); total_length_Mb is the 69-pseudochromosome total from Supp Table 2 (= figshare FASTA); main text gives 6.27 Gb total assembled incl. ~40 Mb unanchored, which are not in the figshare FASTA. n_contigs (7161) are 'contigs after scaffolding' within pseudochromosomes; pre-scaffolding contig count not reported. Ploidy not stated explicitly (Cyatheaceae base number x=69; text says recent polyploidy rare; variant calling treated samples as diploid). Main text quotes Illumina as 386 Gb/62x, which is only the 270-bp library in Supp Table 1 (total 783 Gb). Annotation BUSCO is much lower (C 72.1%, F 21.6%; Supp Table 3). genome_size_estimate is k-mer (GenomeScope), not flow cytometry.",
 "gpu_h": 13.1,
-"citation": "Huang X, Wang W, Gong T, Wickell D, et al. 2022 Nature Plants 8:500-512 (author correction Nat Plants 2024 10:344, authorship only) doi:10.1038/s41477-022-01146-6"
+"citation": "Huang X, Wang W, Gong T, Wickell D, et al. 2022 Nature Plants 8:500-512 (author correction Nat Plants 2024 10:344, authorship only) doi:10.1038/s41477-022-01146-6",
+"round": "1 \u00b7 Ian",
+"family_key": "Cyatheaceae",
+"redundant": "Cyatheaceae: kept Sphaeropteris brunoniana (saves 13 GPU-h)"
 },
 {
 "set": "candidate",
@@ -2083,7 +2325,10 @@
 "note": "Your tier A.",
 "caveat": "",
 "gpu_h": 18.1,
-"citation": ""
+"citation": "",
+"round": "1 \u00b7 Ian",
+"family_key": "Blechnaceae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -2112,7 +2357,10 @@
 "note": "Your tier A. Canu on Sequel CLR; 39 chromosomes, but contigs ~2 Mb and 10.8k gaps.",
 "caveat": "",
 "gpu_h": 15.7,
-"citation": ""
+"citation": "",
+"round": "1 \u00b7 Ian",
+"family_key": "Pteridaceae",
+"redundant": "Pteridaceae: kept Adiantum capillus-veneris (saves 16 GPU-h)"
 },
 {
 "set": "candidate",
@@ -2141,7 +2389,10 @@
 "note": "Your tier B. 2026 HiFi reassembly; supersedes GCA_041138505.1 (2024, Sequel).",
 "caveat": "",
 "gpu_h": 8.0,
-"citation": ""
+"citation": "",
+"round": "1 \u00b7 Ian",
+"family_key": "Cibotiaceae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -2170,7 +2421,10 @@
 "note": "Early-diverging leptosporangiate ferns; 1.9 Gb, contig N50 4.4 Mb.",
 "caveat": "PacBio read type unresolved.",
 "gpu_h": 4.0,
-"citation": ""
+"citation": "",
+"round": "1 \u00b7 Ian",
+"family_key": "Dipteridaceae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -2199,7 +2453,10 @@
 "note": "Not on your list. Second Equisetum (you have E. palustre); contig N50 8.7 Mb vs 0.7 Mb.",
 "caveat": "",
 "gpu_h": 23.3,
-"citation": ""
+"citation": "",
+"round": "1 \u00b7 Ian",
+"family_key": "Equisetaceae",
+"redundant": "Equisetaceae: DTOL+ already has Equisetum palustre (same genus) (saves 23 GPU-h)"
 },
 {
 "set": "candidate",
@@ -2228,7 +2485,10 @@
 "note": "",
 "caveat": "Download: Paper's Data Availability gives ORCAE only for assemblies+annotation. URL returned HTTP 404 on 2026-12-07 (site-wide ORCAE outage/move); listed as a 'Public Genomes' entry in a 2026-09-08 Wayback snapshot of the ORCAE homepage, so anonymous download is likely but unconfirmed; FASTA filename unknown. No GWH/NCBI assembly. Raw reads: SRA SRR32834416 (PacBio Sequel II HiFi, 195.95 Gb, Gdent0606HIFI) and SRR32769002 (Hi-C, Gdent0606HIC; runinfo shows 0 bases, maybe not loaded/public).; Metrics from Main text Results 'Genome Assemblies and Annotations' + Table S1 (genome features) and Supplementary Note 1, both in the Supplementary Figures/Notes PDF (University of Pretoria repository copy, repository.up.ac.za item 53c0ea01-...); Table S2 for repeats; Data Availability section. Table S1: size 6.25 Gb, 68 scaffolds, scaffold N50 93.33 Mb, 2,284 contigs, contig N50 7.57 Mb, anchor 99.65%, BUSCO C 98%, 40,140 genes; GC 41.59%; Total length only given to 2 decimals in Gb (6.25 Gb -> 6250 Mb). BUSCO: only 'Complete BUSCOs (%)' reported for the assembly (eukaryota_odb10); S/D/F/M not reported. BUSCO version given as v5.2.2 in main Methods but v5.4.3 in Supplementary Note 1. Table S1 'Number of scaffolds' equals the chromosome count, yet anchor rate <100%, so unplaced sequences presumably exist and are not counted; total scaffold count incl. unplaced not reported. Genome size was estimated by k-mer (GCE, k=17) for S. brunoniana and G. denticulata, but no estimated value is given in the paper or supplement. Repeat % in main text (lepifera 81.82, brunoniana 81.89, denticulata 87.08) does not match Table S2 column order (brunoniana 81.82, lepifera 87.08, denticulata 81.89). ORCAE: three genomes listed under 'Public Genomes' on the ORCAE homepage (Wayback snapshot 2026-09-08), but on 2026-12-07 every ORCAE /orcae/overview/<code> URL (also other species, e.g. Poptr, Azofi) returned HTTP 404, so the FASTA file name, direct link and login requirement could NOT be confirmed. No GWH or NCBI assembly record found.",
 "gpu_h": 13.1,
-"citation": "Wei Z, Chen H, Feng C, Xia Z, Van de Peer Y, Kang M, Wang J 2025 Molecular Biology and Evolution 42(10):msaf247 doi:10.1093/molbev/msaf247"
+"citation": "Wei Z, Chen H, Feng C, Xia Z, Van de Peer Y, Kang M, Wang J 2025 Molecular Biology and Evolution 42(10):msaf247 doi:10.1093/molbev/msaf247",
+"round": "1 \u00b7 Ian",
+"family_key": "Cyatheaceae",
+"redundant": "Cyatheaceae: kept Sphaeropteris brunoniana (saves 13 GPU-h)"
 },
 {
 "set": "candidate",
@@ -2257,7 +2517,10 @@
 "note": "Your tier A. ONT corrected with HERRO, then hifiasm; contig N50 17 Mb.",
 "caveat": "",
 "gpu_h": 10.0,
-"citation": ""
+"citation": "",
+"round": "1 \u00b7 Ian",
+"family_key": "Lygodiaceae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -2286,7 +2549,10 @@
 "note": "",
 "caveat": "Download: Paper's Data Availability gives ORCAE only for assemblies+annotation. URL returned HTTP 404 on 2026-12-07 (site-wide ORCAE outage/move); listed as a 'Public Genomes' entry in a 2026-09-08 Wayback snapshot, so anonymous download likely but unconfirmed; FASTA filename unknown. No GWH/NCBI assembly. Raw reads: SRA SRR32829570 (PacBio Sequel II HiFi, 79.44 Gb, Sbr0806HIFI) and SRR32745955 (Hi-C, Sbr0806HIC; runinfo shows 0 bases).; Metrics from Main text Results 'Genome Assemblies and Annotations' + Table S1 (genome features) and Supplementary Note 1, both in the Supplementary Figures/Notes PDF (University of Pretoria repository copy, repository.up.ac.za item 53c0ea01-...); Table S2 for repeats; Data Availability section. Table S1: size 2.54 Gb, 69 scaffolds, scaffold N50 38.74 Mb, 1,722 contigs, contig N50 6.09 Mb, anchor 99.22%, BUSCO C 97.2%, 39,097 genes; GC 40.70%; Total length only given to 2 decimals in Gb (2.54 Gb -> 2540 Mb). HiFi coverage (~31x) is my own division of 79.40 Gb raw by the 2.54 Gb assembly, not a paper number. BUSCO: only 'Complete BUSCOs (%)' reported for the assembly (eukaryota_odb10); S/D/F/M not reported. BUSCO version given as v5.2.2 in main Methods but v5.4.3 in Supplementary Note 1. Table S1 'Number of scaffolds' equals the chromosome count, yet anchor rate <100%, so unplaced sequences presumably exist and are not counted; total scaffold count incl. unplaced not reported. Genome size was estimated by k-mer (GCE, k=17) for S. brunoniana and G. denticulata, but no estimated value is given in the paper or supplement. Repeat % in main text (lepifera 81.82, brunoniana 81.89, denticulata 87.08) does not match Table S2 column order (brunoniana 81.82, lepifera 87.08, denticulata 81.89). ORCAE: three genomes listed under 'Public Genomes' on the ORCAE homepage (Wayback snapshot 2026-09-08), but on 2026-12-07 every ORCAE /orcae/overview/<code> URL (also other species, e.g. Poptr, Azofi) returned HTTP 404, so the FASTA file name, direct link and login requirement could NOT be confirmed. No GWH or NCBI assembly record found.",
 "gpu_h": 5.3,
-"citation": "Wei Z, Chen H, Feng C, Xia Z, Van de Peer Y, Kang M, Wang J 2025 Molecular Biology and Evolution 42(10):msaf247 doi:10.1093/molbev/msaf247"
+"citation": "Wei Z, Chen H, Feng C, Xia Z, Van de Peer Y, Kang M, Wang J 2025 Molecular Biology and Evolution 42(10):msaf247 doi:10.1093/molbev/msaf247",
+"round": "1 \u00b7 Ian",
+"family_key": "Cyatheaceae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -2315,7 +2581,10 @@
 "note": "",
 "caveat": "Download: Paper's Data Availability gives ORCAE only for assemblies+annotation. URL returned HTTP 404 on 2026-12-07 (site-wide ORCAE outage/move); listed as a 'Public Genomes' entry in a 2026-09-08 Wayback snapshot, so anonymous download likely but unconfirmed; FASTA filename unknown. No GWH/NCBI assembly. Only the Hi-C run is in PRJNA1234874 (SRR32803651, Slep0808HIC; runinfo shows 0 bases); the PacBio/Illumina data behind the original draft were shared by Y.H. Yan and are not in this BioProject; no separate published S. lepifera nuclear genome found.; Metrics from Main text Results 'Genome Assemblies and Annotations' + Table S1 (genome features) and Supplementary Note 1, both in the Supplementary Figures/Notes PDF (University of Pretoria repository copy, repository.up.ac.za item 53c0ea01-...); Table S2 for repeats; Data Availability section. Table S1: size 5.50 Gb, 69 scaffolds, scaffold N50 82.91 Mb, 3,005 contigs, contig N50 3.73 Mb, anchor 97.25%, BUSCO C 87.5%, 33,993 genes; GC 41.20%; Read type unresolved: main Results says all three assemblies combined PacBio HiFi + Illumina + Hi-C, but Methods/Supp Note say only S. brunoniana and G. denticulata HiFi reads were assembled with hifiasm and that 'an existing draft genome of S. lepifera was enhanced' with Hi-C; the draft's assembler and read type are not described. Sample for Hi-C (Shanghai) differs from the draft's source plant (Y.H. Yan's raw data), so Hi-C and contigs come from different individuals. Lowest BUSCO (87.5%) of the set. Total length 5.50 Gb -> 5500 Mb. BUSCO: only 'Complete BUSCOs (%)' reported for the assembly (eukaryota_odb10); S/D/F/M not reported. BUSCO version given as v5.2.2 in main Methods but v5.4.3 in Supplementary Note 1. Table S1 'Number of scaffolds' equals the chromosome count, yet anchor rate <100%, so unplaced sequences presumably exist and are not counted; total scaffold count incl. unplaced not reported. Genome size was estimated by k-mer (GCE, k=17) for S. brunoniana and G. denticulata, but no estimated value is given in the paper or supplement. Repeat % in main text (lepifera 81.82, brunoniana 81.89, denticulata 87.08) does not match Table S2 column order (brunoniana 81.82, lepifera 87.08, denticulata 81.89). ORCAE: three genomes listed under 'Public Genomes' on the ORCAE homepage (Wayback snapshot 2026-09-08), but on 2026-12-07 every ORCAE /orcae/overview/<code> URL (also other species, e.g. Poptr, Azofi) returned HTTP 404, so the FASTA file name, direct link and login requirement could NOT be confirmed. No GWH or NCBI assembly record found.",
 "gpu_h": 11.6,
-"citation": "Wei Z, Chen H, Feng C, Xia Z, Van de Peer Y, Kang M, Wang J 2025 Molecular Biology and Evolution 42(10):msaf247 doi:10.1093/molbev/msaf247"
+"citation": "Wei Z, Chen H, Feng C, Xia Z, Van de Peer Y, Kang M, Wang J 2025 Molecular Biology and Evolution 42(10):msaf247 doi:10.1093/molbev/msaf247",
+"round": "1 \u00b7 Ian",
+"family_key": "Cyatheaceae",
+"redundant": "Cyatheaceae: kept Sphaeropteris brunoniana (saves 12 GPU-h)"
 },
 {
 "set": "candidate",
@@ -2344,7 +2613,10 @@
 "note": "Water ferns; the smallest fern genomes (523 Mb), so a cheap second fern clade.",
 "caveat": "Scaffold-level; PacBio CLR + Illumina.",
 "gpu_h": 1.1,
-"citation": ""
+"citation": "",
+"round": "2 \u00b7 Jacob",
+"family_key": "Salviniaceae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -2373,7 +2645,10 @@
 "note": "Pines/firs: the largest conifer family. Abies koreana is HiFi (Revio), chromosome-level.",
 "caveat": "15.8 Gb. Cheaper alternative: Larix occidentalis GCA_054347415.1 (11.9 Gb, contig N50 146 Mb, contig-level).",
 "gpu_h": 33.1,
-"citation": ""
+"citation": "",
+"round": "1 \u00b7 Ian",
+"family_key": "Pinaceae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -2402,7 +2677,10 @@
 "note": "Cupressophytes; Cryptomeria is the smallest HiFi chromosome-level option (9.0 Gb).",
 "caveat": "Taxus wallichiana (near-T2T, Taxaceae) is the alternative if Taxaceae is wanted too.",
 "gpu_h": 19.0,
-"citation": ""
+"citation": "",
+"round": "1 \u00b7 Ian",
+"family_key": "Cupressaceae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -2431,7 +2709,10 @@
 "note": "Your tier A. 2023 INRAe assembly; contig N50 27 Mb, 18 scaffolds. Check whether the 2026 preprint has a newer version.",
 "caveat": "",
 "gpu_h": 21.0,
-"citation": ""
+"citation": "",
+"round": "1 \u00b7 Ian",
+"family_key": "Cupressaceae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -2460,7 +2741,10 @@
 "note": "No gymnosperm in DTOL+ at all; cycads are sister to Ginkgo.",
 "caveat": "ONT-only (exception needed). 10.5 Gb.",
 "gpu_h": 22.0,
-"citation": ""
+"citation": "",
+"round": "1 \u00b7 Ian",
+"family_key": "Cycadaceae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -2489,7 +2773,10 @@
 "note": "",
 "caveat": "Download: No login needed (HTTP 206 range request tested; 2.92 GB gz). GWH landing page: https://ngdc.cncb.ac.cn/gwh/Assembly/18742/show (assembly name Gbi_Chr, BioProject PRJCA001755, BioSample SAMC108288, released 2021-06-04). Same sequences (GWHBAVD headers) also on lab site without login: https://ginkgo.zju.edu.cn/ftp/Genome/version-2021/genome/Ginkgo_biloba.dna.genome.0.v2.fa.gz (2.92 GB) plus per-chromosome files. Paper's Data Availability gives only PRJCA001755 + GSA CRA002032 (PacBio)/CRA002041 (Hi-C); the GWH accession is not cited in the paper. Annotation also on figshare (https://figshare.com/articles/dataset/annotation_of_Ginkgo_biloba/14759223, per the BioProject description). NOT in NCBI/INSDC: NCBI Assembly has only GCA_024626585.1/.2 (Iridian Genomes, WGS JANKJI, PRJNA859140) and the only Ginkgo WGS master record is JANKJI000000000.; Metrics from Supplementary Table 2 (contig/scaffold totals, counts, N50s; contig total 9874.83 Mb, scaffold total 9877.07 Mb; contig N50 1.58 Mb); Supplementary Table 1 (sequencing data); gene count from abstract and Supplementary Table 8 (EVM 27,832); ploidy 'diploid' from the ginkgo.zju.edu.cn project page G0002, not the paper; Main text is paywalled; I read only the abstract, Data Availability, and the free Supplementary Information. No BUSCO numbers are in the free material (Extended Data Fig. 2 is a BUSCO bar chart of gene sets without values), so BUSCO is left empty. The genome-size estimate is shown only as a k-mer plot (Supplementary Fig. 1), with no value in text I could access. contig_N50_kb is 1.58 Mb rounded as given. The GWH-released sequence set does not exactly match the paper's Supp. Table 2: GWH reports 242,858 sequences, 9,876.72 Mb, longest 1,185.86 Mb (chr1), N50 754.57 Mb, versus the paper's 239,356 scaffolds, longest 1,045.16 Mb, N50 775.01 Mb. The GWH/lab-site files may be a post-publication revision (lab-site files are labelled 'v2'), so check before treating the paper's stats as describing the downloadable FASTA. The GWH annotation has 27,836 loci (22,152 protein + 5,684 pseudogene), not 27,832.",
 "gpu_h": 20.7,
-"citation": "Liu H, Wang X, Wang G, Cui P, et al. 2021 Nature Plants 7:748-756 doi:10.1038/s41477-021-00933-x"
+"citation": "Liu H, Wang X, Wang G, Cui P, et al. 2021 Nature Plants 7:748-756 doi:10.1038/s41477-021-00933-x",
+"round": "1 \u00b7 Ian",
+"family_key": "Ginkgoales",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -2518,7 +2805,10 @@
 "note": "",
 "caveat": "Download: No login. The assembly is split by chromosome into xz files: chr01.fasta.xz ... chr12.fasta.xz plus chrUn.fasta.xz, about 4.5 GB in total (e.g. chr01 = https://ndownloader.figshare.com/files/70762692). Concatenate after download. I confirmed chrUn.fasta.xz decompresses to FASTA. Annotation: final.gene.mRNA.gff3.gz, final.gene.mRNA.longest.gff3.gz, final.gene.pep.faa.gz, final.gene.cds.fa.gz; TE annotation: genome.fasta.rmout.gff3.gz. No licence is set on the figshare record. Use wget or a browser; curl got a 403 on figshare ndownloader in testing. The NGDC BioProject PRJCA014196 page says 'not released'. The assembly is not in GWH or NCBI as far as I could find.; Metrics from bioRxiv v1 Table 1 (Summary of genome assembly and annotation) and Technical Validation text. Contig N50 of 915.4 Mb is from the text; Table 1 rounds it to 915 Mb. v2 cites the same values from Supplementary Table 2, which is not in the posted v2 supplement.; No peer-reviewed journal version found (bioRxiv publication API, Crossref, Europe PMC and web search, 2026-12-07). The preprint was retitled in v2 (posted 2026-05-11) and now focuses on population genomics; the assembly numbers are unchanged. Total length is Table 1's 29.2 Gb; the 12 chromosomes in Table 2 sum to 29,173 Mb, and chromosome anchoring is 99.97%. Scaffold N50 is 2.48 Gb in Table 1 and 2.5 Gb in the abstract. miniBUSCO reports only C/S/D, so F and M are blank. Annotation BUSCO is C 94.9 [S 87.4, D 7.5]. QV 51.8 and k-mer completeness 99.7% (Merqury). I did not checksum or measure the downloaded FASTA against the paper's numbers.",
 "gpu_h": 61.3,
-"citation": "Zhang R-G, Zhao W, Liu H, ... Riesberg L, Ma Y-P (2026) bioRxiv 2024.08.07.607108 v2 ('Purifying selection purges harmful variants in the rarest pine'); v1 (2024): Zhang R-G, Liu H, Shu H, ... Ma Y-P, 'Nearly complete genome assembly of a critically endangered pine illuminates evolution and conservation of conifers' doi:10.1101/2024.08.07.607108"
+"citation": "Zhang R-G, Zhao W, Liu H, ... Riesberg L, Ma Y-P (2026) bioRxiv 2024.08.07.607108 v2 ('Purifying selection purges harmful variants in the rarest pine'); v1 (2024): Zhang R-G, Liu H, Shu H, ... Ma Y-P, 'Nearly complete genome assembly of a critically endangered pine illuminates evolution and conservation of conifers' doi:10.1101/2024.08.07.607108",
+"round": "1 \u00b7 Ian",
+"family_key": "Pinaceae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -2547,7 +2837,10 @@
 "note": "Your tier B. Contig N50 66 Mb.",
 "caveat": "",
 "gpu_h": 32.8,
-"citation": ""
+"citation": "",
+"round": "1 \u00b7 Ian",
+"family_key": "Taxaceae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -2576,7 +2869,10 @@
 "note": "Your tier A. Contig N50 212 Mb (ONT ultra-long + Revio); near-T2T. Use over var. yunnanensis GCA_018340775.1 (Illumina).",
 "caveat": "",
 "gpu_h": 21.6,
-"citation": ""
+"citation": "",
+"round": "1 \u00b7 Ian",
+"family_key": "Taxaceae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -2605,7 +2901,10 @@
 "note": "",
 "caveat": "Download: CNGB FTP over HTTPS needs no login (HTTP 206 range request tested; 1,554,904,172 bytes; md5 5aeada3f7944f1106f7e2ab0fda4292f in the .md5 file alongside; headers are >Chr01...). The identical file (same byte size) is W.mirabilis.final.fasta.gz on Dryad https://datadryad.org/dataset/doi:10.5061/dryad.ht76hdrdr (CC0, published 2021-06-18), but programmatic Dryad downloads returned 401/403 (the API needs a bearer token), so browser download is likely required there. Annotation: W.mirabilis.final.new.gff/.pep/.cds (the 'new' files) in both places. CNA0022760 is a CNGB assembly accession, not INSDC. Not in NCBI/GenBank: PRJNA680422 links only to 216 SRA runs (135 ONT WGS, 20 Illumina WGS, 16 Hi-C, 24 RNA-seq, 15 bisulfite, 6 miRNA), with no assembly or WGS record. NCBI Assembly for Welwitschia has only GCA_051453625.1 (Iridian Genomes, WGS JBOZIK, PRJNA1255494).; Metrics from Supplementary Table 1 (contigs 15,330 / 6,865,481,713 bp / N50 1,481,633 bp; scaffolds 7,156 / 6,866,294,267 bp / N50 295,495,320 bp; chromosome total 6,430,884,056 bp = 93.65%; BUSCO 83.47%; 26,990 genes); Supplementary Table 7 (sequencing depth); main text Results and Methods; The BUSCO value (83.47%) was computed on protein sequences (annotation mode; Supp. Table 1 footnote). It is not a genome-mode BUSCO; lineage, S/D/F/M are not reported (Supp. Fig. 2c is a chart only). Ploidy is not stated in the paper, so I left it empty. The main text says 'optical and HiC maps' were produced for both species, but Supp. Table 7 lists optical (BioNano) and 10x data only for Gnetum, so Welwitschia appears to be ONT + Illumina + Hi-C only. A more contiguous, independently published assembly exists: Han Y, Zhang W, Zhou B, Zeng P, Tian Z, Cai J. 2022 Molecular Ecology Resources 22(1):391-403, doi 10.1111/1755-0998.13475, 'Chromosome-level genome assembly of Welwitschia mirabilis, a unique Namib Desert species'. Its abstract reports 6.30 Gb, contig N50 27.50 Mb and 39,019 genes. GWH accession GWHBAZE00000000 (assembly 'wm2020', BioProject PRJCA004995; ONT 135x, NextDenovo; 290 sequences; N50 269.77 Mb) at https://download.cncb.ac.cn/gwh/Plants/Welwitschia_mirabilis_wm2020_GWHBAZE00000000/GWHBAZE00000000.genome.fasta.gz. I did not read the Han paper itself (Wiley returned 403), and my download test of that file failed on a connection error, so check those numbers. The 2025 NCBI GCA_051453625.1 (Iridian Genomes) has contig N50 6.8 kb and no paper. Sun et al. 2026 Cell Reports 45:116836 is a 130-individual resequencing study, not a new assembly.",
 "gpu_h": 14.4,
-"citation": "Wan T, Liu Z, Leitch IJ, Xin H, et al. 2021 Nature Communications 12:4247 doi:10.1038/s41467-021-24528-4"
+"citation": "Wan T, Liu Z, Leitch IJ, Xin H, et al. 2021 Nature Communications 12:4247 doi:10.1038/s41467-021-24528-4",
+"round": "1 \u00b7 Ian",
+"family_key": "Welwitschiaceae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -2634,7 +2933,10 @@
 "note": "Gnetophytes: third non-conifer gymnosperm lineage.",
 "caveat": "Short-read, 144k contigs. Check for the chromosome-level Gnetum/Welwitschia assemblies outside NCBI before using this.",
 "gpu_h": 4.5,
-"citation": ""
+"citation": "",
+"round": "2 \u00b7 Jacob",
+"family_key": "Gnetaceae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -2663,7 +2965,10 @@
 "note": "Other half of the cupressophytes (Podocarpaceae); smallest conifer genome on any list (4.3 Gb).",
 "caveat": "Scaffold-level; PacBio read type unresolved.",
 "gpu_h": 9.1,
-"citation": ""
+"citation": "",
+"round": "2 \u00b7 Jacob",
+"family_key": "Podocarpaceae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -2692,7 +2997,10 @@
 "note": "Wollemi pine (Stevenson et al. bioRxiv 2023.08.24.554647); Araucariales, one of the main conifer lineages (Conifers II).",
 "caveat": "ONT PromethION 36x + Illumina polishing (Flye); contig-level (17,275 contigs, contig N50 8.8 Mb, 11.6 Gb), no Hi-C, QV 31. Paper BUSCO (embryophyta, genome) C 90.0 / D 5.1. RefSeq GCF_028583015.1 has an NCBI annotation.; Download: No login. File GCA_028583015.1_Wnob1.0_genomic.fna.gz, 3.57 GB (the HTTP header check returned 200). Assembly name Wnob1.0, submitted by CSHL, released 2023-02-10, NCBI 'reference genome'. Paired GCF_028583015.1 differs only in dropping 14 unlocalized mitochondrial scaffolds and the plastid; use the GCF if you want the NCBI RefSeq gene annotation. The preprint's Data availability wrongly says 'deposited in GEO under accession number PRJNA564454'; it is a BioProject.; Metrics from Supplementary Table S1.1 (assembly stats) and S1.4 (BUSCO counts) in media-2.xlsx, plus Results text. BUSCO percentages are my calculations from the S1.4 counts (1453 C / 1370 S / 83 D / 97 F / 64 M of 1614).; No journal version found (bioRxiv publication API, Crossref, Europe PMC and web search, 2026-12-07); preprint v1 only. Inconsistencies: S1.1 gives 11.60 Gbp and 17,294 contigs, S1.2 gives 11,560 Mbp, and NCBI GCA_028583015.1 has 11,594.4 Mb in 17,275 contigs, so the deposited version differs slightly. Gene count is 37,485 in the text and 37,283 in S1.1/S1.4; I used the text value. Contig-level only: no Hi-C and no chromosome scaffolding, so n_chromosomes, n_scaffolds and scaffold N50 are blank (NCBI lists scaffold N50 = contig N50). QV is only 31 (Merqury). Annotation BUSCO is 93% (1500 C / 1415 S / 85 D / 35 F / 79 M).",
 "gpu_h": 24.3,
-"citation": "Stevenson DWm, Ramakrishnan S, ... Schatz MC, McCombie WR, Martienssen RA (2023) bioRxiv 2023.08.24.554647 'The genome of the Wollemi pine, a critically endangered \"living fossil\" unchanged since the Cretaceous, reveals extensive ancient transposon activity' doi:10.1101/2023.08.24.554647"
+"citation": "Stevenson DWm, Ramakrishnan S, ... Schatz MC, McCombie WR, Martienssen RA (2023) bioRxiv 2023.08.24.554647 'The genome of the Wollemi pine, a critically endangered \"living fossil\" unchanged since the Cretaceous, reveals extensive ancient transposon activity' doi:10.1101/2023.08.24.554647",
+"round": "2 \u00b7 Jacob",
+"family_key": "Araucariaceae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -2721,7 +3029,10 @@
 "note": "Sister to all other monocots; complete genome.",
 "caveat": "ONT-based.",
 "gpu_h": 0.8,
-"citation": ""
+"citation": "",
+"round": "2 \u00b7 Jacob",
+"family_key": "Acoraceae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -2750,7 +3061,10 @@
 "note": "Sister to all other flowering plants.",
 "caveat": "",
 "gpu_h": 1.5,
-"citation": ""
+"citation": "",
+"round": "2 \u00b7 Jacob",
+"family_key": "Amborellaceae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -2779,7 +3093,10 @@
 "note": "No magnoliid in DTOL+; Aristolochia is small (258 Mb) and lacks a recent WGD.",
 "caveat": "ONT-only (exception needed).",
 "gpu_h": 0.5,
-"citation": ""
+"citation": "",
+"round": "2 \u00b7 Jacob",
+"family_key": "Aristolochiaceae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -2808,7 +3125,10 @@
 "note": "Isolated angiosperm order, sister to magnoliids.",
 "caveat": "ONT-only (exception needed). 2.2 Gb.",
 "gpu_h": 4.6,
-"citation": ""
+"citation": "",
+"round": "2 \u00b7 Jacob",
+"family_key": "Chloranthaceae",
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -2837,7 +3157,10 @@
 "note": "Other magnoliid half (Laurales + Magnoliales); complete genome.",
 "caveat": "PacBio CLR + ONT.",
 "gpu_h": 1.8,
-"citation": ""
+"citation": "",
+"round": "2 \u00b7 Jacob",
+"family_key": "Lauraceae",
+"redundant": ""
 },
 {
 "set": "downsampled gymnosperm",
@@ -2866,7 +3189,10 @@
 "note": "Cupressaceae: kept Cupressus sempervirens (Cupressoideae, best contiguity/BUSCO) + Cryptomeria japonica 9.0 Gb (Taxodioideae, spans the family); Chamaecyparis has D 20%",
 "caveat": "",
 "gpu_h": 20.3,
-"citation": ""
+"citation": "",
+"round": "dropped (gymnosperm downsampling)",
+"family_key": "Cupressaceae",
+"redundant": ""
 },
 {
 "set": "downsampled gymnosperm",
@@ -2895,7 +3221,10 @@
 "note": "Cupressaceae: second Cryptomeria assembly, uncollapsed haplotypes (D 32.5%); the 9.0 Gb GCA_030272615.1 is kept",
 "caveat": "",
 "gpu_h": 24.4,
-"citation": ""
+"citation": "",
+"round": "dropped (gymnosperm downsampling)",
+"family_key": "Cupressaceae",
+"redundant": ""
 },
 {
 "set": "downsampled gymnosperm",
@@ -2924,7 +3253,10 @@
 "note": "Cupressaceae: kept Cupressus + Cryptomeria; Cunninghamia has D 39% (uncollapsed haplotypes)",
 "caveat": "",
 "gpu_h": 35.5,
-"citation": ""
+"citation": "",
+"round": "dropped (gymnosperm downsampling)",
+"family_key": "Cupressaceae",
+"redundant": ""
 },
 {
 "set": "downsampled gymnosperm",
@@ -2953,7 +3285,10 @@
 "note": "Cupressaceae: Juniperus (auN 17 Mb, HiFi) is good but in the same subfamily as Cupressus; Cryptomeria kept instead to span the family",
 "caveat": "",
 "gpu_h": 23.3,
-"citation": ""
+"citation": "",
+"round": "dropped (gymnosperm downsampling)",
+"family_key": "Cupressaceae",
+"redundant": ""
 },
 {
 "set": "downsampled gymnosperm",
@@ -2982,7 +3317,10 @@
 "note": "Cupressaceae: kept Cupressus + Cryptomeria; Metasequoia not on NCBI, paper BUSCO 81.9%",
 "caveat": "Download: No login needed (HTTP 206 range request tested; 2.36 GB gz; first record GWHCBJF00000001 = chr2). GWH landing page: https://ngdc.cncb.ac.cn/gwh/Assembly/37841/show (assembly name 'SMARTdenovo', BioSample SAMC1221263, released 2023-07-01; GFF/CDS/protein also available). The paper cites only PRJCA016596 and the NGDC BioProject page does not list the GWH accession, so the link was found via the GWH assembly search. Not in NCBI Assembly (0 hits for Metasequoia). download.cncb.ac.cn sometimes refused connections during testing, so retry if a download fails.; Metrics from Table 1 (contigs 1,022 / 8,074,979,262 bp / N50 12,114,824 bp; final assembly 74 sequences = 11 chromosomes + 63 unplaced, 8,075,084,062 bp, N50 722,600,678 bp; 32,184 genes); Supplemental Table S5 (BUSCO on genome); main text (genome size estimate, coverage, 99.41% anchored, Merqury completeness 97.6%); BUSCO lineage is inferred from the '1,614' BUSCO count; the paper does not name the dataset. Illumina reads were used only for polishing; the assembly is ONT-based. I labelled this 'ONT+short' to match Welwitschia; use 'ONT' if your scheme reserves 'ONT+short' for hybrid assembly. The GWH statistics match Table 1 exactly (8,075,084,062 bp; 74 sequences; N50 722,600,678 bp). The GWH annotation shows 32,174 proteins, not 32,184.",
 "gpu_h": 17.0,
-"citation": "Fu F, Song C, Wen C, Yang L, et al. 2023 Plant Communications 4(6):100643 doi:10.1016/j.xplc.2023.100643"
+"citation": "Fu F, Song C, Wen C, Yang L, et al. 2023 Plant Communications 4(6):100643 doi:10.1016/j.xplc.2023.100643",
+"round": "dropped (gymnosperm downsampling)",
+"family_key": "Cupressaceae",
+"redundant": ""
 },
 {
 "set": "downsampled gymnosperm",
@@ -3011,7 +3349,10 @@
 "note": "Pinaceae: kept Pinus squamata (contig N50 915 Mb) + Abies koreana (HiFi, auN 34 Mb, second genus); P. densiflora BUSCO only on gene models",
 "caveat": "Download: RECOMMENDED haplotype. No login: figshare+ landing https://doi.org/10.25452/figshare.plus.25546534. File P.densiflora_v1.0_HA.genome.fasta.gz (5.95 GB; seq names chr1a...). Annotation: P.densiflora_v1.0_HA.gff3 / .CDS.fa / .PEP.fa. The ndownloader link redirects to a short-lived signed S3 URL: wget and browsers work, but plain curl got an HTTP 403 (WAF) in testing. I confirmed the start of the file is a valid gzip FASTA. Paper calls this haplotype 'HA'.; Metrics from Table 1 (main text); sequencing data from Supplementary Table 1; genome-size estimate from Results text; Haplotype-resolved: hap1 (HA, paper's reference) listed; hap2 (HB) in the same record. BUSCO is protein mode on the annotation, not the assembly. Table 1 gives Complete 1,252 (91.1%), 'Matched' 1,318 (95.9%) and Missing 57 (4.1%). F = Matched - Complete (66; 4.8%) is my derivation, and S/D are not reported anywhere. 95.1% of HA is anchored to the 12 chromosomes. QV is 50.2 for HA and 50.3 combined; k-mer completeness is 78.7% for HA and 98.9% combined; LAI is 22.0. Switch-error rate between the haplotypes is 2.5%. Scaffold N50 is given only to the Mb (1,792 Mb). No GCA accession exists (confirmed via the NCBI Datasets taxon query).",
 "gpu_h": 45.6,
-"citation": "Jang M-J, Cho HJ, Park Y-S, ... Park E-J, Kim S (2024) Nature Genetics 56:2551-2561 doi:10.1038/s41588-024-01944-y"
+"citation": "Jang M-J, Cho HJ, Park Y-S, ... Park E-J, Kim S (2024) Nature Genetics 56:2551-2561 doi:10.1038/s41588-024-01944-y",
+"round": "dropped (gymnosperm downsampling)",
+"family_key": "Pinaceae",
+"redundant": ""
 },
 {
 "set": "downsampled gymnosperm",
@@ -3040,7 +3381,10 @@
 "note": "Pinaceae: kept P. squamata + Abies koreana; P. longaeva weakest (auN 0.87 Mb, embryophyta C 78.7%)",
 "caveat": "",
 "gpu_h": 50.0,
-"citation": ""
+"citation": "",
+"round": "dropped (gymnosperm downsampling)",
+"family_key": "Pinaceae",
+"redundant": ""
 },
 {
 "set": "downsampled gymnosperm",
@@ -3069,7 +3413,10 @@
 "note": "Cupressaceae: kept Cupressus + Cryptomeria; Sequoiadendron most fragmented (auN 0.41 Mb)",
 "caveat": "",
 "gpu_h": 17.1,
-"citation": ""
+"citation": "",
+"round": "dropped (gymnosperm downsampling)",
+"family_key": "Cupressaceae",
+"redundant": ""
 },
 {
 "set": "downsampled gymnosperm",
@@ -3098,7 +3445,10 @@
 "note": "Taxaceae: kept Taxus wallichiana (auN 268 Mb) + Pseudotaxus chienii (auN 86 Mb)",
 "caveat": "",
 "gpu_h": 20.7,
-"citation": ""
+"citation": "",
+"round": "dropped (gymnosperm downsampling)",
+"family_key": "Taxaceae",
+"redundant": ""
 },
 {
 "set": "downsampled gymnosperm",
@@ -3127,7 +3477,10 @@
 "note": "Taxaceae: kept Taxus wallichiana + Pseudotaxus; T. chinensis CLR, auN 3.2 Mb",
 "caveat": "",
 "gpu_h": 21.5,
-"citation": ""
+"citation": "",
+"round": "dropped (gymnosperm downsampling)",
+"family_key": "Taxaceae",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -3150,13 +3503,16 @@
 "scaf_n50_kb": 16375.9,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Eoacanthocephala",
 "host": "parasite",
 "note": "",
 "caveat": "",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -3179,13 +3535,16 @@
 "scaf_n50_kb": 312.6,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Palaeacanthocephala",
 "host": "parasite",
 "note": "",
 "caveat": "contig-level",
 "gpu_h": 0.3,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -3208,13 +3567,16 @@
 "scaf_n50_kb": 80869.7,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Sipuncula",
 "host": "",
 "note": "",
 "caveat": "",
 "gpu_h": 6.0,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -3237,13 +3599,16 @@
 "scaf_n50_kb": 15826.3,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Branchiopoda",
 "host": "",
 "note": "",
 "caveat": "short-read",
 "gpu_h": 0.7,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -3266,13 +3631,16 @@
 "scaf_n50_kb": 235.2,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Diplura",
 "host": "",
 "note": "",
 "caveat": "short-read; contig N50 <100 kb; scaffold-level",
 "gpu_h": 4.7,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -3295,13 +3663,16 @@
 "scaf_n50_kb": 3450.3,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Ichthyostraca",
 "host": "parasite",
 "note": "",
 "caveat": "scaffold-level",
 "gpu_h": 0.9,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -3324,13 +3695,16 @@
 "scaf_n50_kb": 102344.0,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Merostomata",
 "host": "",
 "note": "",
 "caveat": "",
 "gpu_h": 7.0,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -3353,13 +3727,16 @@
 "scaf_n50_kb": 56.4,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Ostracoda",
 "host": "",
 "note": "",
 "caveat": "short-read; contig N50 <100 kb; scaffold-level",
 "gpu_h": 1.6,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -3382,13 +3759,16 @@
 "scaf_n50_kb": 1.0,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Pauropoda",
 "host": "",
 "note": "",
 "caveat": "short-read; contig N50 <100 kb; contig-level",
 "gpu_h": 0.9,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -3411,13 +3791,16 @@
 "scaf_n50_kb": 17.6,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Protura",
 "host": "",
 "note": "",
 "caveat": "contig N50 <100 kb; contig-level",
 "gpu_h": 1.4,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -3440,13 +3823,16 @@
 "scaf_n50_kb": 2.9,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Symphyla",
 "host": "",
 "note": "",
 "caveat": "short-read; contig N50 <100 kb; contig-level",
 "gpu_h": 1.9,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -3469,13 +3855,16 @@
 "scaf_n50_kb": 30086.1,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Lingulata",
 "host": "",
 "note": "",
 "caveat": "",
 "gpu_h": 1.4,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -3498,13 +3887,16 @@
 "scaf_n50_kb": 23417.6,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Rhynchonellata",
 "host": "",
 "note": "",
 "caveat": "",
 "gpu_h": 0.8,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -3527,13 +3919,16 @@
 "scaf_n50_kb": 4115.6,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Phylactolaemata",
 "host": "",
 "note": "",
 "caveat": "scaffold-level",
 "gpu_h": 2.4,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -3556,13 +3951,16 @@
 "scaf_n50_kb": 91246.9,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Sagittoidea",
 "host": "",
 "note": "",
 "caveat": "",
 "gpu_h": 3.3,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -3585,13 +3983,16 @@
 "scaf_n50_kb": 16158.8,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Appendicularia",
 "host": "",
 "note": "",
 "caveat": "",
 "gpu_h": 0.3,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -3614,13 +4015,16 @@
 "scaf_n50_kb": 189689.2,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Cladistia",
 "host": "",
 "note": "",
 "caveat": "",
 "gpu_h": 15.4,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -3643,13 +4047,16 @@
 "scaf_n50_kb": 47058.5,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Cubozoa",
 "host": "",
 "note": "",
 "caveat": "",
 "gpu_h": 2.7,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -3672,13 +4079,16 @@
 "scaf_n50_kb": 24061.1,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Scyphozoa",
 "host": "",
 "note": "",
 "caveat": "",
 "gpu_h": 2.3,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -3701,13 +4111,16 @@
 "scaf_n50_kb": 384.7,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Nuda",
 "host": "",
 "note": "",
 "caveat": "scaffold-level",
 "gpu_h": 0.9,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -3730,13 +4143,16 @@
 "scaf_n50_kb": 17334.9,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Tentaculata",
 "host": "",
 "note": "chosen: Koutsouveli et al. 2025 GBE 17:evaf006 (doi:10.1093/gbe/evaf006): chromosome-level M. leidyi, HiFi + Omni-C, 13 chromosomes, BUSCO metazoa C 84.7%, 18,972 genes",
 "caveat": "scaffold-level",
 "gpu_h": 0.9,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -3759,13 +4175,16 @@
 "scaf_n50_kb": 1000.2,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Rhombozoa",
 "host": "parasite",
 "note": "",
 "caveat": "scaffold-level",
 "gpu_h": 0.3,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -3788,13 +4207,16 @@
 "scaf_n50_kb": 155371.5,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Caudofoveata",
 "host": "",
 "note": "",
 "caveat": "",
 "gpu_h": 10.7,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -3817,13 +4239,16 @@
 "scaf_n50_kb": 252.2,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Monoplacophora",
 "host": "",
 "note": "",
 "caveat": "contig-level",
 "gpu_h": 5.9,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -3846,13 +4271,16 @@
 "scaf_n50_kb": 49430.1,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Solenogastres",
 "host": "",
 "note": "",
 "caveat": "",
 "gpu_h": 4.2,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -3875,13 +4303,16 @@
 "scaf_n50_kb": 21762.8,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Enoplea",
 "host": "parasite",
 "note": "",
 "caveat": "",
 "gpu_h": 0.3,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -3904,13 +4335,16 @@
 "scaf_n50_kb": 53486.6,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Gordioida",
 "host": "parasite",
 "note": "",
 "caveat": "",
 "gpu_h": 0.9,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -3933,13 +4367,16 @@
 "scaf_n50_kb": 716.6,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Nectonematoida",
 "host": "parasite",
 "note": "",
 "caveat": "scaffold-level",
 "gpu_h": 0.9,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -3962,13 +4399,16 @@
 "scaf_n50_kb": 32044.7,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Enopla",
 "host": "",
 "note": "",
 "caveat": "",
 "gpu_h": 2.2,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -3991,13 +4431,16 @@
 "scaf_n50_kb": 5322.0,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Udeonychophora",
 "host": "",
 "note": "",
 "caveat": "scaffold-level; >5 Gb (Helixer cost)",
 "gpu_h": 23.5,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -4020,13 +4463,16 @@
 "scaf_n50_kb": 5978.7,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Uniplacotomia",
 "host": "",
 "note": "",
 "caveat": "scaffold-level",
 "gpu_h": 0.4,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -4049,13 +4495,16 @@
 "scaf_n50_kb": 16062.4,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Cestoda",
 "host": "parasite",
 "note": "",
 "caveat": "",
 "gpu_h": 0.6,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -4078,13 +4527,16 @@
 "scaf_n50_kb": 9676.5,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Monogenea",
 "host": "parasite",
 "note": "",
 "caveat": "",
 "gpu_h": 0.3,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -4107,13 +4559,16 @@
 "scaf_n50_kb": 48328.1,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Trematoda",
 "host": "parasite",
 "note": "",
 "caveat": "",
 "gpu_h": 1.7,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -4136,13 +4591,16 @@
 "scaf_n50_kb": 4828.9,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Hexactinellida",
 "host": "",
 "note": "",
 "caveat": "",
 "gpu_h": 0.4,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -4165,13 +4623,16 @@
 "scaf_n50_kb": 8518.4,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Homoscleromorpha",
 "host": "",
 "note": "",
 "caveat": "",
 "gpu_h": 0.8,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -4194,13 +4655,16 @@
 "scaf_n50_kb": 29207.4,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Priapulimorpha",
 "host": "",
 "note": "",
 "caveat": "",
 "gpu_h": 1.4,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -4223,13 +4687,16 @@
 "scaf_n50_kb": 16930.5,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Eurotatoria",
 "host": "",
 "note": "",
 "caveat": "NCBI: genome length too small",
 "gpu_h": 0.4,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -4252,13 +4719,16 @@
 "scaf_n50_kb": 45.7,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Pararotatoria",
 "host": "",
 "note": "",
 "caveat": "short-read; contig N50 <100 kb; contig-level",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -4281,13 +4751,16 @@
 "scaf_n50_kb": 1034.0,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Eutardigrada",
 "host": "",
 "note": "",
 "caveat": "scaffold-level",
 "gpu_h": 0.7,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -4310,13 +4783,16 @@
 "scaf_n50_kb": 294.4,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Alloascoideomycetes",
 "host": "",
 "note": "",
 "caveat": "short-read; scaffold-level",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -4339,13 +4815,16 @@
 "scaf_n50_kb": 2247.4,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Arthoniomycetes",
 "host": "symbiont (lichen)",
 "note": "",
 "caveat": "short-read; scaffold-level",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -4368,13 +4847,16 @@
 "scaf_n50_kb": 254.0,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Candelariomycetes",
 "host": "symbiont (lichen)",
 "note": "",
 "caveat": "short-read; scaffold-level; NCBI: derived from metagenome",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -4397,13 +4879,16 @@
 "scaf_n50_kb": 134.4,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Coniocybomycetes",
 "host": "symbiont (lichen)",
 "note": "",
 "caveat": "short-read; scaffold-level; NCBI: derived from metagenome",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -4426,13 +4911,16 @@
 "scaf_n50_kb": 5443.0,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Dipodascomycetes",
 "host": "",
 "note": "",
 "caveat": "",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -4455,13 +4943,16 @@
 "scaf_n50_kb": 198.6,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Geoglossomycetes",
 "host": "",
 "note": "",
 "caveat": "short-read; scaffold-level",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -4480,17 +4971,20 @@
 "tech": "Illumina HiSeq",
 "size_mb": 15.0,
 "n50_kb": 95.2,
-"aun_kb": null,
+"aun_kb": 106.4,
 "scaf_n50_kb": 95.2,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Laboulbeniomycetes",
 "host": "parasite",
 "note": "",
 "caveat": "short-read; contig N50 <100 kb; scaffold-level",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -4509,17 +5003,20 @@
 "tech": "Illumina",
 "size_mb": 13.6,
 "n50_kb": 1558.4,
-"aun_kb": null,
+"aun_kb": 1584.6,
 "scaf_n50_kb": 1558.4,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Lipomycetes",
 "host": "",
 "note": "",
 "caveat": "short-read; scaffold-level",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -4538,17 +5035,20 @@
 "tech": "Illumina HiSeq",
 "size_mb": 14.2,
 "n50_kb": 15.7,
-"aun_kb": null,
+"aun_kb": 23.7,
 "scaf_n50_kb": 16.7,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Neolectomycetes",
 "host": "",
 "note": "",
 "caveat": "short-read; contig N50 <100 kb; scaffold-level",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -4567,17 +5067,20 @@
 "tech": "PacBio RSII; Illumina MiSeq",
 "size_mb": 14.3,
 "n50_kb": 1687.7,
-"aun_kb": null,
+"aun_kb": 1725.3,
 "scaf_n50_kb": 1687.7,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Novakomycetes",
 "host": "",
 "note": "",
 "caveat": "contig-level",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -4600,13 +5103,16 @@
 "scaf_n50_kb": 3741.6,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Orbiliomycetes",
 "host": "",
 "note": "",
 "caveat": "",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -4625,17 +5131,20 @@
 "tech": "Illumina HiSeq",
 "size_mb": 7.3,
 "n50_kb": 480.7,
-"aun_kb": null,
+"aun_kb": 454.2,
 "scaf_n50_kb": 480.7,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Pneumocystomycetes",
 "host": "parasite",
 "note": "",
 "caveat": "short-read",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -4654,17 +5163,20 @@
 "tech": "Nanopore GridION",
 "size_mb": 14.1,
 "n50_kb": 402.6,
-"aun_kb": null,
+"aun_kb": 399.4,
 "scaf_n50_kb": 402.6,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Saitoellomycetes",
 "host": "",
 "note": "",
 "caveat": "",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -4687,13 +5199,16 @@
 "scaf_n50_kb": 270.1,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Sareomycetes",
 "host": "",
 "note": "",
 "caveat": "short-read; contig-level; NCBI: derived from metagenome",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -4712,17 +5227,20 @@
 "tech": "HiSeq 2500",
 "size_mb": 16.4,
 "n50_kb": 852.6,
-"aun_kb": null,
+"aun_kb": 1098.9,
 "scaf_n50_kb": 1903.6,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Sporopachydermiomycetes",
 "host": "",
 "note": "",
 "caveat": "short-read; scaffold-level",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -4741,17 +5259,20 @@
 "tech": "Nanopore GridION",
 "size_mb": 12.7,
 "n50_kb": 538.0,
-"aun_kb": null,
+"aun_kb": 590.3,
 "scaf_n50_kb": 538.0,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Taphrinomycetes",
 "host": "parasite",
 "note": "",
 "caveat": "",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -4770,17 +5291,20 @@
 "tech": "Illumina HiSeq",
 "size_mb": 11.4,
 "n50_kb": 859.6,
-"aun_kb": null,
+"aun_kb": 943.8,
 "scaf_n50_kb": 1082.2,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Trigonopsidomycetes",
 "host": "",
 "note": "",
 "caveat": "short-read; scaffold-level",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -4803,13 +5327,16 @@
 "scaf_n50_kb": 658.9,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Xylobotryomycetes",
 "host": "",
 "note": "",
 "caveat": "short-read; contig-level; NCBI: derived from metagenome",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -4832,13 +5359,16 @@
 "scaf_n50_kb": 1905.9,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Xylonomycetes",
 "host": "",
 "note": "",
 "caveat": "short-read; scaffold-level",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -4861,13 +5391,16 @@
 "scaf_n50_kb": 35.3,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Basidiobolomycetes",
 "host": "parasite",
 "note": "",
 "caveat": "short-read; contig N50 <100 kb; scaffold-level",
 "gpu_h": 0.3,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -4890,13 +5423,16 @@
 "scaf_n50_kb": 3807.0,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Agaricostilbomycetes",
 "host": "",
 "note": "",
 "caveat": "short-read; scaffold-level",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -4919,13 +5455,16 @@
 "scaf_n50_kb": 73.7,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Atractiellomycetes",
 "host": "",
 "note": "",
 "caveat": "contig N50 <100 kb; scaffold-level",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -4948,13 +5487,16 @@
 "scaf_n50_kb": 159.8,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Classiculomycetes",
 "host": "",
 "note": "",
 "caveat": "short-read; contig N50 <100 kb; scaffold-level",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -4977,13 +5519,16 @@
 "scaf_n50_kb": 3450.1,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Cystobasidiomycetes",
 "host": "",
 "note": "",
 "caveat": "short-read; scaffold-level",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -5006,13 +5551,16 @@
 "scaf_n50_kb": 1925.5,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Dacrymycetes",
 "host": "",
 "note": "",
 "caveat": "scaffold-level",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -5031,17 +5579,20 @@
 "tech": "OXFORD_NANOPORE,ILLUMINA",
 "size_mb": 18.3,
 "n50_kb": 9859.0,
-"aun_kb": null,
+"aun_kb": 7250.9,
 "scaf_n50_kb": 9859.0,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Exobasidiomycetes",
 "host": "",
 "note": "",
 "caveat": "",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -5064,13 +5615,16 @@
 "scaf_n50_kb": 15.6,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Geminibasidiomycetes",
 "host": "",
 "note": "",
 "caveat": "short-read; contig N50 <100 kb; scaffold-level",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -5089,17 +5643,20 @@
 "tech": "PacBio Revio",
 "size_mb": 8.4,
 "n50_kb": 1455.8,
-"aun_kb": null,
+"aun_kb": 1492.1,
 "scaf_n50_kb": 1455.8,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Malasseziomycetes",
 "host": "symbiont",
 "note": "",
 "caveat": "",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -5118,17 +5675,20 @@
 "tech": "Illumina",
 "size_mb": 13.6,
 "n50_kb": 426.2,
-"aun_kb": null,
+"aun_kb": 490.5,
 "scaf_n50_kb": 1194.9,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Mixiomycetes",
 "host": "parasite",
 "note": "",
 "caveat": "short-read; scaffold-level",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -5151,13 +5711,16 @@
 "scaf_n50_kb": 620.5,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Moniliellomycetes",
 "host": "",
 "note": "",
 "caveat": "contig-level",
 "gpu_h": 0.3,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -5180,13 +5743,16 @@
 "scaf_n50_kb": 201.2,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Peribolosporomycetes",
 "host": "",
 "note": "",
 "caveat": "short-read; scaffold-level",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -5209,13 +5775,16 @@
 "scaf_n50_kb": 7474.9,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Pucciniomycetes",
 "host": "parasite",
 "note": "",
 "caveat": "",
 "gpu_h": 0.5,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -5234,17 +5803,20 @@
 "tech": "Illumina",
 "size_mb": 18.2,
 "n50_kb": 636.7,
-"aun_kb": null,
+"aun_kb": 961.8,
 "scaf_n50_kb": 2010.3,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Spiculogloeomycetes",
 "host": "",
 "note": "",
 "caveat": "short-read; scaffold-level",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -5267,13 +5839,16 @@
 "scaf_n50_kb": 967.3,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Tritirachiomycetes",
 "host": "",
 "note": "",
 "caveat": "short-read; scaffold-level",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -5292,17 +5867,20 @@
 "tech": "Illumina Hiseq2000",
 "size_mb": 9.7,
 "n50_kb": 346.9,
-"aun_kb": null,
+"aun_kb": 355.8,
 "scaf_n50_kb": 436.7,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Wallemiomycetes",
 "host": "",
 "note": "",
 "caveat": "short-read; scaffold-level",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -5325,13 +5903,16 @@
 "scaf_n50_kb": 317.4,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Blastocladiomycetes",
 "host": "",
 "note": "",
 "caveat": "short-read; scaffold-level",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -5354,13 +5935,16 @@
 "scaf_n50_kb": 849.2,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Calcarisporiellomycetes",
 "host": "",
 "note": "",
 "caveat": "short-read; scaffold-level",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -5383,13 +5967,16 @@
 "scaf_n50_kb": 92.5,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Caulochytriomycetes",
 "host": "parasite",
 "note": "",
 "caveat": "short-read; contig N50 <100 kb; scaffold-level",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -5412,13 +5999,16 @@
 "scaf_n50_kb": 329.6,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Entomophthoromycetes",
 "host": "parasite",
 "note": "",
 "caveat": "scaffold-level",
 "gpu_h": 4.3,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -5441,13 +6031,16 @@
 "scaf_n50_kb": 39.3,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Dimargaritomycetes",
 "host": "parasite",
 "note": "",
 "caveat": "short-read; contig N50 <100 kb; scaffold-level",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -5470,13 +6063,16 @@
 "scaf_n50_kb": 595.9,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Harpellomycetes",
 "host": "symbiont",
 "note": "",
 "caveat": "short-read; contig N50 <100 kb; scaffold-level",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -5499,13 +6095,16 @@
 "scaf_n50_kb": 174.8,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Kickxellomycetes",
 "host": "",
 "note": "",
 "caveat": "short-read; scaffold-level",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -5528,13 +6127,16 @@
 "scaf_n50_kb": 722.4,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Hyaloraphidiomycetes",
 "host": "",
 "note": "",
 "caveat": "scaffold-level",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -5557,13 +6159,16 @@
 "scaf_n50_kb": 347.3,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Monoblepharidomycetes",
 "host": "",
 "note": "",
 "caveat": "short-read; contig N50 <100 kb; scaffold-level",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -5586,13 +6191,16 @@
 "scaf_n50_kb": 102.4,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Endogonomycetes",
 "host": "symbiont",
 "note": "",
 "caveat": "short-read; contig N50 <100 kb; scaffold-level",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -5615,13 +6223,16 @@
 "scaf_n50_kb": 1328.1,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Umbelopsidomycetes",
 "host": "",
 "note": "",
 "caveat": "scaffold-level",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -5644,13 +6255,16 @@
 "scaf_n50_kb": 144.5,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Neocallimastigomycetes",
 "host": "symbiont",
 "note": "",
 "caveat": "short-read; contig N50 <100 kb; scaffold-level",
 "gpu_h": 0.3,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -5673,13 +6287,16 @@
 "scaf_n50_kb": 2.3,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Olpidiomycetes",
 "host": "parasite",
 "note": "",
 "caveat": "short-read; contig N50 <100 kb; contig-level; NCBI: derived from metagenome",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -5698,17 +6315,20 @@
 "tech": "Illumina HiSeq",
 "size_mb": 10.5,
 "n50_kb": 13.3,
-"aun_kb": null,
+"aun_kb": 17.3,
 "scaf_n50_kb": 13.3,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Sanchytriomycetes",
 "host": "parasite",
 "note": "",
 "caveat": "short-read; contig N50 <100 kb; contig-level",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -5731,13 +6351,16 @@
 "scaf_n50_kb": 630.6,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Picocystophyceae",
 "host": "",
 "note": "",
 "caveat": "",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -5760,13 +6383,16 @@
 "scaf_n50_kb": 13.1,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Andreaeobryopsida",
 "host": "",
 "note": "",
 "caveat": "short-read; contig N50 <100 kb; scaffold-level",
 "gpu_h": 0.6,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -5789,13 +6415,16 @@
 "scaf_n50_kb": 752.4,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Chlorokybophyceae",
 "host": "",
 "note": "",
 "caveat": "short-read; contig N50 <100 kb; scaffold-level",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -5818,13 +6447,16 @@
 "scaf_n50_kb": 2610.3,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Haplomitriopsida",
 "host": "",
 "note": "",
 "caveat": "short-read; contig N50 <100 kb; scaffold-level; >5 Gb (Helixer cost)",
 "gpu_h": 10.6,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -5847,13 +6479,16 @@
 "scaf_n50_kb": 83210.7,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Takakiopsida",
 "host": "",
 "note": "",
 "caveat": "",
 "gpu_h": 0.7,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -5876,13 +6511,16 @@
 "scaf_n50_kb": 51262.3,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Tetraphidopsida",
 "host": "",
 "note": "",
 "caveat": "",
 "gpu_h": 1.0,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -5905,13 +6543,16 @@
 "scaf_n50_kb": 74.0,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Bolidophyceae",
 "host": "",
 "note": "",
 "caveat": "short-read; contig N50 <100 kb; scaffold-level",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -5934,13 +6575,16 @@
 "scaf_n50_kb": 9.3,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Breviatea",
 "host": "",
 "note": "",
 "caveat": "short-read; contig N50 <100 kb; scaffold-level; NCBI: derived from metagenome",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -5963,13 +6607,16 @@
 "scaf_n50_kb": 35.6,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Hyphochytriomycetes",
 "host": "parasite",
 "note": "",
 "caveat": "short-read; contig N50 <100 kb; scaffold-level",
 "gpu_h": 0.3,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -5992,13 +6639,16 @@
 "scaf_n50_kb": 3943.0,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Phaeosacciophyceae",
 "host": "",
 "note": "",
 "caveat": "",
 "gpu_h": 0.3,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -6021,13 +6671,16 @@
 "scaf_n50_kb": 3.2,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Phaeothamniophyceae",
 "host": "",
 "note": "",
 "caveat": "short-read; contig N50 <100 kb; scaffold-level",
 "gpu_h": 0.3,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -6050,13 +6703,16 @@
 "scaf_n50_kb": 27.8,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Pinguiophyceae",
 "host": "",
 "note": "",
 "caveat": "contig N50 <100 kb; scaffold-level",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -6079,13 +6735,16 @@
 "scaf_n50_kb": 65983.6,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Raphidophyceae",
 "host": "",
 "note": "",
 "caveat": "scaffold-level",
 "gpu_h": 5.0,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -6108,13 +6767,16 @@
 "scaf_n50_kb": 2524.3,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Schizocladiophyceae",
 "host": "",
 "note": "",
 "caveat": "contig-level",
 "gpu_h": 0.8,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -6137,13 +6799,16 @@
 "scaf_n50_kb": 22.7,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Synurophyceae",
 "host": "",
 "note": "",
 "caveat": "contig N50 <100 kb; scaffold-level",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -6166,13 +6831,16 @@
 "scaf_n50_kb": 70.4,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Xanthophyceae",
 "host": "",
 "note": "",
 "caveat": "short-read; contig N50 <100 kb; scaffold-level",
 "gpu_h": 0.4,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -6195,13 +6863,16 @@
 "scaf_n50_kb": 9.0,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Marosporida",
 "host": "parasite",
 "note": "",
 "caveat": "contig N50 <100 kb; scaffold-level",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -6224,13 +6895,16 @@
 "scaf_n50_kb": 105.5,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Coscinodiscophyceae",
 "host": "",
 "note": "",
 "caveat": "contig-level",
 "gpu_h": 6.1,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -6253,13 +6927,16 @@
 "scaf_n50_kb": 26064.9,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Melosirophyceae",
 "host": "",
 "note": "",
 "caveat": "contig-level",
 "gpu_h": 2.3,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -6282,13 +6959,16 @@
 "scaf_n50_kb": 468.7,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Imbricatea",
 "host": "",
 "note": "",
 "caveat": "short-read; contig N50 <100 kb; scaffold-level",
 "gpu_h": 4.1,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -6307,17 +6987,20 @@
 "tech": "Illumina Novaseq",
 "size_mb": 2.8,
 "n50_kb": 21.7,
-"aun_kb": null,
+"aun_kb": 23.7,
 "scaf_n50_kb": 21.7,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Armophorea",
 "host": "",
 "note": "",
 "caveat": "short-read; contig N50 <100 kb; contig-level; NCBI: derived from metagenome; <5 Mb, likely partial",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -6336,17 +7019,20 @@
 "tech": "Illumina",
 "size_mb": 4.4,
 "n50_kb": 0.3,
-"aun_kb": null,
+"aun_kb": 0.5,
 "scaf_n50_kb": 0.3,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Colpodea",
 "host": "",
 "note": "",
 "caveat": "short-read; contig N50 <100 kb; contig-level; NCBI: <5 Mb, likely partial",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -6369,13 +7055,16 @@
 "scaf_n50_kb": 176.3,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Karyorelictea",
 "host": "",
 "note": "",
 "caveat": "contig-level",
 "gpu_h": 3.0,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -6398,13 +7087,16 @@
 "scaf_n50_kb": 20.3,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Litostomatea",
 "host": "symbiont",
 "note": "",
 "caveat": "contig N50 <100 kb; scaffold-level",
 "gpu_h": 0.5,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -6427,13 +7119,16 @@
 "scaf_n50_kb": 29.0,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Phyllopharyngea",
 "host": "",
 "note": "",
 "caveat": "contig N50 <100 kb; contig-level",
 "gpu_h": 0.4,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -6456,13 +7151,16 @@
 "scaf_n50_kb": 1361.4,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Flabellinia",
 "host": "symbiont",
 "note": "",
 "caveat": "scaffold-level",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -6485,13 +7183,16 @@
 "scaf_n50_kb": 4.5,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Ascetosporea",
 "host": "parasite",
 "note": "",
 "caveat": "short-read; contig N50 <100 kb; scaffold-level",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -6514,13 +7215,16 @@
 "scaf_n50_kb": 1.1,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Anisonemea",
 "host": "",
 "note": "",
 "caveat": "short-read; contig N50 <100 kb; scaffold-level",
 "gpu_h": 0.4,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -6543,13 +7247,16 @@
 "scaf_n50_kb": 27.7,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Variosea",
 "host": "",
 "note": "",
 "caveat": "short-read; contig N50 <100 kb; scaffold-level",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -6572,13 +7279,16 @@
 "scaf_n50_kb": 95.4,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Selenaionea",
 "host": "",
 "note": "",
 "caveat": "short-read; contig N50 <100 kb; scaffold-level",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 },
 {
 "set": "class gap-filler",
@@ -6601,13 +7311,16 @@
 "scaf_n50_kb": 275.2,
 "busco_c": null,
 "busco_d": null,
-"busco_lineage": "",
+"busco_lineage": "pending",
 "sole": "only genome of class Saprolegniomycetes",
 "host": "parasite",
 "note": "",
 "caveat": "scaffold-level",
 "gpu_h": 0.2,
-"citation": ""
+"citation": "",
+"round": "3 \u00b7 Gap-filling",
+"family_key": "",
+"redundant": ""
 }
 ]
 }
