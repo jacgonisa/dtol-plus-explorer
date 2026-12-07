@@ -72,6 +72,11 @@ a{color:var(--blue)}
 .figs img{width:100%;border:1px solid var(--line);border-radius:6px;background:#fff}
 button.small{font:inherit;font-size:12px;padding:4px 10px;border-radius:6px;border:1px solid var(--axis);background:var(--surface);color:var(--ink);cursor:pointer}
 details summary{cursor:pointer;font-weight:600}
+#treebox{height:78vh;border:1px solid var(--line);border-radius:8px;background:var(--surface);margin-top:12px;position:relative;overflow:hidden}
+#treebox svg{width:100%;height:100%;cursor:grab}
+#tip{position:fixed;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--axis);border-radius:6px;padding:6px 9px;font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,.15);display:none;max-width:320px;z-index:5}
+.tlegend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--ink2);align-items:center}
+.tlegend svg{vertical-align:middle}
 @media (max-width:700px){header,main{padding-left:16px;padding-right:16px}.brow{grid-template-columns:120px 1fr 40px}}
 </style>
 </head>
@@ -83,8 +88,10 @@ details summary{cursor:pointer;font-weight:600}
   Each genome gets a <b>quality score from 0 to 4</b>, one point per criterion; move the thresholds to see how the picture changes.</div>
 </header>
 <main>
+<div id="tip"></div>
 <div class="tabs" role="tablist">
   <button class="tab on" data-p="explore">Explore</button>
+  <button class="tab" data-p="tree">Tree</button>
   <button class="tab" data-p="figures">Figures</button>
   <button class="tab" data-p="about">How the score works</button>
 </div>
@@ -137,8 +144,33 @@ details summary{cursor:pointer;font-weight:600}
   <span class="pill sole">only genome</span> = no other genome in DTOL+ or this list shares its phylum/class/order/family. Hatched square = metric not available.</p>
 </section>
 
+<section class="panel" id="tree">
+  <div class="card">
+    <div class="row" style="justify-content:space-between">
+      <div class="checks">
+        <label><input type="checkbox" id="tCand" checked> 97 candidates</label>
+        <label><input type="checkbox" id="tFill" checked> class gap-fillers (120)</label>
+        <label><input type="checkbox" id="tDtol" checked> classes already in DTOL+</label>
+        <label><input type="checkbox" id="tNone" checked> classes with no genome anywhere</label>
+      </div>
+      <div class="row"><button class="small" id="tFit">Fit</button><button class="small" id="tIn">+</button><button class="small" id="tOut">−</button></div>
+    </div>
+    <div class="tlegend" style="margin-top:8px">
+      <span>Score (thresholds from the Explore tab):</span><span id="tScoreLeg"></span>
+      <span><svg width="12" height="12"><rect x="1" y="1" width="10" height="10" fill="var(--ink2)"/></svg> candidate</span>
+      <span><svg width="12" height="12"><path d="M6 0L12 6L6 12L0 6Z" fill="var(--ink2)"/></svg> gap-filler</span>
+      <span><svg width="12" height="12"><circle cx="6" cy="6" r="4.5" fill="var(--grey)"/></svg> DTOL+ class (n genomes)</span>
+      <span><svg width="12" height="12"><circle cx="6" cy="6" r="4" fill="none" stroke="var(--axis)" stroke-width="1.5"/></svg> no genome yet</span>
+      <span>★ only genome of its lineage · <span class="pill host">parasite/symbiont</span> label in amber</span>
+    </div>
+    <div class="muted" style="margin-top:6px">Schematic: NCBI taxonomy with the Burki et al. 2020 backbone; branch lengths mean nothing. Scroll to zoom, drag to pan, hover for details, click a genome to open it in the table.</div>
+  </div>
+  <div id="treebox"></div>
+</section>
+
 <section class="panel" id="figures">
   <div class="figs">
+    <p class="muted" style="grid-column:1/-1;margin:0">Interactive version in the <b>Tree</b> tab; static versions for slides and papers below.</p>
     <figure class="card"><a href="figures/schematic_tree_filled.pdf"><img src="figures/schematic_tree_filled.png" alt="Schematic tree after filling"></a>
       <figcaption><b>Tree after adding everything.</b> DTOL+ classes (grey), the 97 candidates (squares), one gap-filler per missing class (purple), classes with no genome anywhere (empty). <a href="figures/schematic_tree_filled.pdf">PDF</a></figcaption></figure>
     <figure class="card"><a href="figures/schematic_tree.pdf"><img src="figures/schematic_tree.png" alt="Schematic tree before filling"></a>
@@ -170,6 +202,7 @@ details summary{cursor:pointer;font-weight:600}
 </section>
 </main>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
 <script>
 const $ = s => document.querySelector(s);
 const DEF = {n50: 1000, busco: 80, aun: 1000};
@@ -250,6 +283,70 @@ function render() {
       <td>${acc}<br><span class="muted">${r.data_source}</span></td><td class="num">${fmtN(r.gpu_h)}</td>
       <td class="muted" style="min-width:260px">${[r.note, r.caveat].filter(Boolean).join(" — ").slice(0, 400)}</td></tr>`; }).join("");
   window._rows = rows;
+  colorTree();
+}
+
+// ---------------- interactive tree ----------------
+let TREE = null, byOrg = {}, byAcc = {}, tSel = null, tZoom = null;
+function treeGenome(d) { return d.t === "cand" ? byOrg[d.k] : d.t === "fill" ? byAcc[d.k] : null; }
+function drawTree() {
+  if (!TREE || !window.d3) return;
+  const show = {cand: $("#tCand").checked, fill: $("#tFill").checked, dtol: $("#tDtol").checked, none: $("#tNone").checked};
+  const prune = n => { if (!n.c) return show[n.t] ? n : null;
+    const c = n.c.map(prune).filter(Boolean); if (!c.length) return null;
+    if (c.length === 1 && !n.n) return c[0]; return {n: n.n, c}; };
+  const data = prune(TREE); const box = $("#treebox"); box.innerHTML = "";
+  if (!data) return;
+  const root = d3.hierarchy(data, d => d.c);
+  const leaves = root.leaves().length, H = leaves * 15, depth = root.height, W = depth * 30;
+  d3.cluster().size([H, W]).separation(() => 1)(root);
+  const svg = d3.select(box).append("svg"); const g = svg.append("g");
+  g.append("g").selectAll("path").data(root.links()).join("path")
+    .attr("d", l => `M${l.source.y},${l.source.x}V${l.target.x}H${l.target.y}`)
+    .attr("fill", "none").attr("stroke", "var(--axis)").attr("stroke-width", 1);
+  g.append("g").selectAll("text").data(root.descendants().filter(d => d.children && d.data.n && d.depth > 0)).join("text")
+    .attr("x", d => d.y - 4).attr("y", d => d.x - 4).attr("text-anchor", "end").attr("font-size", 10)
+    .attr("font-style", "italic").attr("fill", "var(--ink2)").text(d => d.data.n);
+  const tips = g.append("g").selectAll("g").data(root.leaves()).join("g").attr("transform", d => `translate(${W},${d.x})`);
+  tSel = tips;
+  tips.append("path").attr("class", "mk");
+  tips.append("text").attr("x", 9).attr("dy", "0.35em").attr("font-size", 11).attr("class", "lb");
+  tips.style("cursor", d => treeGenome(d.data) ? "pointer" : "default")
+    .on("mousemove", (ev, d) => { const gg = treeGenome(d.data), t = $("#tip"); t.style.display = "block";
+      t.style.left = (ev.clientX + 14) + "px"; t.style.top = (ev.clientY + 10) + "px";
+      if (!gg) { t.innerHTML = d.data.l; return; }
+      const S = score(gg, state());
+      t.innerHTML = `<b><i>${gg.organism}</i></b><br>${gg.set} · ${gg.cls || gg.lineage}<br>Score <b>${S.sc}</b> — ` +
+        ["N50", "BUSCO", "long reads", "auN"].map((n, i) => `${n} ${S.c[i] == null ? "n/a" : S.c[i] ? "✓" : "✗"}`).join(", ") +
+        `<br>N50 ${fmtKb(gg.n50_kb)} · auN ${fmtKb(gg.aun_kb)} · BUSCO ${fmtN(gg.busco_c)}% · ${gg.read_type || "–"}` +
+        (gg.host ? `<br><span style="color:var(--hostline)">${gg.host}</span>` : "") + (gg.sole ? `<br>${gg.sole}` : ""); })
+    .on("mouseleave", () => $("#tip").style.display = "none")
+    .on("click", (ev, d) => { const gg = treeGenome(d.data); if (!gg) return;
+      $("#tip").style.display = "none"; $("#q").value = gg.organism;
+      document.querySelectorAll("#sets input").forEach(x => { if (x.value === gg.set) x.checked = true; });
+      document.querySelector('.tab[data-p="explore"]').click(); render(); });
+  colorTree();
+  tZoom = d3.zoom().scaleExtent([0.1, 4]).on("zoom", e => g.attr("transform", e.transform));
+  svg.call(tZoom); fitTree(W + 420, H);
+}
+function fitTree(w, h) {
+  const box = $("#treebox"), bw = box.clientWidth || 1000, bh = box.clientHeight || 700;
+  const k = Math.min(1, (bw - 20) / (w || 1200));
+  d3.select("#treebox svg").call(tZoom.transform, d3.zoomIdentity.translate(10, 15).scale(k));
+}
+function colorTree() {
+  if (!tSel) return; const s = state();
+  $("#tScoreLeg").innerHTML = SCOL.map((c, i) => `<span class="badge s${i}" style="background:${c};margin-right:2px">${i}</span>`).join("");
+  tSel.select(".mk").attr("d", d => d.data.t === "cand" ? "M-4,-4H4V4H-4Z" : d.data.t === "fill" ? "M0,-5L5,0L0,5L-5,0Z" : d3.symbol(d3.symbolCircle, 40)())
+    .attr("fill", d => { const gg = treeGenome(d.data);
+      if (gg) return SCOL[Math.min(4, Math.floor(score(gg, s).sc))];
+      return d.data.t === "dtol" ? "var(--grey)" : "none"; })
+    .attr("stroke", d => d.data.t === "none" ? "var(--axis)" : "none").attr("stroke-width", 1.5);
+  tSel.select(".lb").text(d => { const gg = treeGenome(d.data); return d.data.l + (gg && gg.sole && d.data.t === "cand" ? "  ★" : ""); })
+    .attr("fill", d => { const gg = treeGenome(d.data);
+      if (gg && gg.host) return "var(--hostline)";
+      return d.data.t === "fill" ? "var(--violet)" : d.data.t === "cand" ? "var(--ink)" : d.data.t === "none" ? "var(--axis)" : "var(--ink2)"; })
+    .attr("font-style", d => (d.data.t === "cand" || d.data.t === "fill") ? "italic" : "normal");
 }
 function sync(rangeId, numId, toVal, fromVal) {
   const r = $("#" + rangeId), n = $("#" + numId);
@@ -280,10 +377,19 @@ fetch("data.json").then(r => r.json()).then(d => {
     sortDir = sortKey === k ? -sortDir : (k === "organism" || k === "group" ? 1 : -1); sortKey = k; render(); });
   $("#built").textContent = `${G.length} genomes. Data built ${d.meta.built || ""}.`;
   reset();
+  G.forEach(g => { if (g.set !== "class gap-filler") byOrg[g.organism] = g; else byAcc[g.accession] = g; });
+  fetch("tree.json").then(r => r.json()).then(t => { TREE = t;
+    const tb = document.querySelector(`.tab[data-p="${location.hash.slice(1)}"]`); if (tb) tb.click(); else drawTree(); });
+  ["#tCand", "#tFill", "#tDtol", "#tNone"].forEach(id => $(id).addEventListener("change", drawTree));
+  $("#tFit").onclick = () => drawTree();
+  $("#tIn").onclick = () => d3.select("#treebox svg").transition().call(tZoom.scaleBy, 1.4);
+  $("#tOut").onclick = () => d3.select("#treebox svg").transition().call(tZoom.scaleBy, 1 / 1.4);
 });
 document.querySelectorAll(".tab").forEach(t => t.onclick = () => {
   document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x === t));
   document.querySelectorAll(".panel").forEach(p => p.classList.toggle("on", p.id === t.dataset.p));
+  if (t.dataset.p === "tree") drawTree();
+  history.replaceState(null, "", "#" + t.dataset.p);
 });
 </script>
 </body>
