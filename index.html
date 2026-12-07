@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DTOL+ Genome Explorer</title>
+<style>
+:root{
+  --bg:#f9f9f9; --surface:#ffffff; --ink:#191919; --ink2:#666666; --line:#e7e7e7; --axis:#c2c2c2;
+  --blue:#257de0; --orange:#f47230; --violet:#6a4ce2; --grey:#9e9e9e;
+  --s0:#dc3c3d; --s1:#f18a59; --s2:#fbb315; --s3:#84b9f3; --s4:#257de0;
+  --host:#fff3cd; --hostline:#d28e05; --chip:#f0f0f0;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b0b0b; --surface:#191919; --ink:#efefef; --ink2:#9c9c9c; --line:#303030; --axis:#474747;
+    --blue:#338ced; --orange:#e76624; --violet:#9887ef; --grey:#8a8a8a;
+    --s3:#1b64be; --s4:#338ced; --host:#3a2f10; --hostline:#d28e05; --chip:#262626;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:20px 24px 8px;max-width:1500px;margin:auto}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:var(--ink2);max-width:980px}
+main{max-width:1500px;margin:auto;padding:0 24px 40px}
+.tabs{display:flex;gap:4px;margin:14px 0 0;border-bottom:1px solid var(--line)}
+.tab{padding:8px 14px;border:0;background:none;color:var(--ink2);cursor:pointer;font:inherit;border-bottom:2px solid transparent}
+.tab.on{color:var(--ink);border-bottom-color:var(--blue);font-weight:600}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-top:14px}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px 22px}
+.ctl label{display:block;font-weight:600;font-size:13px;margin-bottom:4px}
+.ctl .hint{color:var(--ink2);font-size:12px}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+input[type=range]{flex:1;min-width:120px;accent-color:var(--blue)}
+input[type=number],input[type=search],select{background:var(--surface);color:var(--ink);border:1px solid var(--axis);border-radius:6px;padding:4px 6px;font:inherit}
+input[type=number]{width:90px}
+.checks label{font-weight:400;display:inline-flex;gap:5px;align-items:center;margin-right:12px;font-size:13px}
+.summary{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
+.tile{flex:1;min-width:110px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.tile .n{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+.tile .l{color:var(--ink2);font-size:12px}
+.bars{margin-top:10px}
+.brow{display:grid;grid-template-columns:230px 1fr 48px;align-items:center;gap:8px;margin:3px 0;font-size:12px}
+.btrack{display:flex;height:14px;gap:2px}
+.btrack span{height:100%;border-radius:2px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink2);margin-top:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.tablewrap{overflow:auto;max-height:72vh;border:1px solid var(--line);border-radius:8px;margin-top:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th{position:sticky;top:0;background:var(--surface);text-align:left;padding:7px 8px;border-bottom:1px solid var(--axis);cursor:pointer;white-space:nowrap;z-index:1}
+th.num,td.num{text-align:right;font-variant-numeric:tabular-nums}
+td{padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+tr.host td{background:var(--host)}
+td.org{font-style:italic;min-width:180px}
+.score{display:inline-flex;align-items:center;gap:6px;font-weight:700}
+.badge{display:inline-block;min-width:22px;text-align:center;border-radius:11px;padding:1px 6px;color:#fff}
+.badge.s2{color:#0b0b0b}
+.dots{display:inline-flex;gap:2px}
+.dots b{width:9px;height:9px;border-radius:2px;display:inline-block;border:1px solid var(--axis)}
+.dots b.y{background:var(--blue);border-color:var(--blue)}
+.dots b.u{background:repeating-linear-gradient(45deg,var(--axis) 0 2px,transparent 2px 4px)}
+.pill{display:inline-block;font-size:11px;padding:0 6px;border-radius:9px;background:var(--chip);color:var(--ink2);margin:1px 2px 1px 0;white-space:nowrap}
+.pill.host{background:transparent;border:1px solid var(--hostline);color:var(--hostline)}
+.pill.sole{border:1px solid var(--violet);color:var(--violet);background:transparent}
+.miss{color:var(--ink2)}
+.warn{outline:2px solid var(--hostline);outline-offset:-2px;border-radius:3px}
+a{color:var(--blue)}
+.muted{color:var(--ink2);font-size:12px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.figs img{width:100%;border:1px solid var(--line);border-radius:6px;background:#fff}
+button.small{font:inherit;font-size:12px;padding:4px 10px;border-radius:6px;border:1px solid var(--axis);background:var(--surface);color:var(--ink);cursor:pointer}
+details summary{cursor:pointer;font-weight:600}
+@media (max-width:700px){header,main{padding-left:16px;padding-right:16px}.brow{grid-template-columns:120px 1fr 40px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>DTOL+ genome explorer</h1>
+  <div class="sub">Genomes proposed to extend DTOL+ across the eukaryote tree: the <b>97 candidates</b> (Ian's to_add list + Jacob's additions),
+  the <b>10 gymnosperms</b> dropped when downsampling, and <b>one genome for every eukaryotic class</b> DTOL+ is missing.
+  Each genome gets a <b>quality score from 0 to 4</b>, one point per criterion; move the thresholds to see how the picture changes.</div>
+</header>
+<main>
+<div class="tabs" role="tablist">
+  <button class="tab on" data-p="explore">Explore</button>
+  <button class="tab" data-p="figures">Figures</button>
+  <button class="tab" data-p="about">How the score works</button>
+</div>
+
+<section class="panel on" id="explore">
+  <div class="card">
+    <div class="controls">
+      <div class="ctl"><label>1 · Good contig N50 ≥ <span id="vN50"></span></label>
+        <div class="row"><input type="range" id="n50" min="0" max="5" step="0.05"><input type="number" id="n50n" min="0" step="10"> kb</div>
+        <div class="hint">contig N50 from NCBI or the paper</div></div>
+      <div class="ctl"><label>2 · BUSCO complete ≥ <span id="vBUSCO"></span></label>
+        <div class="row"><input type="range" id="busco" min="0" max="100" step="1"><input type="number" id="buscon" min="0" max="100"> %</div>
+        <div class="hint">eukaryota_odb10 (compleasm or paper), else the paper's lineage set. Duplication is shown, never penalised.</div></div>
+      <div class="ctl"><label>3 · Long reads</label>
+        <div class="checks">
+          <label><input type="checkbox" id="lrHiFi" checked> HiFi</label>
+          <label><input type="checkbox" id="lrONT" checked> ONT</label>
+          <label><input type="checkbox" id="lrPB" checked> PacBio, type not recorded</label>
+          <label><input type="checkbox" id="lrCLR"> PacBio CLR</label></div>
+        <div class="hint">ONT+Illumina hybrids count as ONT; CLR off by default</div></div>
+      <div class="ctl"><label>4 · Good contig auN ≥ <span id="vAUN"></span></label>
+        <div class="row"><input type="range" id="aun" min="0" max="5" step="0.05"><input type="number" id="aunn" min="0" step="10"> kb</div>
+        <div class="hint">auN = Σ len² / total, from our FASTA scan (contigs split at ≥10 N)</div></div>
+    </div>
+    <details style="margin-top:12px"><summary>Filters</summary>
+      <div class="controls" style="margin-top:10px">
+        <div class="ctl"><label>Set</label><div class="checks" id="sets"></div></div>
+        <div class="ctl"><label>Group</label><select id="group"><option value="">all groups</option></select></div>
+        <div class="ctl"><label>Show</label><div class="checks">
+          <label><input type="checkbox" id="onlyHost"> host-associated only</label>
+          <label><input type="checkbox" id="onlySole"> only genome of its lineage</label></div></div>
+        <div class="ctl"><label>Minimum score</label><select id="minScore"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+        <div class="ctl"><label>Search</label><input type="search" id="q" placeholder="organism, class, accession…" style="width:100%"></div>
+        <div class="ctl"><label>Missing metric</label><div class="checks">
+          <label><input type="radio" name="missing" value="zero" checked> scores 0</label>
+          <label><input type="radio" name="missing" value="scale"> score scaled to available criteria</label></div></div>
+      </div>
+    </details>
+    <div class="row" style="margin-top:10px"><button class="small" id="reset">Reset thresholds</button><button class="small" id="csv">Download this view (CSV)</button><span class="muted" id="count"></span></div>
+  </div>
+
+  <div class="card">
+    <div class="summary" id="tiles"></div>
+    <div class="bars" id="bars"></div>
+    <div class="legend" id="blegend"></div>
+  </div>
+
+  <div class="tablewrap"><table id="tbl"><thead></thead><tbody></tbody></table></div>
+  <p class="muted"><span class="pill host">parasite</span> <span class="pill host">symbiont</span> rows are shaded: host-associated genomes are often reduced, so a low BUSCO can be biology, not a bad assembly (their BUSCO cell is outlined when it misses the threshold).
+  <span class="pill sole">only genome</span> = no other genome in DTOL+ or this list shares its phylum/class/order/family. Hatched square = metric not available.</p>
+</section>
+
+<section class="panel" id="figures">
+  <div class="figs">
+    <figure class="card"><a href="figures/schematic_tree_filled.pdf"><img src="figures/schematic_tree_filled.png" alt="Schematic tree after filling"></a>
+      <figcaption><b>Tree after adding everything.</b> DTOL+ classes (grey), the 97 candidates (squares), one gap-filler per missing class (purple), classes with no genome anywhere (empty). <a href="figures/schematic_tree_filled.pdf">PDF</a></figcaption></figure>
+    <figure class="card"><a href="figures/schematic_tree.pdf"><img src="figures/schematic_tree.png" alt="Schematic tree before filling"></a>
+      <figcaption><b>Tree today.</b> DTOL+ coverage, the 97 candidates and the missing classes with an NCBI genome. <a href="figures/schematic_tree.pdf">PDF</a></figcaption></figure>
+    <figure class="card"><a href="figures/sampling_by_clade.pdf"><img src="figures/sampling_by_clade.png" alt="Sampling by clade and family"></a>
+      <figcaption><b>Sampling by clade and family.</b> Genomes already in DTOL+ vs candidates. <a href="figures/sampling_by_clade.pdf">PDF</a></figcaption></figure>
+  </div>
+  <p class="muted">Tables: <a href="data/to_add_candidates.xlsx">to_add_candidates.xlsx</a> · <a href="data/class_coverage.xlsx">class_coverage.xlsx</a> · <a href="data.json">data.json</a></p>
+</section>
+
+<section class="panel" id="about">
+  <div class="card">
+    <h3 style="margin-top:0">Score (0–4): one point each</h3>
+    <ol>
+      <li><b>Good contig N50</b> (default ≥ 1 Mb).</li>
+      <li><b>BUSCO completeness &gt; threshold</b> (default 80%). We ran compleasm 0.2.10 (eukaryota_odb10) on every NCBI candidate; for genomes only in papers the paper's own BUSCO is used and labelled. Gap-fillers mostly have no BUSCO yet. <b>Duplication is reported but not penalised</b> (polyploids, WGD and haplotype-rich assemblies are expected).</li>
+      <li><b>Long reads</b>: HiFi or ONT (incl. hybrids with Illumina); PacBio with no recorded read type counts by default; CLR does not (toggle).</li>
+      <li><b>Good contig auN</b> (default ≥ 1 Mb), from our own scan of the FASTA. Not available for paper-only genomes or gap-fillers yet.</li>
+    </ol>
+    <h3>Caveats</h3>
+    <ul>
+      <li><b>Host-associated genomes</b> (parasites, symbionts, lichen fungi) are flagged from the literature. Their genomes are often reduced, so they miss BUSCOs even when the assembly is excellent (e.g. <i>Giardia</i> 21% with a 2.5 Mb auN).</li>
+      <li>Eukaryota_odb10 also under-scores divergent free-living lineages (red algae, Metamonada, euglenids).</li>
+      <li>Gap-fillers were chosen automatically from GenBank (best level, contig N50 and read type per class); metagenome-derived or partial assemblies were used only when nothing else exists (see caveats column).</li>
+      <li>Read type comes from NCBI's sequencing-technology field; "PacBio, type not recorded" can be either HiFi or CLR.</li>
+    </ul>
+    <p class="muted" id="built"></p>
+  </div>
+</section>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+const DEF = {n50: 1000, busco: 80, aun: 1000};
+const SETCOL = {"candidate": "var(--blue)", "downsampled gymnosperm": "var(--grey)", "class gap-filler": "var(--violet)"};
+const SCOL = ["var(--s0)", "var(--s1)", "var(--s2)", "var(--s3)", "var(--s4)"];
+let G = [], GORDER = [], sortKey = "score", sortDir = -1;
+const logToKb = v => v <= 0 ? 0 : Math.round(Math.pow(10, v));      // slider 0..5 -> 1 kb .. 100 Mb
+const kbToLog = kb => kb <= 0 ? 0 : Math.log10(kb);
+const fmtKb = kb => kb == null ? "–" : kb >= 1000 ? (kb / 1000).toFixed(kb >= 10000 ? 0 : 1) + " Mb" : Math.round(kb) + " kb";
+const fmtN = (v, d = 1) => v == null ? "–" : (+v).toFixed(d);
+
+function state() {
+  return {
+    n50: +$("#n50n").value, busco: +$("#buscon").value, aun: +$("#aunn").value,
+    lr: {HiFi: $("#lrHiFi").checked, ONT: $("#lrONT").checked, PB: $("#lrPB").checked, CLR: $("#lrCLR").checked},
+    sets: [...document.querySelectorAll("#sets input:checked")].map(x => x.value),
+    group: $("#group").value, host: $("#onlyHost").checked, sole: $("#onlySole").checked,
+    min: +$("#minScore").value, q: $("#q").value.trim().toLowerCase(),
+    missing: document.querySelector("input[name=missing]:checked").value
+  };
+}
+function longRead(rt, lr) {
+  if (!rt) return false;
+  const hasONT = /ONT/.test(rt), hifi = /HiFi/.test(rt), clr = /^CLR/.test(rt), pb = /PacBio \(unresolved/.test(rt);
+  return (hifi && lr.HiFi) || (hasONT && lr.ONT) || (clr && lr.CLR) || (pb && (lr.PB || /HiFi/.test(rt)));
+}
+function score(g, s) {
+  // each criterion: 1 pass, 0 fail, null unknown
+  const c = [
+    g.n50_kb == null ? null : (g.n50_kb >= s.n50 ? 1 : 0),
+    g.busco_c == null ? null : (g.busco_c >= s.busco ? 1 : 0),
+    (g.read_type && g.read_type !== "no tech recorded") ? (longRead(g.read_type, s.lr) ? 1 : 0) : null,
+    g.aun_kb == null ? null : (g.aun_kb >= s.aun ? 1 : 0)];
+  const known = c.filter(x => x != null).length, pts = c.reduce((a, x) => a + (x || 0), 0);
+  const sc = s.missing === "scale" && known ? Math.round(pts * 4 / known * 10) / 10 : pts;
+  return {c, pts, sc, known};
+}
+function render() {
+  const s = state();
+  $("#vN50").textContent = fmtKb(s.n50); $("#vBUSCO").textContent = s.busco + "%"; $("#vAUN").textContent = fmtKb(s.aun);
+  const rows = G.map(g => Object.assign({}, g, {_s: score(g, s)})).filter(g =>
+    s.sets.includes(g.set) && (!s.group || g.group === s.group) && (!s.host || g.host) && (!s.sole || g.sole) &&
+    g._s.sc >= s.min && (!s.q || [g.organism, g.cls, g.lineage, g.accession, g.group, g.family].join(" ").toLowerCase().includes(s.q)));
+  const key = r => sortKey === "score" ? r._s.sc : r[sortKey];
+  rows.sort((a, b) => { const x = key(a), y = key(b);
+    if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1;
+    return (typeof x === "number" ? x - y : String(x).localeCompare(String(y))) * sortDir; });
+  $("#count").textContent = `${rows.length} of ${G.length} genomes shown`;
+  // tiles: score distribution of the filtered set
+  const bins = [0, 0, 0, 0, 0]; rows.forEach(r => bins[Math.min(4, Math.floor(r._s.sc))]++);
+  $("#tiles").innerHTML = bins.map((n, i) => `<div class="tile"><div class="n">${n}</div><div class="l"><span class="badge ${'s' + i}" style="background:${SCOL[i]}">${i}</span> point${i === 1 ? "" : "s"}</div></div>`).join("") +
+    `<div class="tile"><div class="n">${rows.filter(r => r.host).length}</div><div class="l">host-associated</div></div>`;
+  // bars per group
+  const groups = GORDER.filter(gp => rows.some(r => r.group === gp));
+  const max = Math.max(1, ...groups.map(gp => rows.filter(r => r.group === gp).length));
+  $("#bars").innerHTML = groups.map(gp => { const rr = rows.filter(r => r.group === gp); const b = [0, 0, 0, 0, 0];
+    rr.forEach(r => b[Math.min(4, Math.floor(r._s.sc))]++);
+    return `<div class="brow"><div>${gp}</div><div class="btrack" style="width:${rr.length / max * 100}%">${b.map((n, i) => n ? `<span title="${n} with score ${i}" style="flex:${n};background:${SCOL[i]}"></span>` : "").join("")}</div><div class="num">${rr.length}</div></div>`; }).join("");
+  $("#blegend").innerHTML = SCOL.map((c, i) => `<span><i style="background:${c}"></i>score ${i}</span>`).join("");
+  // table
+  const cols = [["score", "Score", 1], ["organism", "Organism"], ["set", "Set"], ["group", "Group"], ["cls", "Class / lineage"],
+    ["read_type", "Reads"], ["n50_kb", "Contig N50", 1], ["aun_kb", "Contig auN", 1], ["busco_c", "BUSCO C %", 1], ["busco_d", "D %", 1],
+    ["size_mb", "Size Mb", 1], ["level", "Level"], ["accession", "Accession / data"], ["gpu_h", "Helixer GPU-h", 1], ["caveat", "Notes & caveats"]];
+  $("#tbl thead").innerHTML = "<tr>" + cols.map(([k, l, n]) => `<th class="${n ? "num" : ""}" data-k="${k}">${l}${sortKey === k ? (sortDir > 0 ? " ▲" : " ▼") : ""}</th>`).join("") + "</tr>";
+  const dot = v => `<b class="${v === 1 ? "y" : v == null ? "u" : ""}"></b>`;
+  $("#tbl tbody").innerHTML = rows.map(r => { const S = r._s; const sc = Math.min(4, Math.floor(S.sc));
+    const crit = ["N50", "BUSCO", "long reads", "auN"].map((n, i) => `${n}: ${S.c[i] == null ? "n/a" : S.c[i] ? "yes" : "no"}`).join(" · ");
+    const lowHost = r.host && r.busco_c != null && r.busco_c < s.busco;
+    const acc = r.url ? `<a href="${r.url}" target="_blank" rel="noopener">${r.accession || "link"}</a>` : r.accession;
+    return `<tr class="${r.host ? "host" : ""}">
+      <td class="num"><span class="score" title="${crit}"><span class="badge s${sc}" style="background:${SCOL[sc]}">${S.sc}</span><span class="dots">${S.c.map(dot).join("")}</span></span></td>
+      <td class="org">${r.organism}<br>${r.host ? `<span class="pill host">${r.host}</span>` : ""}${r.sole ? `<span class="pill sole" title="${r.sole}">only genome</span>` : ""}</td>
+      <td><span class="pill" style="border:1px solid ${SETCOL[r.set]};background:transparent">${r.set}</span><br><span class="muted">${r.source}</span></td>
+      <td>${r.group}</td><td>${r.cls || r.lineage}${r.family ? `<br><span class="muted">${r.family}</span>` : ""}</td>
+      <td>${r.read_type || "–"}</td><td class="num">${fmtKb(r.n50_kb)}</td><td class="num">${fmtKb(r.aun_kb)}</td>
+      <td class="num"><span class="${lowHost ? "warn" : ""}" title="${r.busco_lineage}">${fmtN(r.busco_c)}</span></td><td class="num">${fmtN(r.busco_d)}</td>
+      <td class="num">${r.size_mb == null ? "–" : Math.round(r.size_mb).toLocaleString()}</td><td>${r.level}</td>
+      <td>${acc}<br><span class="muted">${r.data_source}</span></td><td class="num">${fmtN(r.gpu_h)}</td>
+      <td class="muted" style="min-width:260px">${[r.note, r.caveat].filter(Boolean).join(" — ").slice(0, 400)}</td></tr>`; }).join("");
+  window._rows = rows;
+}
+function sync(rangeId, numId, toVal, fromVal) {
+  const r = $("#" + rangeId), n = $("#" + numId);
+  r.addEventListener("input", () => { n.value = toVal(+r.value); render(); });
+  n.addEventListener("input", () => { r.value = fromVal(+n.value); render(); });
+}
+function reset() {
+  $("#n50n").value = DEF.n50; $("#n50").value = kbToLog(DEF.n50); $("#aunn").value = DEF.aun; $("#aun").value = kbToLog(DEF.aun);
+  $("#buscon").value = DEF.busco; $("#busco").value = DEF.busco;
+  $("#lrHiFi").checked = $("#lrONT").checked = $("#lrPB").checked = true; $("#lrCLR").checked = false; render();
+}
+function csv() {
+  const k = ["score", "N50_pt", "BUSCO_pt", "longread_pt", "auN_pt", "organism", "set", "source", "group", "cls", "family", "read_type", "n50_kb", "aun_kb", "busco_c", "busco_d", "busco_lineage", "size_mb", "level", "accession", "url", "data_source", "host", "sole", "gpu_h", "note", "caveat"];
+  const esc = v => v == null ? "" : /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : v;
+  const lines = [k.join(",")].concat(window._rows.map(r => [r._s.sc, ...r._s.c, ...k.slice(5).map(x => r[x])].map(esc).join(",")));
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([lines.join("\n")], {type: "text/csv"}));
+  a.download = "dtol_plus_genomes_view.csv"; a.click();
+}
+fetch("data.json").then(r => r.json()).then(d => {
+  G = d.genomes; GORDER = d.meta.groups;
+  $("#sets").innerHTML = Object.keys(d.meta.sets).map(s => `<label><input type="checkbox" value="${s}" ${s === "downsampled gymnosperm" ? "" : "checked"}> ${s} (${d.meta.sets[s]})</label>`).join("");
+  d.meta.groups.filter(g => G.some(x => x.group === g)).forEach(g => $("#group").insertAdjacentHTML("beforeend", `<option>${g}</option>`));
+  sync("n50", "n50n", logToKb, kbToLog); sync("aun", "aunn", logToKb, kbToLog); sync("busco", "buscon", v => v, v => v);
+  document.querySelectorAll("#explore input, #explore select").forEach(e => e.addEventListener("change", render));
+  $("#q").addEventListener("input", render);
+  $("#reset").onclick = reset; $("#csv").onclick = csv;
+  $("#tbl thead").addEventListener("click", e => { const k = e.target.closest("th")?.dataset.k; if (!k) return;
+    sortDir = sortKey === k ? -sortDir : (k === "organism" || k === "group" ? 1 : -1); sortKey = k; render(); });
+  $("#built").textContent = `${G.length} genomes. Data built ${d.meta.built || ""}.`;
+  reset();
+});
+document.querySelectorAll(".tab").forEach(t => t.onclick = () => {
+  document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x === t));
+  document.querySelectorAll(".panel").forEach(p => p.classList.toggle("on", p.id === t.dataset.p));
+});
+</script>
+</body>
+</html>
