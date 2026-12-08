@@ -178,6 +178,13 @@ details summary{cursor:pointer;font-weight:600}
       <span><svg width="12" height="12"><circle cx="6" cy="6" r="4" fill="none" stroke="var(--axis)" stroke-width="1.5"/></svg> no genome yet</span>
       <span>★ only genome of its lineage · <span class="pill host">parasite/symbiont</span> label in amber</span>
     </div>
+    <div class="tlegend" style="margin-top:6px">
+      <span>Right-hand columns = the four scoring metrics (live thresholds):</span>
+      <span><svg width="22" height="12"><rect x="1" y="1" width="20" height="10" rx="3" fill="var(--blue)" fill-opacity=".2" stroke="var(--blue)" stroke-width=".8"/></svg> passes</span>
+      <span><svg width="22" height="12"><rect x="1" y="1" width="20" height="10" rx="3" fill="none" stroke="var(--axis)" stroke-width=".8"/></svg> fails</span>
+      <span><svg width="22" height="12"><defs><pattern id="hNAleg" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="4" stroke="var(--axis)" stroke-width="1.2"/></pattern></defs><rect x="1" y="1" width="20" height="10" rx="3" fill="url(#hNAleg)" stroke="var(--axis)" stroke-width=".8"/></svg> not available</span>
+      <span class="muted">Reads: PacBio? = PacBio, type not recorded · PacBio* = Sanger ToL PacBio (HiFi)</span>
+    </div>
     <div class="muted" style="margin-top:6px">Schematic: NCBI taxonomy with the Burki et al. 2020 backbone; branch lengths mean nothing. Scroll to zoom, drag to pan, hover for details, click a genome to open it in the table.</div>
   </div>
   <div id="treebox"></div>
@@ -312,7 +319,15 @@ function renderPlan(s) {
 }
 
 // ---------------- interactive tree ----------------
-let TREE = null, byOrg = {}, byAcc = {}, tSel = null, tZoom = null;
+let TREE = null, byOrg = {}, byAcc = {}, tSel = null, tZoom = null, tMetW = 400;
+const MCOLS = ["N50", "BUSCO", "Reads", "auN"], MW = [58, 46, 78, 58], MX = [0, 58, 104, 182];
+const shortRT = rt => !rt || rt === "no tech recorded" ? null : rt.replace("PacBio (unresolved; Sanger ToL = HiFi)", "PacBio*")
+  .replace("PacBio (unresolved)", "PacBio?").replace("short-read", "short");
+function metricVals(gg, s) {   // text shown in each column; pass/fail comes from score()
+  const S = score(gg, s);
+  return {c: S.c, txt: [gg.n50_kb == null ? "n/a" : fmtKb(gg.n50_kb), gg.busco_c == null ? "n/a" : fmtN(gg.busco_c) + "%",
+    shortRT(gg.read_type) || "n/a", gg.aun_kb == null ? "n/a" : fmtKb(gg.aun_kb)]};
+}
 function treeGenome(d) { return d.t === "cand" ? byOrg[d.k] : d.t === "fill" ? byAcc[d.k] : null; }
 function drawTree() {
   if (!TREE || !window.d3) return;
@@ -336,6 +351,22 @@ function drawTree() {
   tSel = tips;
   tips.append("path").attr("class", "mk");
   tips.append("text").attr("x", 9).attr("dy", "0.35em").attr("font-size", 11).attr("class", "lb");
+  // ---- the four scoring metrics, in aligned columns to the right of the labels
+  const labLen = d => { const gg = treeGenome(d.data); return (d.data.l || "").length + (gg && gg.sole && d.data.t === "cand" ? 3 : 0) + (gg && gg.redundant ? 13 : 0); };
+  const labW = 9 + 6.2 * Math.max(10, ...root.leaves().map(labLen)) + 16;
+  svg.append("defs").html(`<pattern id="hatchNA" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="var(--surface)"/><line x1="0" y1="0" x2="0" y2="4" stroke="var(--axis)" stroke-width="1.2"/></pattern>`);
+  const top = d3.min(root.leaves(), d => d.x) - 14;
+  const hdr = g.append("g").attr("transform", `translate(${W + labW},${top})`);
+  MCOLS.forEach((m, i) => hdr.append("text").attr("x", MX[i] + MW[i] / 2).attr("text-anchor", "middle").attr("font-size", 10.5)
+    .attr("font-weight", 600).attr("fill", "var(--ink2)").attr("class", "mh").attr("data-i", i).text(m));
+  const withG = tips.filter(d => treeGenome(d.data));
+  withG.append("line").attr("class", "lead").attr("y1", 0).attr("y2", 0).attr("x1", d => 9 + 6.2 * labLen(d) + 6).attr("x2", labW - 4)
+    .attr("stroke", "var(--line)").attr("stroke-dasharray", "1,3");
+  const cells = withG.append("g").attr("class", "met").attr("transform", `translate(${labW},0)`)
+    .selectAll("g").data(d => MCOLS.map((m, i) => ({i, d}))).join("g").attr("transform", c => `translate(${MX[c.i]},0)`);
+  cells.append("rect").attr("x", 0).attr("y", -6.5).attr("width", c => MW[c.i] - 4).attr("height", 13).attr("rx", 3);
+  cells.append("text").attr("x", c => (MW[c.i] - 4) / 2).attr("dy", "0.35em").attr("text-anchor", "middle").attr("font-size", 10);
+  tMetW = labW + MX[3] + MW[3];
   tips.style("cursor", d => treeGenome(d.data) ? "pointer" : "default")
     .on("mousemove", (ev, d) => { const gg = treeGenome(d.data), t = $("#tip"); t.style.display = "block";
       t.style.left = (ev.clientX + 14) + "px"; t.style.top = (ev.clientY + 10) + "px";
@@ -352,7 +383,7 @@ function drawTree() {
       document.querySelector('.tab[data-p="explore"]').click(); render(); });
   colorTree();
   tZoom = d3.zoom().scaleExtent([0.1, 4]).on("zoom", e => g.attr("transform", e.transform));
-  svg.call(tZoom); fitTree(W + 420, H);
+  svg.call(tZoom); fitTree(W + tMetW + 20, H);
 }
 function fitTree(w, h) {
   const box = $("#treebox"), bw = box.clientWidth || 1000, bh = box.clientHeight || 700;
@@ -373,6 +404,17 @@ function colorTree() {
       if (gg && gg.host) return "var(--hostline)";
       return d.data.t === "fill" ? "var(--violet)" : d.data.t === "cand" ? "var(--ink)" : d.data.t === "none" ? "var(--axis)" : "var(--ink2)"; })
     .attr("font-style", d => (d.data.t === "cand" || d.data.t === "fill") ? "italic" : "normal");
+  // metric columns: shaded blue = passes the current threshold, outline = fails, hatched = not available
+  const thr = [`≥ ${fmtKb(s.n50)}`, `≥ ${s.busco}%`, "long", `≥ ${fmtKb(s.aun)}`];
+  d3.selectAll("#treebox .mh").text(function () { const i = +this.dataset.i; return MCOLS[i]; })
+    .append("title").text(function () { const i = +this.parentNode.dataset.i; return `${MCOLS[i]} ${thr[i]}`; });
+  tSel.selectAll(".met > g").each(function (c) {
+    const gg = treeGenome(c.d.data); if (!gg) return; const v = metricVals(gg, s), p = v.c[c.i];
+    const el = d3.select(this);
+    el.select("rect").attr("fill", p === 1 ? "var(--blue)" : p == null ? "url(#hatchNA)" : "none")
+      .attr("fill-opacity", p === 1 ? 0.2 : 1).attr("stroke", p === 1 ? "var(--blue)" : "var(--axis)").attr("stroke-width", 0.8);
+    el.select("text").text(v.txt[c.i]).attr("fill", p == null ? "var(--ink2)" : "var(--ink)").attr("font-weight", p === 1 ? 600 : 400);
+  });
 }
 function sync(rangeId, numId, toVal, fromVal) {
   const r = $("#" + rangeId), n = $("#" + numId);
@@ -385,7 +427,7 @@ function reset() {
   $("#lrHiFi").checked = $("#lrONT").checked = $("#lrPB").checked = true; $("#lrCLR").checked = false; render();
 }
 function csv() {
-  const k = ["score", "N50_pt", "BUSCO_pt", "longread_pt", "auN_pt", "organism", "set", "source", "group", "cls", "family", "read_type", "n50_kb", "aun_kb", "busco_c", "busco_d", "busco_lineage", "size_mb", "level", "accession", "url", "data_source", "host", "sole", "gpu_h", "note", "caveat"];
+  const k = ["score", "N50_pt", "BUSCO_pt", "longread_pt", "auN_pt", "organism", "set", "source", "group", "cls", "family", "read_type", "n50_kb", "aun_kb", "busco_c", "busco_d", "busco_lineage", "size_mb", "level", "accession", "url", "data_source", "host", "sole", "note", "caveat"];
   const esc = v => v == null ? "" : /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : v;
   const lines = [k.join(",")].concat(window._rows.map(r => [r._s.sc, ...r._s.c, ...k.slice(5).map(x => r[x])].map(esc).join(",")));
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([lines.join("\n")], {type: "text/csv"}));
