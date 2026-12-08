@@ -123,6 +123,7 @@ dtol_in = {}
 for row in _g[1:]:
     dd = dict(zip(_g[0], row))
     if dd.get("NCBI_family"): dtol_in.setdefault(dd["NCBI_family"], []).append(dd["organism"])
+KEEP_ALWAYS = {"Cyanidioschyzon merolae", "Chlorella sorokiniana"}   # model organisms, kept by Jacob (2026-12-08)
 for f, xs in fam.items():
     gym = xs[0]["group"] == "Land plants: gymnosperms"
     slots = 2 if gym else 1
@@ -133,6 +134,7 @@ for f, xs in fam.items():
                                      x["round"], -(x["n50_kb"] or 0)))
     keep = rank[:free]
     for x in rank[free:]:
+        if x["organism"] in KEEP_ALWAYS: continue
         names = dtol_in.get(f, [])[:3]
         same_genus = any(n.split()[0] == x["organism"].split()[0] for n in names)
         why = (f"{f}: DTOL+ already has {', '.join(names)}" + (" (same genus)" if same_genus else " (different genus: check)")) if have \

@@ -4,9 +4,9 @@
 {
 "round": "1 \u00b7 Ian",
 "proposed": 50,
-"redundant": 15,
-"kept": 35,
-"score4": 14,
+"redundant": 13,
+"kept": 37,
+"score4": 15,
 "score3": 12
 },
 {
@@ -23,7 +23,7 @@
 "redundant": 0,
 "kept": 120,
 "score4": 0,
-"score3": 14
+"score3": 15
 }
 ],
 "groups": [
@@ -1476,7 +1476,7 @@
 "citation": "",
 "round": "1 \u00b7 Ian",
 "family_key": "Cyanidiaceae",
-"redundant": "Cyanidiaceae: DTOL+ already has Cyanidium caldarium (different genus: check)"
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -1662,7 +1662,7 @@
 "citation": "",
 "round": "1 \u00b7 Ian",
 "family_key": "Chlorellaceae",
-"redundant": "Chlorellaceae: DTOL+ already has Marvania coccoides, Pseudochloris wilhelmii, Pseudochloris sp. RCC4743 (different genus: check)"
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -3760,9 +3760,9 @@
 "n50_kb": 13711.7,
 "aun_kb": 15930.0,
 "scaf_n50_kb": 23417.6,
-"busco_c": null,
-"busco_d": null,
-"busco_lineage": "pending",
+"busco_c": 0.0,
+"busco_d": 0.0,
+"busco_lineage": "eukaryota_odb10 (compleasm, run locally)",
 "sole": "only genome of class Rhynchonellata",
 "host": "",
 "note": "",
@@ -4471,7 +4471,7 @@
 "tech": "PacBio,Arima2",
 "size_mb": 185.5,
 "n50_kb": 1297.4,
-"aun_kb": null,
+"aun_kb": 1396.2,
 "scaf_n50_kb": 8518.4,
 "busco_c": null,
 "busco_d": null,
