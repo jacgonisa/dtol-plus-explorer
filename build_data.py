@@ -102,7 +102,7 @@ for _, r in gf.iterrows():
                      busco_lineage="eukaryota_odb10 (compleasm, run locally)" if local_busco(r["accession"]) else "pending",
                      sole=f"only genome of class {r['class']}", host=host(r["organism"]), note=txt(r.get("note")),
                      caveat=txt(r["QC_flags"]), gpu_h=num(r["est_Helixer_GPU_h"]), citation=""))
-# ---------------- addition rounds + redundancy (cost efficiency) ----------------
+# ---------------- addition rounds + redundancy (keeps the final pangenome run lean: every genome counts) ----------------
 ROUND = {"Ian_to_add": "1 · Ian", "Jacob": "2 · Jacob"}
 for x in recs:
     x["round"] = "3 · Gap-filling" if x["set"] == "class gap-filler" else ("dropped (gymnosperm downsampling)" if x["set"] == "downsampled gymnosperm" else ROUND[x["source"]])
@@ -123,7 +123,6 @@ dtol_in = {}
 for row in _g[1:]:
     dd = dict(zip(_g[0], row))
     if dd.get("NCBI_family"): dtol_in.setdefault(dd["NCBI_family"], []).append(dd["organism"])
-CHEAP = 1.0   # GPU-h: removing a genome this cheap saves nothing, so it is never flagged
 for f, xs in fam.items():
     gym = xs[0]["group"] == "Land plants: gymnosperms"
     slots = 2 if gym else 1
@@ -131,16 +130,15 @@ for f, xs in fam.items():
     free = max(slots - have, 0)
     if len(xs) <= free: continue
     rank = sorted(xs, key=lambda x: (-dscore(x), 0 if x["data_source"] in ("NCBI",) or "figshare" in x["data_source"] or "GWH" in x["data_source"] else 1,
-                                     x["round"], x["gpu_h"] or 0))
+                                     x["round"], -(x["n50_kb"] or 0)))
     keep = rank[:free]
     for x in rank[free:]:
-        if (x["gpu_h"] or 0) < CHEAP: continue
         names = dtol_in.get(f, [])[:3]
         same_genus = any(n.split()[0] == x["organism"].split()[0] for n in names)
         why = (f"{f}: DTOL+ already has {', '.join(names)}" + (" (same genus)" if same_genus else " (different genus: check)")) if have \
               else f"{f}: kept {', '.join(k['organism'] for k in keep)}"
         if have and keep: why += f"; kept {', '.join(k['organism'] for k in keep)}"
-        x["redundant"] = why + f" (saves {x['gpu_h']:.0f} GPU-h)"
+        x["redundant"] = why
 for x in recs:
     if x["url"] and not x["url"].startswith("http"):
         m = re.search(r"https?://\S+", x["url"]); x["url"] = m.group(0).rstrip(").,;") if m else ""
@@ -149,8 +147,13 @@ plan = []
 for rd in ["1 · Ian", "2 · Jacob", "3 · Gap-filling"]:
     xs = [x for x in recs if x["round"] == rd]; kept = [x for x in xs if not x["redundant"]]
     plan.append(dict(round=rd, proposed=len(xs), redundant=len(xs) - len(kept), kept=len(kept),
-                     gpu_h_all=round(sum(x["gpu_h"] or 0 for x in xs)), gpu_h_kept=round(sum(x["gpu_h"] or 0 for x in kept)),
                      score4=sum(dscore(x) == 4 for x in kept), score3=sum(dscore(x) == 3 for x in kept)))
 meta = dict(plan=plan, groups=GORDER, built=datetime.date.today().isoformat(), n=len(recs), sets={s: sum(1 for x in recs if x["set"] == s) for s in ["candidate", "downsampled gymnosperm", "class gap-filler"]})
+for x in recs:
+    x.pop("gpu_h", None)   # compute cost is not the concern on the site (the final pangenome run is)
+    for k in ("caveat", "note"):
+        if x.get(k):
+            x[k] = re.sub(r"\s*\(Helixer cost\)", "", x[k]).replace("Cheaper alternative", "Smaller alternative") \
+                   .replace("so a cheap second fern clade", "a second fern clade")
 json.dump(dict(meta=meta, genomes=recs), open(os.path.join(S, "data.json"), "w"), indent=0, allow_nan=False)
 print(meta, "host-associated:", sum(1 for x in recs if x["host"]))

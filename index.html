@@ -101,10 +101,10 @@ details summary{cursor:pointer;font-weight:600}
   <div class="card">
     <h3 style="margin:0 0 6px">Three addition rounds</h3>
     <div class="muted">Round 1 = every genome on Ian's list · Round 2 = Jacob's additions · Round 3 = one genome for each eukaryotic class still missing.
-    Redundancy removal (for cost): at most <b>one genome per family</b> (two per gymnosperm family, as agreed), counting the genomes DTOL+ already has;
-    the best-scoring genome is kept (ties: downloadable, earlier round, cheaper). Genomes under 1 GPU-h are never removed, since dropping them saves nothing.</div>
+    Redundancy removal (to keep the final pangenome run lean, where every extra genome counts): at most <b>one genome per family</b> (two per gymnosperm family, as agreed), counting the genomes DTOL+ already has;
+    the best-scoring genome is kept (ties: downloadable, then earlier round, then higher contig N50).</div>
     <div class="tablewrap" style="max-height:none"><table id="planTbl"><thead><tr><th>Round</th><th class="num">Proposed</th><th class="num">Redundant</th><th class="num">Kept</th>
-      <th class="num">Helixer GPU-h (all)</th><th class="num">GPU-h (kept)</th><th>Score of kept genomes (live, Explore thresholds)</th></tr></thead><tbody></tbody></table></div>
+      <th>Score of kept genomes (live, Explore thresholds)</th></tr></thead><tbody></tbody></table></div>
   </div>
   <div class="card"><h3 style="margin:0 0 6px">Removed as redundant</h3><div id="redList"></div></div>
 </section>
@@ -280,7 +280,7 @@ function render() {
   // table
   const cols = [["score", "Score", 1], ["organism", "Organism"], ["round", "Round"], ["group", "Group"], ["cls", "Class / lineage"],
     ["read_type", "Reads"], ["n50_kb", "Contig N50", 1], ["aun_kb", "Contig auN", 1], ["busco_c", "BUSCO C %", 1], ["busco_d", "D %", 1],
-    ["size_mb", "Size Mb", 1], ["level", "Level"], ["accession", "Accession / data"], ["gpu_h", "Helixer GPU-h", 1], ["caveat", "Notes & caveats"]];
+    ["size_mb", "Size Mb", 1], ["level", "Level"], ["accession", "Accession / data"], ["caveat", "Notes & caveats"]];
   $("#tbl thead").innerHTML = "<tr>" + cols.map(([k, l, n]) => `<th class="${n ? "num" : ""}" data-k="${k}">${l}${sortKey === k ? (sortDir > 0 ? " ▲" : " ▼") : ""}</th>`).join("") + "</tr>";
   const dot = v => `<b class="${v === 1 ? "y" : v == null ? "u" : ""}"></b>`;
   $("#tbl tbody").innerHTML = rows.map(r => { const S = r._s; const sc = Math.min(4, Math.floor(S.sc));
@@ -295,7 +295,7 @@ function render() {
       <td>${r.read_type || "–"}</td><td class="num">${fmtKb(r.n50_kb)}</td><td class="num">${fmtKb(r.aun_kb)}</td>
       <td class="num"><span class="${lowHost ? "warn" : ""}" title="${r.busco_lineage}">${fmtN(r.busco_c)}</span></td><td class="num">${fmtN(r.busco_d)}</td>
       <td class="num">${r.size_mb == null ? "–" : Math.round(r.size_mb).toLocaleString()}</td><td>${r.level}</td>
-      <td>${acc}<br><span class="muted">${r.data_source}</span></td><td class="num">${fmtN(r.gpu_h)}</td>
+      <td>${acc}<br><span class="muted">${r.data_source}</span></td>
       <td class="muted" style="min-width:260px">${[r.redundant ? "REDUNDANT: " + r.redundant : "", r.note, r.caveat].filter(Boolean).join(" — ").slice(0, 400)}</td></tr>`; }).join("");
   window._rows = rows;
   colorTree(); renderPlan(s);
@@ -305,11 +305,9 @@ function renderPlan(s) {
   $("#planTbl tbody").innerHTML = PLAN.map(p => { const kept = G.filter(g => g.round === p.round && !g.redundant);
     const b = [0, 0, 0, 0, 0]; kept.forEach(g => b[Math.min(4, Math.floor(score(g, s).sc))]++);
     return `<tr><td><b>${p.round}</b></td><td class="num">${p.proposed}</td><td class="num">${p.redundant}</td><td class="num"><b>${p.kept}</b></td>
-      <td class="num">${p.gpu_h_all}</td><td class="num"><b>${p.gpu_h_kept}</b></td>
       <td>${b.map((n, i) => `<span class="badge s${i}" style="background:${SCOL[i]};margin-right:2px" title="score ${i}">${n}</span>`).join("")}</td></tr>`; }).join("") +
     `<tr><td><b>Total</b></td><td class="num">${PLAN.reduce((a, p) => a + p.proposed, 0)}</td><td class="num">${PLAN.reduce((a, p) => a + p.redundant, 0)}</td>
-     <td class="num"><b>${PLAN.reduce((a, p) => a + p.kept, 0)}</b></td><td class="num">${PLAN.reduce((a, p) => a + p.gpu_h_all, 0)}</td>
-     <td class="num"><b>${PLAN.reduce((a, p) => a + p.gpu_h_kept, 0)}</b></td><td class="muted">badge = number of genomes with that score</td></tr>`;
+     <td class="num"><b>${PLAN.reduce((a, p) => a + p.kept, 0)}</b></td><td class="muted">badge = number of genomes with that score</td></tr>`;
   $("#redList").innerHTML = G.filter(g => g.redundant).map(g => `<div style="margin:3px 0"><i>${g.organism}</i> <span class="muted">(${g.round})</span> — ${g.redundant}</div>`).join("") || "none";
 }
 
