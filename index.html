@@ -208,7 +208,7 @@ details summary{cursor:pointer;font-weight:600}
     <h3 style="margin-top:0">Score (0–4): one point each</h3>
     <ol>
       <li><b>Good contig N50</b> (default ≥ 1 Mb).</li>
-      <li><b>BUSCO completeness &gt; threshold</b> (default 80%). We ran compleasm 0.2.10 (eukaryota_odb10) on every NCBI candidate; for genomes only in papers the paper's own BUSCO is used and labelled. Gap-fillers mostly have no BUSCO yet. <b>Duplication is reported but not penalised</b> (polyploids, WGD and haplotype-rich assemblies are expected).</li>
+      <li><b>BUSCO completeness &gt; threshold</b> (default 80%). We ran compleasm 0.2.10 (eukaryota_odb10) on every NCBI candidate; for genomes only in papers the paper's own BUSCO is used and labelled. Gap-fillers are being run with the same compleasm setup; where a published BUSCO exists (37 of 120, from <a href="https://goat.genomehubs.org">GoaT</a>) it is shown as "pub." next to ours but not scored, because it uses other lineages (arthropoda, fungi, odb9...) and other tools. <b>Duplication is reported but not penalised</b> (polyploids, WGD and haplotype-rich assemblies are expected).</li>
       <li><b>Long reads</b>: HiFi or ONT (incl. hybrids with Illumina); PacBio with no recorded read type counts by default; CLR does not (toggle).</li>
       <li><b>Good contig auN</b> (default ≥ 1 Mb), from our own scan of the FASTA. Not available for paper-only genomes or gap-fillers yet.</li>
     </ol>
@@ -300,7 +300,7 @@ function render() {
       <td><span class="pill" style="border:1px solid ${SETCOL[r.set]};background:transparent">${r.round}</span>${r.redundant ? `<br><span class="pill" style="border:1px solid var(--s0);color:var(--s0);background:transparent" title="${r.redundant}">redundant</span>` : ""}</td>
       <td>${r.group}</td><td>${r.cls || r.lineage}${r.family ? `<br><span class="muted">${r.family}</span>` : ""}</td>
       <td>${r.read_type || "–"}</td><td class="num">${fmtKb(r.n50_kb)}</td><td class="num">${fmtKb(r.aun_kb)}</td>
-      <td class="num"><span class="${lowHost ? "warn" : ""}" title="${r.busco_lineage}">${fmtN(r.busco_c)}</span></td><td class="num">${fmtN(r.busco_d)}</td>
+      <td class="num"><span class="${lowHost ? "warn" : ""}" title="${r.busco_lineage}">${fmtN(r.busco_c)}</span>${r.busco_pub ? `<br><span class="muted" title="published BUSCO (not used in the score): ${r.busco_pub}">pub. ${r.busco_pub.match(/C:([\d.]+)%/)?.[1] ?? "?"}%</span>` : ""}</td><td class="num">${fmtN(r.busco_d)}</td>
       <td class="num">${r.size_mb == null ? "–" : Math.round(r.size_mb).toLocaleString()}</td><td>${r.level}</td>
       <td>${acc}<br><span class="muted">${r.data_source}</span></td>
       <td class="muted" style="min-width:260px">${[r.redundant ? "REDUNDANT: " + r.redundant : "", r.note, r.caveat].filter(Boolean).join(" — ").slice(0, 400)}</td></tr>`; }).join("");
@@ -375,6 +375,7 @@ function drawTree() {
       t.innerHTML = `<b><i>${gg.organism}</i></b><br>${gg.set} · ${gg.cls || gg.lineage}<br>Score <b>${S.sc}</b> — ` +
         ["N50", "BUSCO", "long reads", "auN"].map((n, i) => `${n} ${S.c[i] == null ? "n/a" : S.c[i] ? "✓" : "✗"}`).join(", ") +
         `<br>N50 ${fmtKb(gg.n50_kb)} · auN ${fmtKb(gg.aun_kb)} · BUSCO ${fmtN(gg.busco_c)}% · ${gg.read_type || "–"}` +
+        (gg.busco_pub ? `<br><span style="color:var(--ink2)">Published BUSCO: ${gg.busco_pub}</span>` : "") +
         (gg.host ? `<br><span style="color:var(--hostline)">${gg.host}</span>` : "") + (gg.sole ? `<br>${gg.sole}` : ""); })
     .on("mouseleave", () => $("#tip").style.display = "none")
     .on("click", (ev, d) => { const gg = treeGenome(d.data); if (!gg) return;
@@ -427,7 +428,7 @@ function reset() {
   $("#lrHiFi").checked = $("#lrONT").checked = $("#lrPB").checked = true; $("#lrCLR").checked = false; render();
 }
 function csv() {
-  const k = ["score", "N50_pt", "BUSCO_pt", "longread_pt", "auN_pt", "organism", "set", "source", "group", "cls", "family", "read_type", "n50_kb", "aun_kb", "busco_c", "busco_d", "busco_lineage", "size_mb", "level", "accession", "url", "data_source", "host", "sole", "note", "caveat"];
+  const k = ["score", "N50_pt", "BUSCO_pt", "longread_pt", "auN_pt", "organism", "set", "source", "group", "cls", "family", "read_type", "n50_kb", "aun_kb", "busco_c", "busco_d", "busco_lineage", "busco_pub", "size_mb", "level", "accession", "url", "data_source", "host", "sole", "note", "caveat"];
   const esc = v => v == null ? "" : /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : v;
   const lines = [k.join(",")].concat(window._rows.map(r => [r._s.sc, ...r._s.c, ...k.slice(5).map(x => r[x])].map(esc).join(",")));
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([lines.join("\n")], {type: "text/csv"}));

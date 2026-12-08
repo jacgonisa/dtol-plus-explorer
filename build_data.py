@@ -63,7 +63,13 @@ def local_busco(acc):
     f = os.path.join(LQ, "compleasm", f"{acc}.eukaryota_odb10.txt")
     if not os.path.exists(f): return None
     v = {k: float(x) for k, x in re.findall(r"^([SDFIM]):([\d.]+)%", open(f).read(), re.M)}
-    return (v["S"] + v["D"], v["D"]) if v else None
+    if not v or v.get("M", 0) >= 100: return None      # all-missing = failed run (compleasm 0.2.7 bug), never a real 0%
+    return (v["S"] + v["D"], v["D"])
+GOAT = {}   # published BUSCO from GoaT (various lineages/tools): shown, never scored
+_gf = os.path.join(LQ, "goat_busco.tsv")
+if os.path.exists(_gf):
+    for r in csv.DictReader(open(_gf), delimiter="\t"):
+        if r["goat_busco_string"]: GOAT[r["accession"]] = f"{r['goat_busco_string']} ({r['goat_lineage']}, GoaT)"
 def busco_pick(r):
     """eukaryota C (ours or paper) if present, else the lineage-specific / paper value."""
     c = num(r.get("BUSCO_C_pct"))
@@ -100,6 +106,7 @@ for _, r in gf.iterrows():
                      busco_c=local_busco(r["accession"])[0] if local_busco(r["accession"]) else None,
                      busco_d=local_busco(r["accession"])[1] if local_busco(r["accession"]) else None,
                      busco_lineage="eukaryota_odb10 (compleasm, run locally)" if local_busco(r["accession"]) else "pending",
+                     busco_pub=GOAT.get(r["accession"], ""),
                      sole=f"only genome of class {r['class']}", host=host(r["organism"]), note=txt(r.get("note")),
                      caveat=txt(r["QC_flags"]), gpu_h=num(r["est_Helixer_GPU_h"]), citation=""))
 # ---------------- addition rounds + redundancy (keeps the final pangenome run lean: every genome counts) ----------------
