@@ -109,6 +109,13 @@ for _, r in gf.iterrows():
                      busco_pub=GOAT.get(r["accession"], ""),
                      sole=f"only genome of class {r['class']}", host=host(r["organism"]), note=txt(r.get("note")),
                      caveat=txt(r["QC_flags"]), gpu_h=num(r["est_Helixer_GPU_h"]), citation=""))
+# read type corrected from SRA run records / assembler (see read_type_evidence.tsv)
+_rf = os.path.join(D, "read_type_evidence.tsv")
+RT_FIX = {r["accession"]: r for r in csv.DictReader(open(_rf), delimiter="\t")} if os.path.exists(_rf) else {}
+for x in recs:
+    fx = RT_FIX.get(x["accession"])
+    x["rt_evidence"] = fx["evidence"] if fx else ""
+    if fx and fx["was"] != fx["now"]: x["read_type"] = fx["now"]; x["rt_evidence"] += f" (NCBI field suggested {fx['was']})"
 # ---------------- addition rounds + redundancy (keeps the final pangenome run lean: every genome counts) ----------------
 ROUND = {"Ian_to_add": "1 · Ian", "Jacob": "2 · Jacob"}
 for x in recs:
