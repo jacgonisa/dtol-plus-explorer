@@ -23,7 +23,7 @@
 "redundant": 0,
 "kept": 120,
 "score4": 23,
-"score3": 19
+"score3": 20
 }
 ],
 "groups": [
@@ -4316,9 +4316,9 @@
 "n50_kb": 972.8,
 "aun_kb": 1346.4,
 "scaf_n50_kb": 5322.0,
-"busco_c": null,
-"busco_d": null,
-"busco_lineage": "pending",
+"busco_c": 92.94,
+"busco_d": 0.39,
+"busco_lineage": "eukaryota_odb10 (compleasm, run locally)",
 "busco_pub": "",
 "sole": "only genome of class Udeonychophora",
 "host": "",
