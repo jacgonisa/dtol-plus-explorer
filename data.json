@@ -3,11 +3,11 @@
 "plan": [
 {
 "round": "1 \u00b7 Ian",
-"proposed": 50,
-"redundant": 13,
-"kept": 37,
-"score4": 18,
-"score3": 9
+"proposed": 59,
+"redundant": 0,
+"kept": 59,
+"score4": 25,
+"score3": 17
 },
 {
 "round": "2 \u00b7 Jacob",
@@ -46,8 +46,8 @@
 "built": "2026-12-10",
 "n": 227,
 "sets": {
-"candidate": 97,
-"downsampled gymnosperm": 10,
+"candidate": 106,
+"duplicate assembly": 1,
 "class gap-filler": 120
 }
 },
@@ -946,7 +946,7 @@
 "rt_evidence": "assembler: HGAP v. 3 (NCBI field suggested PacBio (unresolved))",
 "round": "1 \u00b7 Ian",
 "family_key": "Hexamitidae",
-"redundant": "Hexamitidae: kept Giardia duodenalis"
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -1202,7 +1202,7 @@
 "rt_evidence": "",
 "round": "1 \u00b7 Ian",
 "family_key": "Pelagomonadaceae",
-"redundant": "Pelagomonadaceae: DTOL+ already has Veerella sp. RCC6043, Pelagomonas sp. RCC986 (same genus)"
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -1586,7 +1586,7 @@
 "rt_evidence": "assembler: FALCON v. v0.2.2",
 "round": "1 \u00b7 Ian",
 "family_key": "Bangiaceae",
-"redundant": "Bangiaceae: kept Porphyra dioica"
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -2034,7 +2034,7 @@
 "rt_evidence": "",
 "round": "1 \u00b7 Ian",
 "family_key": "Lycopodiaceae",
-"redundant": "Lycopodiaceae: DTOL+ already has Diphasiastrum alpinum (same genus)"
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -2066,7 +2066,7 @@
 "rt_evidence": "",
 "round": "1 \u00b7 Ian",
 "family_key": "Lycopodiaceae",
-"redundant": "Lycopodiaceae: DTOL+ already has Diphasiastrum alpinum (different genus: check)"
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -2098,7 +2098,7 @@
 "rt_evidence": "",
 "round": "1 \u00b7 Ian",
 "family_key": "Isoetaceae",
-"redundant": "Isoetaceae: kept Isoetes taiwanensis"
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -2162,7 +2162,7 @@
 "rt_evidence": "",
 "round": "1 \u00b7 Ian",
 "family_key": "Selaginellaceae",
-"redundant": "Selaginellaceae: kept Selaginella orientalichinensis"
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -2194,7 +2194,7 @@
 "rt_evidence": "",
 "round": "1 \u00b7 Ian",
 "family_key": "Selaginellaceae",
-"redundant": "Selaginellaceae: kept Selaginella orientalichinensis"
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -2354,7 +2354,7 @@
 "rt_evidence": "assembler: Canu v. 1.8",
 "round": "1 \u00b7 Ian",
 "family_key": "Pteridaceae",
-"redundant": "Pteridaceae: kept Adiantum capillus-veneris"
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -2450,7 +2450,7 @@
 "rt_evidence": "SRA: Revio | DTOL15667002 | Revio sequencing | PacBio - HiFi ;; Revio | DTOL15667002 | Revio sequencing | PacBio -  (NCBI field suggested PacBio (unresolved; Sanger ToL = HiFi))",
 "round": "1 \u00b7 Ian",
 "family_key": "Equisetaceae",
-"redundant": "Equisetaceae: DTOL+ already has Equisetum palustre (same genus)"
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -2482,7 +2482,7 @@
 "rt_evidence": "",
 "round": "1 \u00b7 Ian",
 "family_key": "Cyatheaceae",
-"redundant": "Cyatheaceae: kept Alsophila spinulosa"
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -2546,7 +2546,7 @@
 "rt_evidence": "",
 "round": "1 \u00b7 Ian",
 "family_key": "Cyatheaceae",
-"redundant": "Cyatheaceae: kept Alsophila spinulosa"
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -2578,7 +2578,7 @@
 "rt_evidence": "",
 "round": "1 \u00b7 Ian",
 "family_key": "Cyatheaceae",
-"redundant": "Cyatheaceae: kept Alsophila spinulosa"
+"redundant": ""
 },
 {
 "set": "candidate",
@@ -3157,7 +3157,7 @@
 "redundant": ""
 },
 {
-"set": "downsampled gymnosperm",
+"set": "candidate",
 "source": "Ian_to_add",
 "group": "Land plants: gymnosperms",
 "lineage": "Archaeplastida | Gymnosperm (Cupressaceae)",
@@ -3180,16 +3180,16 @@
 "busco_lineage": "eukaryota_odb10 (compleasm)",
 "sole": "",
 "host": "",
-"note": "Cupressaceae: kept Cupressus sempervirens (Cupressoideae, best contiguity/BUSCO) + Cryptomeria japonica 9.0 Gb (Taxodioideae, spans the family); Chamaecyparis has D 20%",
+"note": "Your tier B. Inferred: Kazusa 2026 trio with Cryptomeria + Cunninghamia, same BioProject PRJDB40558.",
 "caveat": "",
 "citation": "",
 "rt_evidence": "assembler: Hifiasm v. 0.13; Bionano Solve v. 3.7; ALLMAPS v. 0.7.3 (NCBI field suggested PacBio (unresolved))",
-"round": "dropped (gymnosperm downsampling)",
+"round": "1 \u00b7 Ian",
 "family_key": "Cupressaceae",
 "redundant": ""
 },
 {
-"set": "downsampled gymnosperm",
+"set": "duplicate assembly",
 "source": "Ian_to_add",
 "group": "Land plants: gymnosperms",
 "lineage": "Archaeplastida | Gymnosperm (Cupressaceae)",
@@ -3216,12 +3216,12 @@
 "caveat": "",
 "citation": "",
 "rt_evidence": "assembler: Hifiasm v. 0.16.1; Bionano Solve v. 3.7; ALLMAPS v. 0.7.3 (NCBI field suggested PacBio (unresolved))",
-"round": "dropped (gymnosperm downsampling)",
+"round": "dropped (second assembly of the same species)",
 "family_key": "Cupressaceae",
 "redundant": ""
 },
 {
-"set": "downsampled gymnosperm",
+"set": "candidate",
 "source": "Ian_to_add",
 "group": "Land plants: gymnosperms",
 "lineage": "Archaeplastida | Gymnosperm (Cupressaceae)",
@@ -3244,16 +3244,16 @@
 "busco_lineage": "eukaryota_odb10 (compleasm)",
 "sole": "",
 "host": "",
-"note": "Cupressaceae: kept Cupressus + Cryptomeria; Cunninghamia has D 39% (uncollapsed haplotypes)",
+"note": "Your tier B. Kazusa trio member. 16.9 Gb.",
 "caveat": "",
 "citation": "",
 "rt_evidence": "assembler: Hifiasm v. 0.16.1; Bionano Solve v. 3.7; ALLMAPS v. 0.7.3 (NCBI field suggested PacBio (unresolved))",
-"round": "dropped (gymnosperm downsampling)",
+"round": "1 \u00b7 Ian",
 "family_key": "Cupressaceae",
 "redundant": ""
 },
 {
-"set": "downsampled gymnosperm",
+"set": "candidate",
 "source": "Ian_to_add",
 "group": "Land plants: gymnosperms",
 "lineage": "Archaeplastida | Gymnosperm (Cupressaceae)",
@@ -3276,16 +3276,16 @@
 "busco_lineage": "eukaryota_odb10 (compleasm)",
 "sole": "",
 "host": "",
-"note": "Cupressaceae: Juniperus (auN 17 Mb, HiFi) is good but in the same subfamily as Cupressus; Cryptomeria kept instead to span the family",
+"note": "Not on your list. Sanger ToL HiFi, chromosome-level.",
 "caveat": "",
 "citation": "",
 "rt_evidence": "SRA: Revio | AEGISDNA16711033 | Revio sequencing | PacBio - HiFi ;; Revio | AEGISDNA16711033 | Revio sequencing | P (NCBI field suggested PacBio (unresolved; Sanger ToL = HiFi))",
-"round": "dropped (gymnosperm downsampling)",
+"round": "1 \u00b7 Ian",
 "family_key": "Cupressaceae",
 "redundant": ""
 },
 {
-"set": "downsampled gymnosperm",
+"set": "candidate",
 "source": "Ian_to_add",
 "group": "Land plants: gymnosperms",
 "lineage": "Archaeplastida | Gymnosperm (Cupressaceae)",
@@ -3308,16 +3308,16 @@
 "busco_lineage": "embryophyta_odb10 (1,614 BUSCOs; BUSCO v4.1.2) (paper)",
 "sole": "",
 "host": "",
-"note": "Cupressaceae: kept Cupressus + Cryptomeria; Metasequoia not on NCBI, paper BUSCO 81.9%",
+"note": "",
 "caveat": "Download: No login needed (HTTP 206 range request tested; 2.36 GB gz; first record GWHCBJF00000001 = chr2). GWH landing page: https://ngdc.cncb.ac.cn/gwh/Assembly/37841/show (assembly name 'SMARTdenovo', BioSample SAMC1221263, released 2023-07-01; GFF/CDS/protein also available). The paper cites only PRJCA016596 and the NGDC BioProject page does not list the GWH accession, so the link was found via the GWH assembly search. Not in NCBI Assembly (0 hits for Metasequoia). download.cncb.ac.cn sometimes refused connections during testing, so retry if a download fails.; Metrics from Table 1 (contigs 1,022 / 8,074,979,262 bp / N50 12,114,824 bp; final assembly 74 sequences = 11 chromosomes + 63 unplaced, 8,075,084,062 bp, N50 722,600,678 bp; 32,184 genes); Supplemental Table S5 (BUSCO on genome); main text (genome size estimate, coverage, 99.41% anchored, Merqury completeness 97.6%); BUSCO lineage is inferred from the '1,614' BUSCO count; the paper does not name the dataset. Illumina reads were used only for polishing; the assembly is ONT-based. I labelled this 'ONT+short' to match Welwitschia; use 'ONT' if your scheme reserves 'ONT+short' for hybrid assembly. The GWH statistics match Table 1 exactly (8,075,084,062 bp; 74 sequences; N50 722,600,678 bp). The GWH annotation shows 32,174 proteins, not 32,184.",
 "citation": "Fu F, Song C, Wen C, Yang L, et al. 2023 Plant Communications 4(6):100643 doi:10.1016/j.xplc.2023.100643",
 "rt_evidence": "",
-"round": "dropped (gymnosperm downsampling)",
+"round": "1 \u00b7 Ian",
 "family_key": "Cupressaceae",
 "redundant": ""
 },
 {
-"set": "downsampled gymnosperm",
+"set": "candidate",
 "source": "Ian_to_add",
 "group": "Land plants: gymnosperms",
 "lineage": "Archaeplastida | Gymnosperm (Pinaceae)",
@@ -3340,16 +3340,16 @@
 "busco_lineage": "embryophyta_odb10 (BUSCO v5.0, run on annotated gene models, not genome mode) (paper)",
 "sole": "",
 "host": "",
-"note": "Pinaceae: kept Pinus squamata (contig N50 915 Mb) + Abies koreana (HiFi, auN 34 Mb, second genus); P. densiflora BUSCO only on gene models",
+"note": "",
 "caveat": "Download: RECOMMENDED haplotype. No login: figshare+ landing https://doi.org/10.25452/figshare.plus.25546534. File P.densiflora_v1.0_HA.genome.fasta.gz (5.95 GB; seq names chr1a...). Annotation: P.densiflora_v1.0_HA.gff3 / .CDS.fa / .PEP.fa. The ndownloader link redirects to a short-lived signed S3 URL: wget and browsers work, but plain curl got an HTTP 403 (WAF) in testing. I confirmed the start of the file is a valid gzip FASTA. Paper calls this haplotype 'HA'.; Metrics from Table 1 (main text); sequencing data from Supplementary Table 1; genome-size estimate from Results text; Haplotype-resolved: hap1 (HA, paper's reference) listed; hap2 (HB) in the same record. BUSCO is protein mode on the annotation, not the assembly. Table 1 gives Complete 1,252 (91.1%), 'Matched' 1,318 (95.9%) and Missing 57 (4.1%). F = Matched - Complete (66; 4.8%) is my derivation, and S/D are not reported anywhere. 95.1% of HA is anchored to the 12 chromosomes. QV is 50.2 for HA and 50.3 combined; k-mer completeness is 78.7% for HA and 98.9% combined; LAI is 22.0. Switch-error rate between the haplotypes is 2.5%. Scaffold N50 is given only to the Mb (1,792 Mb). No GCA accession exists (confirmed via the NCBI Datasets taxon query).",
 "citation": "Jang M-J, Cho HJ, Park Y-S, ... Park E-J, Kim S (2024) Nature Genetics 56:2551-2561 doi:10.1038/s41588-024-01944-y",
 "rt_evidence": "",
-"round": "dropped (gymnosperm downsampling)",
+"round": "1 \u00b7 Ian",
 "family_key": "Pinaceae",
 "redundant": ""
 },
 {
-"set": "downsampled gymnosperm",
+"set": "candidate",
 "source": "Ian_to_add",
 "group": "Land plants: gymnosperms",
 "lineage": "Archaeplastida | Gymnosperm (Pinaceae)",
@@ -3372,16 +3372,16 @@
 "busco_lineage": "eukaryota_odb10 (compleasm)",
 "sole": "",
 "host": "",
-"note": "Pinaceae: kept P. squamata + Abies koreana; P. longaeva weakest (auN 0.87 Mb, embryophyta C 78.7%)",
+"note": "Your tier B. ONT + Illumina (MaSuRCA hybrid); 123k contigs.",
 "caveat": "",
 "citation": "",
 "rt_evidence": "",
-"round": "dropped (gymnosperm downsampling)",
+"round": "1 \u00b7 Ian",
 "family_key": "Pinaceae",
 "redundant": ""
 },
 {
-"set": "downsampled gymnosperm",
+"set": "candidate",
 "source": "Ian_to_add",
 "group": "Land plants: gymnosperms",
 "lineage": "Archaeplastida | Gymnosperm (Cupressaceae)",
@@ -3404,16 +3404,16 @@
 "busco_lineage": "eukaryota_odb10 (compleasm)",
 "sole": "",
 "host": "",
-"note": "Cupressaceae: kept Cupressus + Cryptomeria; Sequoiadendron most fragmented (auN 0.41 Mb)",
+"note": "Your tier B. ONT + Illumina hybrid; contigs short (318 kb).",
 "caveat": "",
 "citation": "",
 "rt_evidence": "",
-"round": "dropped (gymnosperm downsampling)",
+"round": "1 \u00b7 Ian",
 "family_key": "Cupressaceae",
 "redundant": ""
 },
 {
-"set": "downsampled gymnosperm",
+"set": "candidate",
 "source": "Ian_to_add",
 "group": "Land plants: gymnosperms",
 "lineage": "Archaeplastida | Gymnosperm (Taxaceae)",
@@ -3436,16 +3436,16 @@
 "busco_lineage": "eukaryota_odb10 (compleasm)",
 "sole": "",
 "host": "",
-"note": "Taxaceae: kept Taxus wallichiana (auN 268 Mb) + Pseudotaxus chienii (auN 86 Mb)",
+"note": "Your tier A. One of 4 haplotype assemblies (also GCA_982397185.1, GCA_982231675.1, GCA_982397455.1).",
 "caveat": "",
 "citation": "",
 "rt_evidence": "assembler: Hifiasm (NCBI field suggested PacBio (unresolved))",
-"round": "dropped (gymnosperm downsampling)",
+"round": "1 \u00b7 Ian",
 "family_key": "Taxaceae",
 "redundant": ""
 },
 {
-"set": "downsampled gymnosperm",
+"set": "candidate",
 "source": "Ian_to_add",
 "group": "Land plants: gymnosperms",
 "lineage": "Archaeplastida | Gymnosperm (Taxaceae)",
@@ -3468,11 +3468,11 @@
 "busco_lineage": "eukaryota_odb10 (compleasm)",
 "sole": "",
 "host": "",
-"note": "Taxaceae: kept Taxus wallichiana + Pseudotaxus; T. chinensis CLR, auN 3.2 Mb",
+"note": "Your tier B. NCBI name Taxus chinensis; Xiong et al. 2021 (var. mairei).",
 "caveat": "",
 "citation": "",
 "rt_evidence": "assembler: WTDBG v. 2.5",
-"round": "dropped (gymnosperm downsampling)",
+"round": "1 \u00b7 Ian",
 "family_key": "Taxaceae",
 "redundant": ""
 },

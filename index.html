@@ -94,8 +94,8 @@ details summary{cursor:pointer;font-weight:600}
 <body>
 <header>
   <h1>DTOL+ genome explorer</h1>
-  <div class="sub">Genomes proposed to extend DTOL+ across the eukaryote tree: the <b>97 candidates</b> (Ian's to_add list + Jacob's additions),
-  the <b>10 gymnosperms</b> dropped when downsampling, and <b>one genome for every eukaryotic class</b> DTOL+ is missing.
+  <div class="sub">Genomes proposed to extend DTOL+ across the eukaryote tree: the <b>106 candidates</b> (Ian's to_add list, including the gymnosperms, + Jacob's additions)
+  and <b>one genome for every eukaryotic class</b> DTOL+ is missing.
   Each genome gets a <b>quality score from 0 to 4</b>, one point per criterion; move the thresholds to see how the picture changes.</div>
 </header>
 <main>
@@ -113,12 +113,11 @@ details summary{cursor:pointer;font-weight:600}
   <div class="card">
     <h3 style="margin:0 0 6px">Three addition rounds</h3>
     <div class="muted">Round 1 = every genome on Ian's list · Round 2 = Jacob's additions · Round 3 = one genome for each eukaryotic class still missing.
-    Redundancy removal (to keep the final pangenome run lean, where every extra genome counts): at most <b>one genome per family</b> (two per gymnosperm family, as agreed), counting the genomes DTOL+ already has;
-    the best-scoring genome is kept (ties: downloadable, then earlier round, then higher contig N50). <i>Cyanidioschyzon merolae</i> and <i>Chlorella sorokiniana</i> are always kept as model organisms.</div>
-    <div class="tablewrap" style="max-height:none"><table id="planTbl"><thead><tr><th>Round</th><th class="num">Proposed</th><th class="num">Redundant</th><th class="num">Kept</th>
+    No per-family limit and no gymnosperm downsampling: every hand-picked genome stays (only a second assembly of <i>Cryptomeria japonica</i>, a species already on the list, is left out).
+    Which genomes pass a technology or quality rule is on the <b>Selection rules</b> tab.</div>
+    <div class="tablewrap" style="max-height:none"><table id="planTbl"><thead><tr><th>Round</th><th class="num">Genomes</th>
       <th>Score of kept genomes (live, Explore thresholds)</th></tr></thead><tbody></tbody></table></div>
   </div>
-  <div class="card"><h3 style="margin:0 0 6px">Removed as redundant</h3><div id="redList"></div></div>
 </section>
 
 <section class="panel" id="rules">
@@ -168,7 +167,7 @@ details summary{cursor:pointer;font-weight:600}
         <div class="ctl"><label>Set</label><div class="checks" id="sets"></div></div>
         <div class="ctl"><label>Group</label><select id="group"><option value="">all groups</option></select></div>
         <div class="ctl"><label>Round</label><select id="round"><option value="">all rounds</option><option>1 · Ian</option><option>2 · Jacob</option><option>3 · Gap-filling</option></select>
-          <div class="checks" style="margin-top:4px"><label><input type="checkbox" id="hideRed"> hide genomes removed as redundant</label></div></div>
+          <div class="checks" style="margin-top:4px;display:none"><label><input type="checkbox" id="hideRed"> hide genomes removed as redundant</label></div></div>
         <div class="ctl"><label>Show</label><div class="checks">
           <label><input type="checkbox" id="onlyHost"> host-associated only</label>
           <label><input type="checkbox" id="onlySole"> only genome of its lineage</label></div></div>
@@ -197,7 +196,7 @@ details summary{cursor:pointer;font-weight:600}
   <div class="card">
     <div class="row" style="justify-content:space-between">
       <div class="checks">
-        <label><input type="checkbox" id="tCand" checked> 97 candidates</label>
+        <label><input type="checkbox" id="tCand" checked> 106 candidates</label>
         <label><input type="checkbox" id="tFill" checked> class gap-fillers (120)</label>
         <label><input type="checkbox" id="tDtol" checked> classes already in DTOL+</label>
         <label><input type="checkbox" id="tNone" checked> classes with no genome anywhere</label>
@@ -222,7 +221,7 @@ details summary{cursor:pointer;font-weight:600}
     <div class="selbar" style="margin-top:10px">
       <span><b>Final selection:</b> <span id="selCount"></span></span>
       <span class="row" style="gap:6px;flex-wrap:wrap">
-        <button class="small" id="selPlan" title="Tick everything the plan keeps (all rounds, redundant ones unticked)">Reset to plan</button>
+        <button class="small" id="selPlan" title="Tick everything the plan keeps (all three rounds)">Reset to plan</button>
         <button class="small" id="selAll">Tick all</button><button class="small" id="selNone">Untick all</button>
         <button class="small" id="selCsv"><b>Download selection (CSV)</b></button>
         <button class="small" id="selCopy">Copy list</button>
@@ -239,9 +238,9 @@ details summary{cursor:pointer;font-weight:600}
   <div class="figs">
     <p class="muted" style="grid-column:1/-1;margin:0">Interactive version in the <b>Tree</b> tab; static versions for slides and papers below.</p>
     <figure class="card"><a href="figures/schematic_tree_filled.pdf"><img src="figures/schematic_tree_filled.png" alt="Schematic tree after filling"></a>
-      <figcaption><b>Tree after adding everything.</b> DTOL+ classes (grey), the 97 candidates (squares), one gap-filler per missing class (purple), classes with no genome anywhere (empty). <a href="figures/schematic_tree_filled.pdf">PDF</a></figcaption></figure>
+      <figcaption><b>Tree after adding everything.</b> DTOL+ classes (grey), the 106 candidates (squares), one gap-filler per missing class (purple), classes with no genome anywhere (empty). <a href="figures/schematic_tree_filled.pdf">PDF</a></figcaption></figure>
     <figure class="card"><a href="figures/schematic_tree.pdf"><img src="figures/schematic_tree.png" alt="Schematic tree before filling"></a>
-      <figcaption><b>Tree today.</b> DTOL+ coverage, the 97 candidates and the missing classes with an NCBI genome. <a href="figures/schematic_tree.pdf">PDF</a></figcaption></figure>
+      <figcaption><b>Tree today.</b> DTOL+ coverage, the 106 candidates and the missing classes with an NCBI genome. <a href="figures/schematic_tree.pdf">PDF</a></figcaption></figure>
     <figure class="card"><a href="figures/sampling_by_clade.pdf"><img src="figures/sampling_by_clade.png" alt="Sampling by clade and family"></a>
       <figcaption><b>Sampling by clade and family.</b> Genomes already in DTOL+ vs candidates. <a href="figures/sampling_by_clade.pdf">PDF</a></figcaption></figure>
   </div>
@@ -273,7 +272,7 @@ details summary{cursor:pointer;font-weight:600}
 <script>
 const $ = s => document.querySelector(s);
 const DEF = {n50: 1000, busco: 80, aun: 1000};
-const SETCOL = {"candidate": "var(--blue)", "downsampled gymnosperm": "var(--grey)", "class gap-filler": "var(--violet)"};
+const SETCOL = {"candidate": "var(--blue)", "duplicate assembly": "var(--grey)", "class gap-filler": "var(--violet)"};
 const SCOL = ["var(--s0)", "var(--s1)", "var(--s2)", "var(--s3)", "var(--s4)"];
 let G = [], GORDER = [], PLAN = null, sortKey = "score", sortDir = -1;
 const logToKb = v => v <= 0 ? 0 : Math.round(Math.pow(10, v));      // slider 0..5 -> 1 kb .. 100 Mb
@@ -356,11 +355,9 @@ function renderPlan(s) {
   if (!PLAN) return;
   $("#planTbl tbody").innerHTML = PLAN.map(p => { const kept = G.filter(g => g.round === p.round && !g.redundant);
     const b = [0, 0, 0, 0, 0]; kept.forEach(g => b[Math.min(4, Math.floor(score(g, s).sc))]++);
-    return `<tr><td><b>${p.round}</b></td><td class="num">${p.proposed}</td><td class="num">${p.redundant}</td><td class="num"><b>${p.kept}</b></td>
+    return `<tr><td><b>${p.round}</b></td><td class="num"><b>${p.kept}</b></td>
       <td>${b.map((n, i) => `<span class="badge s${i}" style="background:${SCOL[i]};margin-right:2px" title="score ${i}">${n}</span>`).join("")}</td></tr>`; }).join("") +
-    `<tr><td><b>Total</b></td><td class="num">${PLAN.reduce((a, p) => a + p.proposed, 0)}</td><td class="num">${PLAN.reduce((a, p) => a + p.redundant, 0)}</td>
-     <td class="num"><b>${PLAN.reduce((a, p) => a + p.kept, 0)}</b></td><td class="muted">badge = number of genomes with that score</td></tr>`;
-  $("#redList").innerHTML = G.filter(g => g.redundant).map(g => `<div style="margin:3px 0"><i>${g.organism}</i> <span class="muted">(${g.round})</span> — ${g.redundant}</div>`).join("") || "none";
+    `<tr><td><b>Total</b></td><td class="num"><b>${PLAN.reduce((a, p) => a + p.kept, 0)}</b></td><td class="muted">badge = number of genomes with that score</td></tr>`;
 }
 
 // ---------------- interactive tree ----------------
@@ -568,7 +565,6 @@ function ruleRender() {
     `To extend phylogenetic coverage, particularly among early-diverging eukaryotic lineages, we added genomes in three steps. ` +
     `(i) We added ${c.n_cand_ncbi} assemblies deposited in NCBI and ${techTxt}, selected to represent lineages absent from, or under-represented in, the core. ` +
     `(ii) We added ${c.n_cand_lit} assemblies meeting the same criterion that are available only from their original publications.${models} ` +
-    `In steps (i) and (ii) we kept at most one genome per family (two for gymnosperms), counting the genomes already in the core. ` +
     `(iii) For each eukaryotic class in NCBI Taxonomy that was still unrepresented and had a genome assembly in NCBI, we took the assembly built from long reads (PacBio HiFi or ONT) with the highest contig N50, or, if none was built from long reads, the assembly with the highest contig N50${gapTxt}.${refill} This step added ${c.n_gap} genomes. ` +
     `In total we added ${c.n_total} genomes, for a final set of ${fmtI(core.n + c.n_total)} eukaryotic genomes representing ${c.classes_covered} of the ${OPT.n_classes} eukaryotic classes in NCBI Taxonomy; ${OPT.n_no_genome} classes have no genome assembly available.`;
   $("#ruleDropped").innerHTML = (c.cand_dropped.length ? `<b>${c.cand_dropped.length}</b> left out: ` + c.cand_dropped.map(o => `<i>${o}</i>`).join(", ") : "none") +
@@ -596,7 +592,7 @@ fetch("selection_options.json").then(r => r.json()).then(o => { OPT = o; ruleNot
 $("#paraCopy") && ($("#paraCopy").onclick = () => navigator.clipboard.writeText($("#para").innerText).then(() => { $("#paraCopy").textContent = "Copied ✓"; setTimeout(() => $("#paraCopy").textContent = "Copy text", 1500); }));
 fetch("data.json").then(r => r.json()).then(d => {
   G = d.genomes; GORDER = d.meta.groups; PLAN = d.meta.plan;
-  $("#sets").innerHTML = Object.keys(d.meta.sets).map(s => `<label><input type="checkbox" value="${s}" ${s === "downsampled gymnosperm" ? "" : "checked"}> ${s} (${d.meta.sets[s]})</label>`).join("");
+  $("#sets").innerHTML = Object.keys(d.meta.sets).map(s => `<label><input type="checkbox" value="${s}" ${s === "duplicate assembly" ? "" : "checked"}> ${s} (${d.meta.sets[s]})</label>`).join("");
   d.meta.groups.filter(g => G.some(x => x.group === g)).forEach(g => $("#group").insertAdjacentHTML("beforeend", `<option>${g}</option>`));
   sync("n50", "n50n", logToKb, kbToLog); sync("aun", "aunn", logToKb, kbToLog); sync("busco", "buscon", v => v, v => v);
   document.querySelectorAll("#explore input, #explore select").forEach(e => e.addEventListener("change", render));
@@ -610,7 +606,7 @@ fetch("data.json").then(r => r.json()).then(d => {
     else if (!byOrg[g.organism] || g.set === "candidate") byOrg[g.organism] = g; });   // the candidate wins over a downsampled duplicate (Cryptomeria)
   if (!selLoad()) selPlan(); selUpdate();
   $("#selPlan").onclick = () => { if (confirm("Replace your ticks with the plan's selection?")) { selPlan(); selUpdate(); } };
-  $("#selAll").onclick = () => { G.filter(g => g.set !== "downsampled gymnosperm").forEach(g => SEL.add(gkey(g))); selUpdate(); };
+  $("#selAll").onclick = () => { G.filter(g => g.set !== "duplicate assembly").forEach(g => SEL.add(gkey(g))); selUpdate(); };
   $("#selNone").onclick = () => { if (confirm("Untick every genome?")) { SEL.clear(); selUpdate(); } };
   $("#selCsv").onclick = selCsv; $("#selCopy").onclick = selCopy;
   $("#selLoad").onchange = e => { if (e.target.files[0]) selFromFile(e.target.files[0]); e.target.value = ""; };
