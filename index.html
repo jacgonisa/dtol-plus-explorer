@@ -534,7 +534,7 @@ function csv() {
 }
 
 // ---------------- selection rules tab ----------------
-let OPT = null, optSel = {tech: "lr", gap: "floor"};
+let OPT = null, optSel = {tech: "lr", gap: "none"};
 const fmtI = n => n.toLocaleString("en-GB");
 function ruleRender() {
   if (!OPT) return;
@@ -551,7 +551,7 @@ function ruleRender() {
   $("#ruleTiles").innerHTML = [[c.n_total, "genomes added"], [c.n_cand_ncbi, "(i) hand-picked, NCBI"], [c.n_cand_lit, "(ii) literature only"],
     [c.n_gap, "(iii) class gap-fillers"], [fmtI(core.n + c.n_total), "final set (core + added)"], [`${c.classes_covered}/${OPT.n_classes}`, "eukaryotic classes"]]
     .map(([n, l]) => `<div class="tile"><div class="n">${n}</div><div class="l">${l}</div></div>`).join("");
-  const techTxt = {any: "regardless of sequencing technology", lr_chr: "assembled from PacBio HiFi or Oxford Nanopore (ONT) long reads or scaffolded to chromosome level",
+  const techTxt = {any: "regardless of sequencing technology", lr_chr: "assembled from PacBio HiFi or Oxford Nanopore (ONT) long reads, or scaffolded to chromosome level as all core assemblies are",
     lr: "assembled from PacBio HiFi or Oxford Nanopore (ONT) long reads", hifi: "assembled from PacBio HiFi reads"}[optSel.tech];
   const waive = "the BUSCO threshold was waived for obligate parasites and symbionts, whose gene sets are naturally reduced";
   const gapTxt = {none: ". No minimum quality threshold was applied to these genomes, because each is the only representative of its class",
@@ -559,12 +559,18 @@ function ruleRender() {
     lr: ", and kept it only if it had been assembled from long reads",
     strict: `, and kept it only if it had been assembled from long reads, had a contig N50 of at least 1 Mb and BUSCO completeness of at least 80% (eukaryota_odb10, compleasm v0.2.10; ${waive})`}[optSel.gap];
   const models = optSel.tech === "any" ? "" : ` Five model organisms with finished reference genomes (<i>Saccharomyces cerevisiae</i> S288C, <i>Schizosaccharomyces pombe</i>, <i>Dictyostelium discoideum</i>, <i>Cyanidioschyzon merolae</i> and <i>Chlorella sorokiniana</i>) were included regardless of technology.`;
+  const nv = c.nov, nh = c.n_cand_ncbi + c.n_cand_lit, low = c.nov_low, it = o => `<i>${o}</i>`;
+  const list = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
+  const novTxt = `Of the ${nh} genomes added in (i) and (ii), ${list([[nv.phylum + nv.class, "belong to a phylum or class"], [nv.order, "to an order"], [nv.family, "to a family"]].filter(x => x[0]).map(x => x[0] + " " + x[1]))} with no genome in the core (NCBI Taxonomy)` +
+    (low.length ? `; the other ${low.length} add a genus or species to a family with at most ${Math.max(...low.map(x => x.core_family_n))} genomes in the core (${list(low.map(x => it(x.organism)))}). ` : ". ");
   const refill = c.n_refilled ? ` Classes whose only hand-picked genome failed the technology rule in (i) or (ii) were treated in the same way.` : "";
   $("#para").innerHTML = `The DTOL+ core comprises ${fmtI(core.n)} chromosome-level eukaryotic genome assemblies from the Darwin Tree of Life project (${fmtI(ct.dtol)}) and the Vertebrate Genomes Project (${fmtI(ct.vgp)}), plus ${ct.protists} protist and ${ct.reference} reference genomes. ` +
     `${fmtI(hifiCore)} of them (${(100 * hifiCore / core.n).toFixed(1)}%) were assembled from PacBio HiFi reads; assemblies built from ONT reads alone (${core.excluded["ONT only assembly"]}) or PacBio CLR reads alone (${core.excluded["CLR assembly"]}) were excluded. ` +
     `To extend phylogenetic coverage, particularly among early-diverging eukaryotic lineages, we added genomes in three steps. ` +
-    `(i) We added ${c.n_cand_ncbi} assemblies deposited in NCBI and ${techTxt}, selected to represent lineages absent from, or under-represented in, the core. ` +
-    `(ii) We added ${c.n_cand_lit} assemblies meeting the same criterion that are available only from their original publications.${models} ` +
+    `We first compiled candidate genomes for lineages with no or few genomes in the core by searching NCBI Assembly and the literature. ` +
+    `(i) We added the ${c.n_cand_ncbi} candidates deposited in NCBI that were ${techTxt}. ` +
+    `(ii) We added ${c.n_cand_lit} further candidates meeting the same criterion that are available only from their original publications.${models} ` +
+    novTxt +
     `(iii) For each eukaryotic class in NCBI Taxonomy that was still unrepresented and had a genome assembly in NCBI, we took the assembly built from long reads (PacBio HiFi or ONT) with the highest contig N50, or, if none was built from long reads, the assembly with the highest contig N50${gapTxt}.${refill} This step added ${c.n_gap} genomes. ` +
     `In total we added ${c.n_total} genomes, for a final set of ${fmtI(core.n + c.n_total)} eukaryotic genomes representing ${c.classes_covered} of the ${OPT.n_classes} eukaryotic classes in NCBI Taxonomy; ${OPT.n_no_genome} classes have no genome assembly available.`;
   $("#ruleDropped").innerHTML = (c.cand_dropped.length ? `<b>${c.cand_dropped.length}</b> left out: ` + c.cand_dropped.map(o => `<i>${o}</i>`).join(", ") : "none") +
@@ -585,6 +591,7 @@ function ruleNotes() {
     `<b>The core is not 100% HiFi either</b>: ${(rt["CLR"] || 0) + (rt["CLR+ONT"] || 0)} protist assemblies are PacBio CLR and the human reference is Sanger, so the paragraph says "${((rt["HiFi"] + rt["HiFi+ONT"]) / core.n * 100).toFixed(1)}% HiFi" rather than "all HiFi".`,
     `<b>Read type of our own <i>Draparnaldia erecta</i> assembly is not recorded here</b>, so it fails the HiFi/ONT rules (it passes "or chromosome-level"). Tell me the technology and the numbers will update.`,
     `<b>PacBio with no recorded read type</b> (e.g. <i>Morchella sextelata</i>, <i>Sphaeropteris lepifera</i>) does not count as HiFi; neither does CLR.`,
+    `<b>How "no genome in the core" is counted (steps i-ii):</b> for each hand-picked genome, the highest NCBI Taxonomy rank (phylum, class, order, family, genus, species) whose taxon has no genome among the core assemblies. When that taxon has no rank (e.g. Metamonada, "Opisthokonta incertae sedis"), it counts as new at the rank below the deepest ranked taxon shared with the core, i.e. usually phylum level.`,
     `<b>Thresholds:</b> contig N50 from NCBI or the paper; BUSCO = complete (single + duplicated, duplication never penalised), eukaryota_odb10 with compleasm 0.2.10 for NCBI assemblies.`
   ].map(t => `<div class="note">${t}</div>`).join("");
 }

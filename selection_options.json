@@ -52,6 +52,58 @@
    "code": null,
    "tech": "any",
    "gap": "none",
+   "nov": {
+    "phylum": 27,
+    "class": 45,
+    "order": 27,
+    "family": 1,
+    "genus": 3,
+    "species": 3
+   },
+   "nov_low": [
+    {
+     "organism": "Pelagomonas calceolata",
+     "rank": "species",
+     "taxon": "Pelagomonas calceolata",
+     "model": false,
+     "core_family_n": 2
+    },
+    {
+     "organism": "Cyanidioschyzon merolae",
+     "rank": "genus",
+     "taxon": "Cyanidioschyzon",
+     "model": true,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Chlorella sorokiniana",
+     "rank": "genus",
+     "taxon": "Chlorella",
+     "model": true,
+     "core_family_n": 3
+    },
+    {
+     "organism": "Diphasiastrum complanatum",
+     "rank": "species",
+     "taxon": "Diphasiastrum complanatum",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Huperzia asiatica",
+     "rank": "genus",
+     "taxon": "Huperzia",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Equisetum sylvaticum",
+     "rank": "species",
+     "taxon": "Equisetum sylvaticum",
+     "model": false,
+     "core_family_n": 1
+    }
+   ],
    "n_ian": 59,
    "n_jacob": 47,
    "n_cand_ncbi": 92,
@@ -1273,6 +1325,58 @@
    "code": null,
    "tech": "any",
    "gap": "floor",
+   "nov": {
+    "phylum": 27,
+    "class": 45,
+    "order": 27,
+    "family": 1,
+    "genus": 3,
+    "species": 3
+   },
+   "nov_low": [
+    {
+     "organism": "Pelagomonas calceolata",
+     "rank": "species",
+     "taxon": "Pelagomonas calceolata",
+     "model": false,
+     "core_family_n": 2
+    },
+    {
+     "organism": "Cyanidioschyzon merolae",
+     "rank": "genus",
+     "taxon": "Cyanidioschyzon",
+     "model": true,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Chlorella sorokiniana",
+     "rank": "genus",
+     "taxon": "Chlorella",
+     "model": true,
+     "core_family_n": 3
+    },
+    {
+     "organism": "Diphasiastrum complanatum",
+     "rank": "species",
+     "taxon": "Diphasiastrum complanatum",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Huperzia asiatica",
+     "rank": "genus",
+     "taxon": "Huperzia",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Equisetum sylvaticum",
+     "rank": "species",
+     "taxon": "Equisetum sylvaticum",
+     "model": false,
+     "core_family_n": 1
+    }
+   ],
    "n_ian": 59,
    "n_jacob": 47,
    "n_cand_ncbi": 92,
@@ -2180,6 +2284,58 @@
    "code": null,
    "tech": "any",
    "gap": "lr",
+   "nov": {
+    "phylum": 27,
+    "class": 45,
+    "order": 27,
+    "family": 1,
+    "genus": 3,
+    "species": 3
+   },
+   "nov_low": [
+    {
+     "organism": "Pelagomonas calceolata",
+     "rank": "species",
+     "taxon": "Pelagomonas calceolata",
+     "model": false,
+     "core_family_n": 2
+    },
+    {
+     "organism": "Cyanidioschyzon merolae",
+     "rank": "genus",
+     "taxon": "Cyanidioschyzon",
+     "model": true,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Chlorella sorokiniana",
+     "rank": "genus",
+     "taxon": "Chlorella",
+     "model": true,
+     "core_family_n": 3
+    },
+    {
+     "organism": "Diphasiastrum complanatum",
+     "rank": "species",
+     "taxon": "Diphasiastrum complanatum",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Huperzia asiatica",
+     "rank": "genus",
+     "taxon": "Huperzia",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Equisetum sylvaticum",
+     "rank": "species",
+     "taxon": "Equisetum sylvaticum",
+     "model": false,
+     "core_family_n": 1
+    }
+   ],
    "n_ian": 59,
    "n_jacob": 47,
    "n_cand_ncbi": 92,
@@ -2835,6 +2991,58 @@
    "code": null,
    "tech": "any",
    "gap": "strict",
+   "nov": {
+    "phylum": 27,
+    "class": 45,
+    "order": 27,
+    "family": 1,
+    "genus": 3,
+    "species": 3
+   },
+   "nov_low": [
+    {
+     "organism": "Pelagomonas calceolata",
+     "rank": "species",
+     "taxon": "Pelagomonas calceolata",
+     "model": false,
+     "core_family_n": 2
+    },
+    {
+     "organism": "Cyanidioschyzon merolae",
+     "rank": "genus",
+     "taxon": "Cyanidioschyzon",
+     "model": true,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Chlorella sorokiniana",
+     "rank": "genus",
+     "taxon": "Chlorella",
+     "model": true,
+     "core_family_n": 3
+    },
+    {
+     "organism": "Diphasiastrum complanatum",
+     "rank": "species",
+     "taxon": "Diphasiastrum complanatum",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Huperzia asiatica",
+     "rank": "genus",
+     "taxon": "Huperzia",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Equisetum sylvaticum",
+     "rank": "species",
+     "taxon": "Equisetum sylvaticum",
+     "model": false,
+     "core_family_n": 1
+    }
+   ],
    "n_ian": 59,
    "n_jacob": 47,
    "n_cand_ncbi": 92,
@@ -3283,6 +3491,58 @@
    "code": null,
    "tech": "lr_chr",
    "gap": "none",
+   "nov": {
+    "phylum": 14,
+    "class": 38,
+    "order": 25,
+    "family": 1,
+    "genus": 3,
+    "species": 3
+   },
+   "nov_low": [
+    {
+     "organism": "Pelagomonas calceolata",
+     "rank": "species",
+     "taxon": "Pelagomonas calceolata",
+     "model": false,
+     "core_family_n": 2
+    },
+    {
+     "organism": "Cyanidioschyzon merolae",
+     "rank": "genus",
+     "taxon": "Cyanidioschyzon",
+     "model": true,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Chlorella sorokiniana",
+     "rank": "genus",
+     "taxon": "Chlorella",
+     "model": true,
+     "core_family_n": 3
+    },
+    {
+     "organism": "Diphasiastrum complanatum",
+     "rank": "species",
+     "taxon": "Diphasiastrum complanatum",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Huperzia asiatica",
+     "rank": "genus",
+     "taxon": "Huperzia",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Equisetum sylvaticum",
+     "rank": "species",
+     "taxon": "Equisetum sylvaticum",
+     "model": false,
+     "core_family_n": 1
+    }
+   ],
    "n_ian": 59,
    "n_jacob": 25,
    "n_cand_ncbi": 70,
@@ -4627,6 +4887,58 @@
    "code": null,
    "tech": "lr_chr",
    "gap": "floor",
+   "nov": {
+    "phylum": 14,
+    "class": 38,
+    "order": 25,
+    "family": 1,
+    "genus": 3,
+    "species": 3
+   },
+   "nov_low": [
+    {
+     "organism": "Pelagomonas calceolata",
+     "rank": "species",
+     "taxon": "Pelagomonas calceolata",
+     "model": false,
+     "core_family_n": 2
+    },
+    {
+     "organism": "Cyanidioschyzon merolae",
+     "rank": "genus",
+     "taxon": "Cyanidioschyzon",
+     "model": true,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Chlorella sorokiniana",
+     "rank": "genus",
+     "taxon": "Chlorella",
+     "model": true,
+     "core_family_n": 3
+    },
+    {
+     "organism": "Diphasiastrum complanatum",
+     "rank": "species",
+     "taxon": "Diphasiastrum complanatum",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Huperzia asiatica",
+     "rank": "genus",
+     "taxon": "Huperzia",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Equisetum sylvaticum",
+     "rank": "species",
+     "taxon": "Equisetum sylvaticum",
+     "model": false,
+     "core_family_n": 1
+    }
+   ],
    "n_ian": 59,
    "n_jacob": 25,
    "n_cand_ncbi": 70,
@@ -5622,6 +5934,58 @@
    "code": null,
    "tech": "lr_chr",
    "gap": "lr",
+   "nov": {
+    "phylum": 14,
+    "class": 38,
+    "order": 25,
+    "family": 1,
+    "genus": 3,
+    "species": 3
+   },
+   "nov_low": [
+    {
+     "organism": "Pelagomonas calceolata",
+     "rank": "species",
+     "taxon": "Pelagomonas calceolata",
+     "model": false,
+     "core_family_n": 2
+    },
+    {
+     "organism": "Cyanidioschyzon merolae",
+     "rank": "genus",
+     "taxon": "Cyanidioschyzon",
+     "model": true,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Chlorella sorokiniana",
+     "rank": "genus",
+     "taxon": "Chlorella",
+     "model": true,
+     "core_family_n": 3
+    },
+    {
+     "organism": "Diphasiastrum complanatum",
+     "rank": "species",
+     "taxon": "Diphasiastrum complanatum",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Huperzia asiatica",
+     "rank": "genus",
+     "taxon": "Huperzia",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Equisetum sylvaticum",
+     "rank": "species",
+     "taxon": "Equisetum sylvaticum",
+     "model": false,
+     "core_family_n": 1
+    }
+   ],
    "n_ian": 59,
    "n_jacob": 25,
    "n_cand_ncbi": 70,
@@ -6329,6 +6693,58 @@
    "code": null,
    "tech": "lr_chr",
    "gap": "strict",
+   "nov": {
+    "phylum": 14,
+    "class": 38,
+    "order": 25,
+    "family": 1,
+    "genus": 3,
+    "species": 3
+   },
+   "nov_low": [
+    {
+     "organism": "Pelagomonas calceolata",
+     "rank": "species",
+     "taxon": "Pelagomonas calceolata",
+     "model": false,
+     "core_family_n": 2
+    },
+    {
+     "organism": "Cyanidioschyzon merolae",
+     "rank": "genus",
+     "taxon": "Cyanidioschyzon",
+     "model": true,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Chlorella sorokiniana",
+     "rank": "genus",
+     "taxon": "Chlorella",
+     "model": true,
+     "core_family_n": 3
+    },
+    {
+     "organism": "Diphasiastrum complanatum",
+     "rank": "species",
+     "taxon": "Diphasiastrum complanatum",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Huperzia asiatica",
+     "rank": "genus",
+     "taxon": "Huperzia",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Equisetum sylvaticum",
+     "rank": "species",
+     "taxon": "Equisetum sylvaticum",
+     "model": false,
+     "core_family_n": 1
+    }
+   ],
    "n_ian": 59,
    "n_jacob": 25,
    "n_cand_ncbi": 70,
@@ -6811,6 +7227,51 @@
    "code": null,
    "tech": "lr",
    "gap": "none",
+   "nov": {
+    "phylum": 13,
+    "class": 32,
+    "order": 16,
+    "family": 0,
+    "genus": 2,
+    "species": 3
+   },
+   "nov_low": [
+    {
+     "organism": "Pelagomonas calceolata",
+     "rank": "species",
+     "taxon": "Pelagomonas calceolata",
+     "model": false,
+     "core_family_n": 2
+    },
+    {
+     "organism": "Cyanidioschyzon merolae",
+     "rank": "genus",
+     "taxon": "Cyanidioschyzon",
+     "model": true,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Chlorella sorokiniana",
+     "rank": "genus",
+     "taxon": "Chlorella",
+     "model": true,
+     "core_family_n": 3
+    },
+    {
+     "organism": "Diphasiastrum complanatum",
+     "rank": "species",
+     "taxon": "Diphasiastrum complanatum",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Equisetum sylvaticum",
+     "rank": "species",
+     "taxon": "Equisetum sylvaticum",
+     "model": false,
+     "core_family_n": 1
+    }
+   ],
    "n_ian": 43,
    "n_jacob": 23,
    "n_cand_ncbi": 59,
@@ -8203,6 +8664,51 @@
    "code": null,
    "tech": "lr",
    "gap": "floor",
+   "nov": {
+    "phylum": 13,
+    "class": 32,
+    "order": 16,
+    "family": 0,
+    "genus": 2,
+    "species": 3
+   },
+   "nov_low": [
+    {
+     "organism": "Pelagomonas calceolata",
+     "rank": "species",
+     "taxon": "Pelagomonas calceolata",
+     "model": false,
+     "core_family_n": 2
+    },
+    {
+     "organism": "Cyanidioschyzon merolae",
+     "rank": "genus",
+     "taxon": "Cyanidioschyzon",
+     "model": true,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Chlorella sorokiniana",
+     "rank": "genus",
+     "taxon": "Chlorella",
+     "model": true,
+     "core_family_n": 3
+    },
+    {
+     "organism": "Diphasiastrum complanatum",
+     "rank": "species",
+     "taxon": "Diphasiastrum complanatum",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Equisetum sylvaticum",
+     "rank": "species",
+     "taxon": "Equisetum sylvaticum",
+     "model": false,
+     "core_family_n": 1
+    }
+   ],
    "n_ian": 43,
    "n_jacob": 23,
    "n_cand_ncbi": 59,
@@ -9237,6 +9743,51 @@
    "code": null,
    "tech": "lr",
    "gap": "lr",
+   "nov": {
+    "phylum": 13,
+    "class": 32,
+    "order": 16,
+    "family": 0,
+    "genus": 2,
+    "species": 3
+   },
+   "nov_low": [
+    {
+     "organism": "Pelagomonas calceolata",
+     "rank": "species",
+     "taxon": "Pelagomonas calceolata",
+     "model": false,
+     "core_family_n": 2
+    },
+    {
+     "organism": "Cyanidioschyzon merolae",
+     "rank": "genus",
+     "taxon": "Cyanidioschyzon",
+     "model": true,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Chlorella sorokiniana",
+     "rank": "genus",
+     "taxon": "Chlorella",
+     "model": true,
+     "core_family_n": 3
+    },
+    {
+     "organism": "Diphasiastrum complanatum",
+     "rank": "species",
+     "taxon": "Diphasiastrum complanatum",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Equisetum sylvaticum",
+     "rank": "species",
+     "taxon": "Equisetum sylvaticum",
+     "model": false,
+     "core_family_n": 1
+    }
+   ],
    "n_ian": 43,
    "n_jacob": 23,
    "n_cand_ncbi": 59,
@@ -9983,6 +10534,51 @@
    "code": null,
    "tech": "lr",
    "gap": "strict",
+   "nov": {
+    "phylum": 13,
+    "class": 32,
+    "order": 16,
+    "family": 0,
+    "genus": 2,
+    "species": 3
+   },
+   "nov_low": [
+    {
+     "organism": "Pelagomonas calceolata",
+     "rank": "species",
+     "taxon": "Pelagomonas calceolata",
+     "model": false,
+     "core_family_n": 2
+    },
+    {
+     "organism": "Cyanidioschyzon merolae",
+     "rank": "genus",
+     "taxon": "Cyanidioschyzon",
+     "model": true,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Chlorella sorokiniana",
+     "rank": "genus",
+     "taxon": "Chlorella",
+     "model": true,
+     "core_family_n": 3
+    },
+    {
+     "organism": "Diphasiastrum complanatum",
+     "rank": "species",
+     "taxon": "Diphasiastrum complanatum",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Equisetum sylvaticum",
+     "rank": "species",
+     "taxon": "Equisetum sylvaticum",
+     "model": false,
+     "core_family_n": 1
+    }
+   ],
    "n_ian": 43,
    "n_jacob": 23,
    "n_cand_ncbi": 59,
@@ -10495,6 +11091,44 @@
    "code": null,
    "tech": "hifi",
    "gap": "none",
+   "nov": {
+    "phylum": 5,
+    "class": 20,
+    "order": 11,
+    "family": 0,
+    "genus": 2,
+    "species": 2
+   },
+   "nov_low": [
+    {
+     "organism": "Cyanidioschyzon merolae",
+     "rank": "genus",
+     "taxon": "Cyanidioschyzon",
+     "model": true,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Chlorella sorokiniana",
+     "rank": "genus",
+     "taxon": "Chlorella",
+     "model": true,
+     "core_family_n": 3
+    },
+    {
+     "organism": "Diphasiastrum complanatum",
+     "rank": "species",
+     "taxon": "Diphasiastrum complanatum",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Equisetum sylvaticum",
+     "rank": "species",
+     "taxon": "Equisetum sylvaticum",
+     "model": false,
+     "core_family_n": 1
+    }
+   ],
    "n_ian": 30,
    "n_jacob": 10,
    "n_cand_ncbi": 35,
@@ -12023,6 +12657,44 @@
    "code": null,
    "tech": "hifi",
    "gap": "floor",
+   "nov": {
+    "phylum": 5,
+    "class": 20,
+    "order": 11,
+    "family": 0,
+    "genus": 2,
+    "species": 2
+   },
+   "nov_low": [
+    {
+     "organism": "Cyanidioschyzon merolae",
+     "rank": "genus",
+     "taxon": "Cyanidioschyzon",
+     "model": true,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Chlorella sorokiniana",
+     "rank": "genus",
+     "taxon": "Chlorella",
+     "model": true,
+     "core_family_n": 3
+    },
+    {
+     "organism": "Diphasiastrum complanatum",
+     "rank": "species",
+     "taxon": "Diphasiastrum complanatum",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Equisetum sylvaticum",
+     "rank": "species",
+     "taxon": "Equisetum sylvaticum",
+     "model": false,
+     "core_family_n": 1
+    }
+   ],
    "n_ian": 30,
    "n_jacob": 10,
    "n_cand_ncbi": 35,
@@ -13184,6 +13856,44 @@
    "code": null,
    "tech": "hifi",
    "gap": "lr",
+   "nov": {
+    "phylum": 5,
+    "class": 20,
+    "order": 11,
+    "family": 0,
+    "genus": 2,
+    "species": 2
+   },
+   "nov_low": [
+    {
+     "organism": "Cyanidioschyzon merolae",
+     "rank": "genus",
+     "taxon": "Cyanidioschyzon",
+     "model": true,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Chlorella sorokiniana",
+     "rank": "genus",
+     "taxon": "Chlorella",
+     "model": true,
+     "core_family_n": 3
+    },
+    {
+     "organism": "Diphasiastrum complanatum",
+     "rank": "species",
+     "taxon": "Diphasiastrum complanatum",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Equisetum sylvaticum",
+     "rank": "species",
+     "taxon": "Equisetum sylvaticum",
+     "model": false,
+     "core_family_n": 1
+    }
+   ],
    "n_ian": 30,
    "n_jacob": 10,
    "n_cand_ncbi": 35,
@@ -14066,6 +14776,44 @@
    "code": null,
    "tech": "hifi",
    "gap": "strict",
+   "nov": {
+    "phylum": 5,
+    "class": 20,
+    "order": 11,
+    "family": 0,
+    "genus": 2,
+    "species": 2
+   },
+   "nov_low": [
+    {
+     "organism": "Cyanidioschyzon merolae",
+     "rank": "genus",
+     "taxon": "Cyanidioschyzon",
+     "model": true,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Chlorella sorokiniana",
+     "rank": "genus",
+     "taxon": "Chlorella",
+     "model": true,
+     "core_family_n": 3
+    },
+    {
+     "organism": "Diphasiastrum complanatum",
+     "rank": "species",
+     "taxon": "Diphasiastrum complanatum",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Equisetum sylvaticum",
+     "rank": "species",
+     "taxon": "Equisetum sylvaticum",
+     "model": false,
+     "core_family_n": 1
+    }
+   ],
    "n_ian": 30,
    "n_jacob": 10,
    "n_cand_ncbi": 35,
