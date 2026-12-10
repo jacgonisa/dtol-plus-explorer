@@ -71,6 +71,9 @@
    "Redundant - we have enough other human genomes": 1
   }
  },
+ "n_base": 3864,
+ "n_base_classes": 81,
+ "n_pool_protists": 49,
  "n_classes": 321,
  "n_core_classes": 94,
  "n_no_genome": 70,
@@ -99,11 +102,11 @@
    "tech": "any",
    "gap": "none",
    "nov": {
-    "phylum": 27,
-    "class": 45,
-    "order": 27,
-    "family": 1,
-    "genus": 3,
+    "phylum": 51,
+    "class": 60,
+    "order": 28,
+    "family": 2,
+    "genus": 12,
     "species": 3
    },
    "nov_low": [
@@ -113,13 +116,6 @@
      "taxon": "Pelagomonas calceolata",
      "model": false,
      "core_family_n": 2
-    },
-    {
-     "organism": "Cyanidioschyzon merolae",
-     "rank": "genus",
-     "taxon": "Cyanidioschyzon",
-     "model": true,
-     "core_family_n": 1
     },
     {
      "organism": "Chlorella sorokiniana",
@@ -136,32 +132,109 @@
      "core_family_n": 1
     },
     {
-     "organism": "Huperzia asiatica",
-     "rank": "genus",
-     "taxon": "Huperzia",
+     "organism": "Equisetum sylvaticum",
+     "rank": "species",
+     "taxon": "Equisetum sylvaticum",
      "model": false,
      "core_family_n": 1
     },
     {
-     "organism": "Equisetum sylvaticum",
-     "rank": "species",
-     "taxon": "Equisetum sylvaticum",
+     "organism": "Mediolabrus comicus",
+     "rank": "genus",
+     "taxon": "Mediolabrus",
+     "model": false,
+     "core_family_n": 3
+    },
+    {
+     "organism": "Pseudo-nitzschia delicatissima",
+     "rank": "genus",
+     "taxon": "Pseudo-nitzschia",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Pseudo-nitzschia multiseries",
+     "rank": "genus",
+     "taxon": "Pseudo-nitzschia",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Pseudo-nitzschia pungens",
+     "rank": "genus",
+     "taxon": "Pseudo-nitzschia",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Skeletonema costatum",
+     "rank": "genus",
+     "taxon": "Skeletonema",
+     "model": false,
+     "core_family_n": 3
+    },
+    {
+     "organism": "Skeletonema marinoi",
+     "rank": "genus",
+     "taxon": "Skeletonema",
+     "model": false,
+     "core_family_n": 3
+    },
+    {
+     "organism": "Skeletonema tropicum",
+     "rank": "genus",
+     "taxon": "Skeletonema",
+     "model": false,
+     "core_family_n": 3
+    },
+    {
+     "organism": "Eucheuma denticulatum",
+     "rank": "genus",
+     "taxon": "Eucheuma",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Bostrychia moritziana",
+     "rank": "genus",
+     "taxon": "Bostrychia",
+     "model": false,
+     "core_family_n": 2
+    },
+    {
+     "organism": "Kappaphycus striatus",
+     "rank": "genus",
+     "taxon": "Kappaphycus",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Huperzia asiatica",
+     "rank": "genus",
+     "taxon": "Huperzia",
      "model": false,
      "core_family_n": 1
     }
    ],
    "n_ian": 59,
    "n_jacob": 47,
+   "n_ii": 142,
+   "n_ii_hand": 92,
+   "n_ii_pool": 50,
+   "n_ii_protist": 49,
    "n_cand_ncbi": 92,
    "n_cand_lit": 14,
+   "n_iii": 14,
    "n_models": 5,
    "n_gap": 120,
    "n_gap_repicked": 24,
    "n_refilled": 0,
    "cand_classes_lost": [],
-   "n_total": 226,
+   "n_total": 276,
+   "n_final": 4140,
    "classes_covered": 251,
    "cand_dropped": [],
+   "pool_dropped": [],
    "cand_readded": [],
    "gap_unfilled": [],
    "gap_list": [
@@ -1372,11 +1445,11 @@
    "tech": "any",
    "gap": "floor",
    "nov": {
-    "phylum": 27,
-    "class": 45,
-    "order": 27,
-    "family": 1,
-    "genus": 3,
+    "phylum": 51,
+    "class": 60,
+    "order": 28,
+    "family": 2,
+    "genus": 12,
     "species": 3
    },
    "nov_low": [
@@ -1386,13 +1459,6 @@
      "taxon": "Pelagomonas calceolata",
      "model": false,
      "core_family_n": 2
-    },
-    {
-     "organism": "Cyanidioschyzon merolae",
-     "rank": "genus",
-     "taxon": "Cyanidioschyzon",
-     "model": true,
-     "core_family_n": 1
     },
     {
      "organism": "Chlorella sorokiniana",
@@ -1409,32 +1475,109 @@
      "core_family_n": 1
     },
     {
-     "organism": "Huperzia asiatica",
-     "rank": "genus",
-     "taxon": "Huperzia",
+     "organism": "Equisetum sylvaticum",
+     "rank": "species",
+     "taxon": "Equisetum sylvaticum",
      "model": false,
      "core_family_n": 1
     },
     {
-     "organism": "Equisetum sylvaticum",
-     "rank": "species",
-     "taxon": "Equisetum sylvaticum",
+     "organism": "Mediolabrus comicus",
+     "rank": "genus",
+     "taxon": "Mediolabrus",
+     "model": false,
+     "core_family_n": 3
+    },
+    {
+     "organism": "Pseudo-nitzschia delicatissima",
+     "rank": "genus",
+     "taxon": "Pseudo-nitzschia",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Pseudo-nitzschia multiseries",
+     "rank": "genus",
+     "taxon": "Pseudo-nitzschia",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Pseudo-nitzschia pungens",
+     "rank": "genus",
+     "taxon": "Pseudo-nitzschia",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Skeletonema costatum",
+     "rank": "genus",
+     "taxon": "Skeletonema",
+     "model": false,
+     "core_family_n": 3
+    },
+    {
+     "organism": "Skeletonema marinoi",
+     "rank": "genus",
+     "taxon": "Skeletonema",
+     "model": false,
+     "core_family_n": 3
+    },
+    {
+     "organism": "Skeletonema tropicum",
+     "rank": "genus",
+     "taxon": "Skeletonema",
+     "model": false,
+     "core_family_n": 3
+    },
+    {
+     "organism": "Eucheuma denticulatum",
+     "rank": "genus",
+     "taxon": "Eucheuma",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Bostrychia moritziana",
+     "rank": "genus",
+     "taxon": "Bostrychia",
+     "model": false,
+     "core_family_n": 2
+    },
+    {
+     "organism": "Kappaphycus striatus",
+     "rank": "genus",
+     "taxon": "Kappaphycus",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Huperzia asiatica",
+     "rank": "genus",
+     "taxon": "Huperzia",
      "model": false,
      "core_family_n": 1
     }
    ],
    "n_ian": 59,
    "n_jacob": 47,
+   "n_ii": 142,
+   "n_ii_hand": 92,
+   "n_ii_pool": 50,
+   "n_ii_protist": 49,
    "n_cand_ncbi": 92,
    "n_cand_lit": 14,
+   "n_iii": 14,
    "n_models": 5,
    "n_gap": 85,
    "n_gap_repicked": 22,
    "n_refilled": 0,
    "cand_classes_lost": [],
-   "n_total": 191,
+   "n_total": 241,
+   "n_final": 4105,
    "classes_covered": 216,
    "cand_dropped": [],
+   "pool_dropped": [],
    "cand_readded": [],
    "gap_unfilled": [
     "Ostracoda",
@@ -2331,11 +2474,11 @@
    "tech": "any",
    "gap": "lr",
    "nov": {
-    "phylum": 27,
-    "class": 45,
-    "order": 27,
-    "family": 1,
-    "genus": 3,
+    "phylum": 51,
+    "class": 60,
+    "order": 28,
+    "family": 2,
+    "genus": 12,
     "species": 3
    },
    "nov_low": [
@@ -2345,13 +2488,6 @@
      "taxon": "Pelagomonas calceolata",
      "model": false,
      "core_family_n": 2
-    },
-    {
-     "organism": "Cyanidioschyzon merolae",
-     "rank": "genus",
-     "taxon": "Cyanidioschyzon",
-     "model": true,
-     "core_family_n": 1
     },
     {
      "organism": "Chlorella sorokiniana",
@@ -2368,32 +2504,109 @@
      "core_family_n": 1
     },
     {
-     "organism": "Huperzia asiatica",
-     "rank": "genus",
-     "taxon": "Huperzia",
+     "organism": "Equisetum sylvaticum",
+     "rank": "species",
+     "taxon": "Equisetum sylvaticum",
      "model": false,
      "core_family_n": 1
     },
     {
-     "organism": "Equisetum sylvaticum",
-     "rank": "species",
-     "taxon": "Equisetum sylvaticum",
+     "organism": "Mediolabrus comicus",
+     "rank": "genus",
+     "taxon": "Mediolabrus",
+     "model": false,
+     "core_family_n": 3
+    },
+    {
+     "organism": "Pseudo-nitzschia delicatissima",
+     "rank": "genus",
+     "taxon": "Pseudo-nitzschia",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Pseudo-nitzschia multiseries",
+     "rank": "genus",
+     "taxon": "Pseudo-nitzschia",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Pseudo-nitzschia pungens",
+     "rank": "genus",
+     "taxon": "Pseudo-nitzschia",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Skeletonema costatum",
+     "rank": "genus",
+     "taxon": "Skeletonema",
+     "model": false,
+     "core_family_n": 3
+    },
+    {
+     "organism": "Skeletonema marinoi",
+     "rank": "genus",
+     "taxon": "Skeletonema",
+     "model": false,
+     "core_family_n": 3
+    },
+    {
+     "organism": "Skeletonema tropicum",
+     "rank": "genus",
+     "taxon": "Skeletonema",
+     "model": false,
+     "core_family_n": 3
+    },
+    {
+     "organism": "Eucheuma denticulatum",
+     "rank": "genus",
+     "taxon": "Eucheuma",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Bostrychia moritziana",
+     "rank": "genus",
+     "taxon": "Bostrychia",
+     "model": false,
+     "core_family_n": 2
+    },
+    {
+     "organism": "Kappaphycus striatus",
+     "rank": "genus",
+     "taxon": "Kappaphycus",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Huperzia asiatica",
+     "rank": "genus",
+     "taxon": "Huperzia",
      "model": false,
      "core_family_n": 1
     }
    ],
    "n_ian": 59,
    "n_jacob": 47,
+   "n_ii": 142,
+   "n_ii_hand": 92,
+   "n_ii_pool": 50,
+   "n_ii_protist": 49,
    "n_cand_ncbi": 92,
    "n_cand_lit": 14,
+   "n_iii": 14,
    "n_models": 5,
    "n_gap": 57,
    "n_gap_repicked": 15,
    "n_refilled": 0,
    "cand_classes_lost": [],
-   "n_total": 163,
+   "n_total": 213,
+   "n_final": 4077,
    "classes_covered": 188,
    "cand_dropped": [],
+   "pool_dropped": [],
    "cand_readded": [],
    "gap_unfilled": [
     "Branchiopoda",
@@ -3038,11 +3251,11 @@
    "tech": "any",
    "gap": "strict",
    "nov": {
-    "phylum": 27,
-    "class": 45,
-    "order": 27,
-    "family": 1,
-    "genus": 3,
+    "phylum": 51,
+    "class": 60,
+    "order": 28,
+    "family": 2,
+    "genus": 12,
     "species": 3
    },
    "nov_low": [
@@ -3052,13 +3265,6 @@
      "taxon": "Pelagomonas calceolata",
      "model": false,
      "core_family_n": 2
-    },
-    {
-     "organism": "Cyanidioschyzon merolae",
-     "rank": "genus",
-     "taxon": "Cyanidioschyzon",
-     "model": true,
-     "core_family_n": 1
     },
     {
      "organism": "Chlorella sorokiniana",
@@ -3075,32 +3281,109 @@
      "core_family_n": 1
     },
     {
-     "organism": "Huperzia asiatica",
-     "rank": "genus",
-     "taxon": "Huperzia",
+     "organism": "Equisetum sylvaticum",
+     "rank": "species",
+     "taxon": "Equisetum sylvaticum",
      "model": false,
      "core_family_n": 1
     },
     {
-     "organism": "Equisetum sylvaticum",
-     "rank": "species",
-     "taxon": "Equisetum sylvaticum",
+     "organism": "Mediolabrus comicus",
+     "rank": "genus",
+     "taxon": "Mediolabrus",
+     "model": false,
+     "core_family_n": 3
+    },
+    {
+     "organism": "Pseudo-nitzschia delicatissima",
+     "rank": "genus",
+     "taxon": "Pseudo-nitzschia",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Pseudo-nitzschia multiseries",
+     "rank": "genus",
+     "taxon": "Pseudo-nitzschia",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Pseudo-nitzschia pungens",
+     "rank": "genus",
+     "taxon": "Pseudo-nitzschia",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Skeletonema costatum",
+     "rank": "genus",
+     "taxon": "Skeletonema",
+     "model": false,
+     "core_family_n": 3
+    },
+    {
+     "organism": "Skeletonema marinoi",
+     "rank": "genus",
+     "taxon": "Skeletonema",
+     "model": false,
+     "core_family_n": 3
+    },
+    {
+     "organism": "Skeletonema tropicum",
+     "rank": "genus",
+     "taxon": "Skeletonema",
+     "model": false,
+     "core_family_n": 3
+    },
+    {
+     "organism": "Eucheuma denticulatum",
+     "rank": "genus",
+     "taxon": "Eucheuma",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Bostrychia moritziana",
+     "rank": "genus",
+     "taxon": "Bostrychia",
+     "model": false,
+     "core_family_n": 2
+    },
+    {
+     "organism": "Kappaphycus striatus",
+     "rank": "genus",
+     "taxon": "Kappaphycus",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Huperzia asiatica",
+     "rank": "genus",
+     "taxon": "Huperzia",
      "model": false,
      "core_family_n": 1
     }
    ],
    "n_ian": 59,
    "n_jacob": 47,
+   "n_ii": 142,
+   "n_ii_hand": 92,
+   "n_ii_pool": 50,
+   "n_ii_protist": 49,
    "n_cand_ncbi": 92,
    "n_cand_lit": 14,
+   "n_iii": 14,
    "n_models": 5,
    "n_gap": 34,
    "n_gap_repicked": 11,
    "n_refilled": 0,
    "cand_classes_lost": [],
-   "n_total": 140,
+   "n_total": 190,
+   "n_final": 4054,
    "classes_covered": 165,
    "cand_dropped": [],
+   "pool_dropped": [],
    "cand_readded": [],
    "gap_unfilled": [
     "Palaeacanthocephala",
@@ -3538,11 +3821,11 @@
    "tech": "lr_chr",
    "gap": "none",
    "nov": {
-    "phylum": 14,
-    "class": 38,
-    "order": 25,
-    "family": 1,
-    "genus": 3,
+    "phylum": 38,
+    "class": 53,
+    "order": 26,
+    "family": 2,
+    "genus": 12,
     "species": 3
    },
    "nov_low": [
@@ -3552,13 +3835,6 @@
      "taxon": "Pelagomonas calceolata",
      "model": false,
      "core_family_n": 2
-    },
-    {
-     "organism": "Cyanidioschyzon merolae",
-     "rank": "genus",
-     "taxon": "Cyanidioschyzon",
-     "model": true,
-     "core_family_n": 1
     },
     {
      "organism": "Chlorella sorokiniana",
@@ -3575,30 +3851,106 @@
      "core_family_n": 1
     },
     {
-     "organism": "Huperzia asiatica",
-     "rank": "genus",
-     "taxon": "Huperzia",
+     "organism": "Equisetum sylvaticum",
+     "rank": "species",
+     "taxon": "Equisetum sylvaticum",
      "model": false,
      "core_family_n": 1
     },
     {
-     "organism": "Equisetum sylvaticum",
-     "rank": "species",
-     "taxon": "Equisetum sylvaticum",
+     "organism": "Mediolabrus comicus",
+     "rank": "genus",
+     "taxon": "Mediolabrus",
+     "model": false,
+     "core_family_n": 3
+    },
+    {
+     "organism": "Pseudo-nitzschia delicatissima",
+     "rank": "genus",
+     "taxon": "Pseudo-nitzschia",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Pseudo-nitzschia multiseries",
+     "rank": "genus",
+     "taxon": "Pseudo-nitzschia",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Pseudo-nitzschia pungens",
+     "rank": "genus",
+     "taxon": "Pseudo-nitzschia",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Skeletonema costatum",
+     "rank": "genus",
+     "taxon": "Skeletonema",
+     "model": false,
+     "core_family_n": 3
+    },
+    {
+     "organism": "Skeletonema marinoi",
+     "rank": "genus",
+     "taxon": "Skeletonema",
+     "model": false,
+     "core_family_n": 3
+    },
+    {
+     "organism": "Skeletonema tropicum",
+     "rank": "genus",
+     "taxon": "Skeletonema",
+     "model": false,
+     "core_family_n": 3
+    },
+    {
+     "organism": "Eucheuma denticulatum",
+     "rank": "genus",
+     "taxon": "Eucheuma",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Bostrychia moritziana",
+     "rank": "genus",
+     "taxon": "Bostrychia",
+     "model": false,
+     "core_family_n": 2
+    },
+    {
+     "organism": "Kappaphycus striatus",
+     "rank": "genus",
+     "taxon": "Kappaphycus",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Huperzia asiatica",
+     "rank": "genus",
+     "taxon": "Huperzia",
      "model": false,
      "core_family_n": 1
     }
    ],
    "n_ian": 59,
    "n_jacob": 25,
+   "n_ii": 120,
+   "n_ii_hand": 70,
+   "n_ii_pool": 50,
+   "n_ii_protist": 49,
    "n_cand_ncbi": 70,
    "n_cand_lit": 14,
+   "n_iii": 14,
    "n_models": 5,
    "n_gap": 130,
    "n_gap_repicked": 27,
    "n_refilled": 10,
    "cand_classes_lost": [],
-   "n_total": 214,
+   "n_total": 264,
+   "n_final": 4128,
    "classes_covered": 251,
    "cand_dropped": [
     "Amoeboaphelidium protococcarum",
@@ -3624,6 +3976,7 @@
     "Rozella allomycis CSF55",
     "Thecamonas trahens ATCC 50062"
    ],
+   "pool_dropped": [],
    "cand_readded": [],
    "gap_unfilled": [],
    "gap_list": [
@@ -4934,11 +5287,11 @@
    "tech": "lr_chr",
    "gap": "floor",
    "nov": {
-    "phylum": 14,
-    "class": 38,
-    "order": 25,
-    "family": 1,
-    "genus": 3,
+    "phylum": 38,
+    "class": 53,
+    "order": 26,
+    "family": 2,
+    "genus": 12,
     "species": 3
    },
    "nov_low": [
@@ -4948,13 +5301,6 @@
      "taxon": "Pelagomonas calceolata",
      "model": false,
      "core_family_n": 2
-    },
-    {
-     "organism": "Cyanidioschyzon merolae",
-     "rank": "genus",
-     "taxon": "Cyanidioschyzon",
-     "model": true,
-     "core_family_n": 1
     },
     {
      "organism": "Chlorella sorokiniana",
@@ -4971,24 +5317,99 @@
      "core_family_n": 1
     },
     {
-     "organism": "Huperzia asiatica",
-     "rank": "genus",
-     "taxon": "Huperzia",
+     "organism": "Equisetum sylvaticum",
+     "rank": "species",
+     "taxon": "Equisetum sylvaticum",
      "model": false,
      "core_family_n": 1
     },
     {
-     "organism": "Equisetum sylvaticum",
-     "rank": "species",
-     "taxon": "Equisetum sylvaticum",
+     "organism": "Mediolabrus comicus",
+     "rank": "genus",
+     "taxon": "Mediolabrus",
+     "model": false,
+     "core_family_n": 3
+    },
+    {
+     "organism": "Pseudo-nitzschia delicatissima",
+     "rank": "genus",
+     "taxon": "Pseudo-nitzschia",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Pseudo-nitzschia multiseries",
+     "rank": "genus",
+     "taxon": "Pseudo-nitzschia",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Pseudo-nitzschia pungens",
+     "rank": "genus",
+     "taxon": "Pseudo-nitzschia",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Skeletonema costatum",
+     "rank": "genus",
+     "taxon": "Skeletonema",
+     "model": false,
+     "core_family_n": 3
+    },
+    {
+     "organism": "Skeletonema marinoi",
+     "rank": "genus",
+     "taxon": "Skeletonema",
+     "model": false,
+     "core_family_n": 3
+    },
+    {
+     "organism": "Skeletonema tropicum",
+     "rank": "genus",
+     "taxon": "Skeletonema",
+     "model": false,
+     "core_family_n": 3
+    },
+    {
+     "organism": "Eucheuma denticulatum",
+     "rank": "genus",
+     "taxon": "Eucheuma",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Bostrychia moritziana",
+     "rank": "genus",
+     "taxon": "Bostrychia",
+     "model": false,
+     "core_family_n": 2
+    },
+    {
+     "organism": "Kappaphycus striatus",
+     "rank": "genus",
+     "taxon": "Kappaphycus",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Huperzia asiatica",
+     "rank": "genus",
+     "taxon": "Huperzia",
      "model": false,
      "core_family_n": 1
     }
    ],
    "n_ian": 59,
    "n_jacob": 25,
+   "n_ii": 120,
+   "n_ii_hand": 70,
+   "n_ii_pool": 50,
+   "n_ii_protist": 49,
    "n_cand_ncbi": 70,
    "n_cand_lit": 14,
+   "n_iii": 14,
    "n_models": 5,
    "n_gap": 91,
    "n_gap_repicked": 25,
@@ -4999,7 +5420,8 @@
     "Malawimonadea",
     "Palmophyllophyceae"
    ],
-   "n_total": 175,
+   "n_total": 225,
+   "n_final": 4089,
    "classes_covered": 212,
    "cand_dropped": [
     "Amoeboaphelidium protococcarum",
@@ -5025,6 +5447,7 @@
     "Rozella allomycis CSF55",
     "Thecamonas trahens ATCC 50062"
    ],
+   "pool_dropped": [],
    "cand_readded": [],
    "gap_unfilled": [
     "Ostracoda",
@@ -5981,11 +6404,11 @@
    "tech": "lr_chr",
    "gap": "lr",
    "nov": {
-    "phylum": 14,
-    "class": 38,
-    "order": 25,
-    "family": 1,
-    "genus": 3,
+    "phylum": 38,
+    "class": 53,
+    "order": 26,
+    "family": 2,
+    "genus": 12,
     "species": 3
    },
    "nov_low": [
@@ -5995,13 +6418,6 @@
      "taxon": "Pelagomonas calceolata",
      "model": false,
      "core_family_n": 2
-    },
-    {
-     "organism": "Cyanidioschyzon merolae",
-     "rank": "genus",
-     "taxon": "Cyanidioschyzon",
-     "model": true,
-     "core_family_n": 1
     },
     {
      "organism": "Chlorella sorokiniana",
@@ -6018,24 +6434,99 @@
      "core_family_n": 1
     },
     {
-     "organism": "Huperzia asiatica",
-     "rank": "genus",
-     "taxon": "Huperzia",
+     "organism": "Equisetum sylvaticum",
+     "rank": "species",
+     "taxon": "Equisetum sylvaticum",
      "model": false,
      "core_family_n": 1
     },
     {
-     "organism": "Equisetum sylvaticum",
-     "rank": "species",
-     "taxon": "Equisetum sylvaticum",
+     "organism": "Mediolabrus comicus",
+     "rank": "genus",
+     "taxon": "Mediolabrus",
+     "model": false,
+     "core_family_n": 3
+    },
+    {
+     "organism": "Pseudo-nitzschia delicatissima",
+     "rank": "genus",
+     "taxon": "Pseudo-nitzschia",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Pseudo-nitzschia multiseries",
+     "rank": "genus",
+     "taxon": "Pseudo-nitzschia",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Pseudo-nitzschia pungens",
+     "rank": "genus",
+     "taxon": "Pseudo-nitzschia",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Skeletonema costatum",
+     "rank": "genus",
+     "taxon": "Skeletonema",
+     "model": false,
+     "core_family_n": 3
+    },
+    {
+     "organism": "Skeletonema marinoi",
+     "rank": "genus",
+     "taxon": "Skeletonema",
+     "model": false,
+     "core_family_n": 3
+    },
+    {
+     "organism": "Skeletonema tropicum",
+     "rank": "genus",
+     "taxon": "Skeletonema",
+     "model": false,
+     "core_family_n": 3
+    },
+    {
+     "organism": "Eucheuma denticulatum",
+     "rank": "genus",
+     "taxon": "Eucheuma",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Bostrychia moritziana",
+     "rank": "genus",
+     "taxon": "Bostrychia",
+     "model": false,
+     "core_family_n": 2
+    },
+    {
+     "organism": "Kappaphycus striatus",
+     "rank": "genus",
+     "taxon": "Kappaphycus",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Huperzia asiatica",
+     "rank": "genus",
+     "taxon": "Huperzia",
      "model": false,
      "core_family_n": 1
     }
    ],
    "n_ian": 59,
    "n_jacob": 25,
+   "n_ii": 120,
+   "n_ii_hand": 70,
+   "n_ii_pool": 50,
+   "n_ii_protist": 49,
    "n_cand_ncbi": 70,
    "n_cand_lit": 14,
+   "n_iii": 14,
    "n_models": 5,
    "n_gap": 59,
    "n_gap_repicked": 17,
@@ -6050,7 +6541,8 @@
     "Palmophyllophyceae",
     "Zoopagomycetes"
    ],
-   "n_total": 143,
+   "n_total": 193,
+   "n_final": 4057,
    "classes_covered": 180,
    "cand_dropped": [
     "Amoeboaphelidium protococcarum",
@@ -6076,6 +6568,7 @@
     "Rozella allomycis CSF55",
     "Thecamonas trahens ATCC 50062"
    ],
+   "pool_dropped": [],
    "cand_readded": [],
    "gap_unfilled": [
     "Branchiopoda",
@@ -6740,11 +7233,11 @@
    "tech": "lr_chr",
    "gap": "strict",
    "nov": {
-    "phylum": 14,
-    "class": 38,
-    "order": 25,
-    "family": 1,
-    "genus": 3,
+    "phylum": 38,
+    "class": 53,
+    "order": 26,
+    "family": 2,
+    "genus": 12,
     "species": 3
    },
    "nov_low": [
@@ -6754,13 +7247,6 @@
      "taxon": "Pelagomonas calceolata",
      "model": false,
      "core_family_n": 2
-    },
-    {
-     "organism": "Cyanidioschyzon merolae",
-     "rank": "genus",
-     "taxon": "Cyanidioschyzon",
-     "model": true,
-     "core_family_n": 1
     },
     {
      "organism": "Chlorella sorokiniana",
@@ -6777,24 +7263,99 @@
      "core_family_n": 1
     },
     {
-     "organism": "Huperzia asiatica",
-     "rank": "genus",
-     "taxon": "Huperzia",
+     "organism": "Equisetum sylvaticum",
+     "rank": "species",
+     "taxon": "Equisetum sylvaticum",
      "model": false,
      "core_family_n": 1
     },
     {
-     "organism": "Equisetum sylvaticum",
-     "rank": "species",
-     "taxon": "Equisetum sylvaticum",
+     "organism": "Mediolabrus comicus",
+     "rank": "genus",
+     "taxon": "Mediolabrus",
+     "model": false,
+     "core_family_n": 3
+    },
+    {
+     "organism": "Pseudo-nitzschia delicatissima",
+     "rank": "genus",
+     "taxon": "Pseudo-nitzschia",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Pseudo-nitzschia multiseries",
+     "rank": "genus",
+     "taxon": "Pseudo-nitzschia",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Pseudo-nitzschia pungens",
+     "rank": "genus",
+     "taxon": "Pseudo-nitzschia",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Skeletonema costatum",
+     "rank": "genus",
+     "taxon": "Skeletonema",
+     "model": false,
+     "core_family_n": 3
+    },
+    {
+     "organism": "Skeletonema marinoi",
+     "rank": "genus",
+     "taxon": "Skeletonema",
+     "model": false,
+     "core_family_n": 3
+    },
+    {
+     "organism": "Skeletonema tropicum",
+     "rank": "genus",
+     "taxon": "Skeletonema",
+     "model": false,
+     "core_family_n": 3
+    },
+    {
+     "organism": "Eucheuma denticulatum",
+     "rank": "genus",
+     "taxon": "Eucheuma",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Bostrychia moritziana",
+     "rank": "genus",
+     "taxon": "Bostrychia",
+     "model": false,
+     "core_family_n": 2
+    },
+    {
+     "organism": "Kappaphycus striatus",
+     "rank": "genus",
+     "taxon": "Kappaphycus",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Huperzia asiatica",
+     "rank": "genus",
+     "taxon": "Huperzia",
      "model": false,
      "core_family_n": 1
     }
    ],
    "n_ian": 59,
    "n_jacob": 25,
+   "n_ii": 120,
+   "n_ii_hand": 70,
+   "n_ii_pool": 50,
+   "n_ii_protist": 49,
    "n_cand_ncbi": 70,
    "n_cand_lit": 14,
+   "n_iii": 14,
    "n_models": 5,
    "n_gap": 34,
    "n_gap_repicked": 11,
@@ -6811,7 +7372,8 @@
     "Palmophyllophyceae",
     "Zoopagomycetes"
    ],
-   "n_total": 118,
+   "n_total": 168,
+   "n_final": 4032,
    "classes_covered": 155,
    "cand_dropped": [
     "Amoeboaphelidium protococcarum",
@@ -6837,6 +7399,7 @@
     "Rozella allomycis CSF55",
     "Thecamonas trahens ATCC 50062"
    ],
+   "pool_dropped": [],
    "cand_readded": [],
    "gap_unfilled": [
     "Palaeacanthocephala",
@@ -7274,11 +7837,11 @@
    "tech": "lr",
    "gap": "none",
    "nov": {
-    "phylum": 13,
-    "class": 32,
-    "order": 16,
-    "family": 0,
-    "genus": 2,
+    "phylum": 32,
+    "class": 45,
+    "order": 17,
+    "family": 1,
+    "genus": 5,
     "species": 3
    },
    "nov_low": [
@@ -7288,13 +7851,6 @@
      "taxon": "Pelagomonas calceolata",
      "model": false,
      "core_family_n": 2
-    },
-    {
-     "organism": "Cyanidioschyzon merolae",
-     "rank": "genus",
-     "taxon": "Cyanidioschyzon",
-     "model": true,
-     "core_family_n": 1
     },
     {
      "organism": "Chlorella sorokiniana",
@@ -7316,18 +7872,52 @@
      "taxon": "Equisetum sylvaticum",
      "model": false,
      "core_family_n": 1
+    },
+    {
+     "organism": "Mediolabrus comicus",
+     "rank": "genus",
+     "taxon": "Mediolabrus",
+     "model": false,
+     "core_family_n": 3
+    },
+    {
+     "organism": "Eucheuma denticulatum",
+     "rank": "genus",
+     "taxon": "Eucheuma",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Bostrychia moritziana",
+     "rank": "genus",
+     "taxon": "Bostrychia",
+     "model": false,
+     "core_family_n": 2
+    },
+    {
+     "organism": "Kappaphycus striatus",
+     "rank": "genus",
+     "taxon": "Kappaphycus",
+     "model": false,
+     "core_family_n": 1
     }
    ],
    "n_ian": 43,
    "n_jacob": 23,
+   "n_ii": 96,
+   "n_ii_hand": 59,
+   "n_ii_pool": 37,
+   "n_ii_protist": 36,
    "n_cand_ncbi": 59,
    "n_cand_lit": 7,
+   "n_iii": 7,
    "n_models": 5,
    "n_gap": 133,
-   "n_gap_repicked": 29,
+   "n_gap_repicked": 30,
    "n_refilled": 13,
    "cand_classes_lost": [],
-   "n_total": 199,
+   "n_total": 236,
+   "n_final": 4100,
    "classes_covered": 251,
    "cand_dropped": [
     "Adiantum capillus-veneris",
@@ -7370,6 +7960,21 @@
     "Taxus chinensis",
     "Thecamonas trahens ATCC 50062",
     "Ulva prolifera"
+   ],
+   "pool_dropped": [
+    "Babesia gibsoni",
+    "Chaetoceros socialis",
+    "Eucampia zodiacus",
+    "Leishmania shawi",
+    "Leishmania tarentolae",
+    "Phytophthora agathidicida",
+    "Phytophthora ramorum",
+    "Pseudo-nitzschia delicatissima",
+    "Pseudo-nitzschia multiseries",
+    "Pseudo-nitzschia pungens",
+    "Skeletonema costatum",
+    "Skeletonema marinoi",
+    "Skeletonema tropicum"
    ],
    "cand_readded": [],
    "gap_unfilled": [],
@@ -8617,11 +9222,11 @@
     {
      "cls": "Ginkgoopsida",
      "organism": "Ginkgo biloba",
-     "accession": "GWHBAVD00000000",
-     "read_type": "CLR",
-     "n50_kb": 1580.0,
+     "accession": "GCA_024626585.2",
+     "read_type": "other",
+     "n50_kb": 1.3,
      "busco": null,
-     "repicked": false,
+     "repicked": true,
      "refill": true
     },
     {
@@ -8711,11 +9316,11 @@
    "tech": "lr",
    "gap": "floor",
    "nov": {
-    "phylum": 13,
-    "class": 32,
-    "order": 16,
-    "family": 0,
-    "genus": 2,
+    "phylum": 32,
+    "class": 45,
+    "order": 17,
+    "family": 1,
+    "genus": 5,
     "species": 3
    },
    "nov_low": [
@@ -8725,13 +9330,6 @@
      "taxon": "Pelagomonas calceolata",
      "model": false,
      "core_family_n": 2
-    },
-    {
-     "organism": "Cyanidioschyzon merolae",
-     "rank": "genus",
-     "taxon": "Cyanidioschyzon",
-     "model": true,
-     "core_family_n": 1
     },
     {
      "organism": "Chlorella sorokiniana",
@@ -8753,12 +9351,45 @@
      "taxon": "Equisetum sylvaticum",
      "model": false,
      "core_family_n": 1
+    },
+    {
+     "organism": "Mediolabrus comicus",
+     "rank": "genus",
+     "taxon": "Mediolabrus",
+     "model": false,
+     "core_family_n": 3
+    },
+    {
+     "organism": "Eucheuma denticulatum",
+     "rank": "genus",
+     "taxon": "Eucheuma",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Bostrychia moritziana",
+     "rank": "genus",
+     "taxon": "Bostrychia",
+     "model": false,
+     "core_family_n": 2
+    },
+    {
+     "organism": "Kappaphycus striatus",
+     "rank": "genus",
+     "taxon": "Kappaphycus",
+     "model": false,
+     "core_family_n": 1
     }
    ],
    "n_ian": 43,
    "n_jacob": 23,
+   "n_ii": 96,
+   "n_ii_hand": 59,
+   "n_ii_pool": 37,
+   "n_ii_protist": 36,
    "n_cand_ncbi": 59,
    "n_cand_lit": 7,
+   "n_iii": 7,
    "n_models": 5,
    "n_gap": 93,
    "n_gap_repicked": 27,
@@ -8770,7 +9401,8 @@
     "Malawimonadea",
     "Palmophyllophyceae"
    ],
-   "n_total": 159,
+   "n_total": 196,
+   "n_final": 4060,
    "classes_covered": 211,
    "cand_dropped": [
     "Adiantum capillus-veneris",
@@ -8814,6 +9446,21 @@
     "Thecamonas trahens ATCC 50062",
     "Ulva prolifera"
    ],
+   "pool_dropped": [
+    "Babesia gibsoni",
+    "Chaetoceros socialis",
+    "Eucampia zodiacus",
+    "Leishmania shawi",
+    "Leishmania tarentolae",
+    "Phytophthora agathidicida",
+    "Phytophthora ramorum",
+    "Pseudo-nitzschia delicatissima",
+    "Pseudo-nitzschia multiseries",
+    "Pseudo-nitzschia pungens",
+    "Skeletonema costatum",
+    "Skeletonema marinoi",
+    "Skeletonema tropicum"
+   ],
    "cand_readded": [],
    "gap_unfilled": [
     "Ostracoda",
@@ -9790,11 +10437,11 @@
    "tech": "lr",
    "gap": "lr",
    "nov": {
-    "phylum": 13,
-    "class": 32,
-    "order": 16,
-    "family": 0,
-    "genus": 2,
+    "phylum": 32,
+    "class": 45,
+    "order": 17,
+    "family": 1,
+    "genus": 5,
     "species": 3
    },
    "nov_low": [
@@ -9804,13 +10451,6 @@
      "taxon": "Pelagomonas calceolata",
      "model": false,
      "core_family_n": 2
-    },
-    {
-     "organism": "Cyanidioschyzon merolae",
-     "rank": "genus",
-     "taxon": "Cyanidioschyzon",
-     "model": true,
-     "core_family_n": 1
     },
     {
      "organism": "Chlorella sorokiniana",
@@ -9832,12 +10472,45 @@
      "taxon": "Equisetum sylvaticum",
      "model": false,
      "core_family_n": 1
+    },
+    {
+     "organism": "Mediolabrus comicus",
+     "rank": "genus",
+     "taxon": "Mediolabrus",
+     "model": false,
+     "core_family_n": 3
+    },
+    {
+     "organism": "Eucheuma denticulatum",
+     "rank": "genus",
+     "taxon": "Eucheuma",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Bostrychia moritziana",
+     "rank": "genus",
+     "taxon": "Bostrychia",
+     "model": false,
+     "core_family_n": 2
+    },
+    {
+     "organism": "Kappaphycus striatus",
+     "rank": "genus",
+     "taxon": "Kappaphycus",
+     "model": false,
+     "core_family_n": 1
     }
    ],
    "n_ian": 43,
    "n_jacob": 23,
+   "n_ii": 96,
+   "n_ii_hand": 59,
+   "n_ii_pool": 37,
+   "n_ii_protist": 36,
    "n_cand_ncbi": 59,
    "n_cand_lit": 7,
+   "n_iii": 7,
    "n_models": 5,
    "n_gap": 61,
    "n_gap_repicked": 19,
@@ -9853,7 +10526,8 @@
     "Palmophyllophyceae",
     "Zoopagomycetes"
    ],
-   "n_total": 127,
+   "n_total": 164,
+   "n_final": 4028,
    "classes_covered": 179,
    "cand_dropped": [
     "Adiantum capillus-veneris",
@@ -9896,6 +10570,21 @@
     "Taxus chinensis",
     "Thecamonas trahens ATCC 50062",
     "Ulva prolifera"
+   ],
+   "pool_dropped": [
+    "Babesia gibsoni",
+    "Chaetoceros socialis",
+    "Eucampia zodiacus",
+    "Leishmania shawi",
+    "Leishmania tarentolae",
+    "Phytophthora agathidicida",
+    "Phytophthora ramorum",
+    "Pseudo-nitzschia delicatissima",
+    "Pseudo-nitzschia multiseries",
+    "Pseudo-nitzschia pungens",
+    "Skeletonema costatum",
+    "Skeletonema marinoi",
+    "Skeletonema tropicum"
    ],
    "cand_readded": [],
    "gap_unfilled": [
@@ -10581,11 +11270,11 @@
    "tech": "lr",
    "gap": "strict",
    "nov": {
-    "phylum": 13,
-    "class": 32,
-    "order": 16,
-    "family": 0,
-    "genus": 2,
+    "phylum": 32,
+    "class": 45,
+    "order": 17,
+    "family": 1,
+    "genus": 5,
     "species": 3
    },
    "nov_low": [
@@ -10595,13 +11284,6 @@
      "taxon": "Pelagomonas calceolata",
      "model": false,
      "core_family_n": 2
-    },
-    {
-     "organism": "Cyanidioschyzon merolae",
-     "rank": "genus",
-     "taxon": "Cyanidioschyzon",
-     "model": true,
-     "core_family_n": 1
     },
     {
      "organism": "Chlorella sorokiniana",
@@ -10623,12 +11305,45 @@
      "taxon": "Equisetum sylvaticum",
      "model": false,
      "core_family_n": 1
+    },
+    {
+     "organism": "Mediolabrus comicus",
+     "rank": "genus",
+     "taxon": "Mediolabrus",
+     "model": false,
+     "core_family_n": 3
+    },
+    {
+     "organism": "Eucheuma denticulatum",
+     "rank": "genus",
+     "taxon": "Eucheuma",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Bostrychia moritziana",
+     "rank": "genus",
+     "taxon": "Bostrychia",
+     "model": false,
+     "core_family_n": 2
+    },
+    {
+     "organism": "Kappaphycus striatus",
+     "rank": "genus",
+     "taxon": "Kappaphycus",
+     "model": false,
+     "core_family_n": 1
     }
    ],
    "n_ian": 43,
    "n_jacob": 23,
+   "n_ii": 96,
+   "n_ii_hand": 59,
+   "n_ii_pool": 37,
+   "n_ii_protist": 36,
    "n_cand_ncbi": 59,
    "n_cand_lit": 7,
+   "n_iii": 7,
    "n_models": 5,
    "n_gap": 35,
    "n_gap_repicked": 12,
@@ -10647,7 +11362,8 @@
     "Palmophyllophyceae",
     "Zoopagomycetes"
    ],
-   "n_total": 101,
+   "n_total": 138,
+   "n_final": 4002,
    "classes_covered": 153,
    "cand_dropped": [
     "Adiantum capillus-veneris",
@@ -10690,6 +11406,21 @@
     "Taxus chinensis",
     "Thecamonas trahens ATCC 50062",
     "Ulva prolifera"
+   ],
+   "pool_dropped": [
+    "Babesia gibsoni",
+    "Chaetoceros socialis",
+    "Eucampia zodiacus",
+    "Leishmania shawi",
+    "Leishmania tarentolae",
+    "Phytophthora agathidicida",
+    "Phytophthora ramorum",
+    "Pseudo-nitzschia delicatissima",
+    "Pseudo-nitzschia multiseries",
+    "Pseudo-nitzschia pungens",
+    "Skeletonema costatum",
+    "Skeletonema marinoi",
+    "Skeletonema tropicum"
    ],
    "cand_readded": [],
    "gap_unfilled": [
@@ -11138,21 +11869,14 @@
    "tech": "hifi",
    "gap": "none",
    "nov": {
-    "phylum": 5,
-    "class": 20,
-    "order": 11,
-    "family": 0,
-    "genus": 2,
+    "phylum": 23,
+    "class": 32,
+    "order": 13,
+    "family": 1,
+    "genus": 5,
     "species": 2
    },
    "nov_low": [
-    {
-     "organism": "Cyanidioschyzon merolae",
-     "rank": "genus",
-     "taxon": "Cyanidioschyzon",
-     "model": true,
-     "core_family_n": 1
-    },
     {
      "organism": "Chlorella sorokiniana",
      "rank": "genus",
@@ -11173,18 +11897,52 @@
      "taxon": "Equisetum sylvaticum",
      "model": false,
      "core_family_n": 1
+    },
+    {
+     "organism": "Mediolabrus comicus",
+     "rank": "genus",
+     "taxon": "Mediolabrus",
+     "model": false,
+     "core_family_n": 3
+    },
+    {
+     "organism": "Eucheuma denticulatum",
+     "rank": "genus",
+     "taxon": "Eucheuma",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Bostrychia moritziana",
+     "rank": "genus",
+     "taxon": "Bostrychia",
+     "model": false,
+     "core_family_n": 2
+    },
+    {
+     "organism": "Kappaphycus striatus",
+     "rank": "genus",
+     "taxon": "Kappaphycus",
+     "model": false,
+     "core_family_n": 1
     }
    ],
    "n_ian": 30,
    "n_jacob": 10,
+   "n_ii": 71,
+   "n_ii_hand": 35,
+   "n_ii_pool": 36,
+   "n_ii_protist": 35,
    "n_cand_ncbi": 35,
    "n_cand_lit": 5,
+   "n_iii": 5,
    "n_models": 5,
    "n_gap": 144,
-   "n_gap_repicked": 32,
+   "n_gap_repicked": 33,
    "n_refilled": 24,
    "cand_classes_lost": [],
-   "n_total": 184,
+   "n_total": 220,
+   "n_final": 4084,
    "classes_covered": 251,
    "cand_dropped": [
     "Adiantum capillus-veneris",
@@ -11253,6 +12011,22 @@
     "Welwitschia mirabilis",
     "Wollemia nobilis",
     "Zygnema circumcarinatum"
+   ],
+   "pool_dropped": [
+    "Babesia gibsoni",
+    "Chaetoceros socialis",
+    "Eucampia zodiacus",
+    "Leishmania shawi",
+    "Leishmania tarentolae",
+    "Phytophthora agathidicida",
+    "Phytophthora ramorum",
+    "Pseudo-nitzschia delicatissima",
+    "Pseudo-nitzschia multiseries",
+    "Pseudo-nitzschia pungens",
+    "Skeletonema costatum",
+    "Skeletonema marinoi",
+    "Skeletonema tropicum",
+    "Tetrahymena utriculariae"
    ],
    "cand_readded": [],
    "gap_unfilled": [],
@@ -12550,11 +13324,11 @@
     {
      "cls": "Ginkgoopsida",
      "organism": "Ginkgo biloba",
-     "accession": "GWHBAVD00000000",
-     "read_type": "CLR",
-     "n50_kb": 1580.0,
+     "accession": "GCA_024626585.2",
+     "read_type": "other",
+     "n50_kb": 1.3,
      "busco": null,
-     "repicked": false,
+     "repicked": true,
      "refill": true
     },
     {
@@ -12579,11 +13353,11 @@
     },
     {
      "cls": "Gnetopsida",
-     "organism": "Welwitschia mirabilis",
-     "accession": "CNA0022760",
-     "read_type": "ONT+short",
-     "n50_kb": 1481.6,
-     "busco": 83.47,
+     "organism": "Gnetum montanum",
+     "accession": "GCA_015680685.1",
+     "read_type": "short-read",
+     "n50_kb": 45.6,
+     "busco": 63.9,
      "repicked": false,
      "refill": true
     },
@@ -12704,21 +13478,14 @@
    "tech": "hifi",
    "gap": "floor",
    "nov": {
-    "phylum": 5,
-    "class": 20,
-    "order": 11,
-    "family": 0,
-    "genus": 2,
+    "phylum": 23,
+    "class": 32,
+    "order": 13,
+    "family": 1,
+    "genus": 5,
     "species": 2
    },
    "nov_low": [
-    {
-     "organism": "Cyanidioschyzon merolae",
-     "rank": "genus",
-     "taxon": "Cyanidioschyzon",
-     "model": true,
-     "core_family_n": 1
-    },
     {
      "organism": "Chlorella sorokiniana",
      "rank": "genus",
@@ -12739,26 +13506,61 @@
      "taxon": "Equisetum sylvaticum",
      "model": false,
      "core_family_n": 1
+    },
+    {
+     "organism": "Mediolabrus comicus",
+     "rank": "genus",
+     "taxon": "Mediolabrus",
+     "model": false,
+     "core_family_n": 3
+    },
+    {
+     "organism": "Eucheuma denticulatum",
+     "rank": "genus",
+     "taxon": "Eucheuma",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Bostrychia moritziana",
+     "rank": "genus",
+     "taxon": "Bostrychia",
+     "model": false,
+     "core_family_n": 2
+    },
+    {
+     "organism": "Kappaphycus striatus",
+     "rank": "genus",
+     "taxon": "Kappaphycus",
+     "model": false,
+     "core_family_n": 1
     }
    ],
    "n_ian": 30,
    "n_jacob": 10,
+   "n_ii": 71,
+   "n_ii_hand": 35,
+   "n_ii_pool": 36,
+   "n_ii_protist": 35,
    "n_cand_ncbi": 35,
    "n_cand_lit": 5,
+   "n_iii": 5,
    "n_models": 5,
-   "n_gap": 103,
+   "n_gap": 102,
    "n_gap_repicked": 29,
-   "n_refilled": 18,
+   "n_refilled": 17,
    "cand_classes_lost": [
     "Charophyceae",
     "Ginkgoopsida",
+    "Gnetopsida",
     "Klebsormidiophyceae",
     "Malawimonadea",
     "Palmophyllophyceae",
     "Zygnematophyceae"
    ],
-   "n_total": 143,
-   "classes_covered": 210,
+   "n_total": 178,
+   "n_final": 4042,
+   "classes_covered": 209,
    "cand_dropped": [
     "Adiantum capillus-veneris",
     "Alsophila spinulosa",
@@ -12826,6 +13628,22 @@
     "Welwitschia mirabilis",
     "Wollemia nobilis",
     "Zygnema circumcarinatum"
+   ],
+   "pool_dropped": [
+    "Babesia gibsoni",
+    "Chaetoceros socialis",
+    "Eucampia zodiacus",
+    "Leishmania shawi",
+    "Leishmania tarentolae",
+    "Phytophthora agathidicida",
+    "Phytophthora ramorum",
+    "Pseudo-nitzschia delicatissima",
+    "Pseudo-nitzschia multiseries",
+    "Pseudo-nitzschia pungens",
+    "Skeletonema costatum",
+    "Skeletonema marinoi",
+    "Skeletonema tropicum",
+    "Tetrahymena utriculariae"
    ],
    "cand_readded": [],
    "gap_unfilled": [
@@ -13817,16 +14635,6 @@
      "refill": true
     },
     {
-     "cls": "Gnetopsida",
-     "organism": "Welwitschia mirabilis",
-     "accession": "CNA0022760",
-     "read_type": "ONT+short",
-     "n50_kb": 1481.6,
-     "busco": 83.47,
-     "repicked": false,
-     "refill": true
-    },
-    {
      "cls": "Ichthyosporea",
      "organism": "Amoebidium appalachense",
      "accession": "GCA_963693365.1",
@@ -13903,21 +14711,14 @@
    "tech": "hifi",
    "gap": "lr",
    "nov": {
-    "phylum": 5,
-    "class": 20,
-    "order": 11,
-    "family": 0,
-    "genus": 2,
+    "phylum": 23,
+    "class": 32,
+    "order": 13,
+    "family": 1,
+    "genus": 5,
     "species": 2
    },
    "nov_low": [
-    {
-     "organism": "Cyanidioschyzon merolae",
-     "rank": "genus",
-     "taxon": "Cyanidioschyzon",
-     "model": true,
-     "core_family_n": 1
-    },
     {
      "organism": "Chlorella sorokiniana",
      "rank": "genus",
@@ -13938,20 +14739,54 @@
      "taxon": "Equisetum sylvaticum",
      "model": false,
      "core_family_n": 1
+    },
+    {
+     "organism": "Mediolabrus comicus",
+     "rank": "genus",
+     "taxon": "Mediolabrus",
+     "model": false,
+     "core_family_n": 3
+    },
+    {
+     "organism": "Eucheuma denticulatum",
+     "rank": "genus",
+     "taxon": "Eucheuma",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Bostrychia moritziana",
+     "rank": "genus",
+     "taxon": "Bostrychia",
+     "model": false,
+     "core_family_n": 2
+    },
+    {
+     "organism": "Kappaphycus striatus",
+     "rank": "genus",
+     "taxon": "Kappaphycus",
+     "model": false,
+     "core_family_n": 1
     }
    ],
    "n_ian": 30,
    "n_jacob": 10,
+   "n_ii": 71,
+   "n_ii_hand": 35,
+   "n_ii_pool": 36,
+   "n_ii_protist": 35,
    "n_cand_ncbi": 35,
    "n_cand_lit": 5,
+   "n_iii": 5,
    "n_models": 5,
-   "n_gap": 72,
+   "n_gap": 71,
    "n_gap_repicked": 22,
-   "n_refilled": 15,
+   "n_refilled": 14,
    "cand_classes_lost": [
     "Charophyceae",
     "Ginkgoopsida",
     "Glaucocystophyceae",
+    "Gnetopsida",
     "Jakobea",
     "Klebsormidiophyceae",
     "Malawimonadea",
@@ -13959,8 +14794,9 @@
     "Palmophyllophyceae",
     "Zoopagomycetes"
    ],
-   "n_total": 112,
-   "classes_covered": 179,
+   "n_total": 147,
+   "n_final": 4011,
+   "classes_covered": 178,
    "cand_dropped": [
     "Adiantum capillus-veneris",
     "Alsophila spinulosa",
@@ -14028,6 +14864,22 @@
     "Welwitschia mirabilis",
     "Wollemia nobilis",
     "Zygnema circumcarinatum"
+   ],
+   "pool_dropped": [
+    "Babesia gibsoni",
+    "Chaetoceros socialis",
+    "Eucampia zodiacus",
+    "Leishmania shawi",
+    "Leishmania tarentolae",
+    "Phytophthora agathidicida",
+    "Phytophthora ramorum",
+    "Pseudo-nitzschia delicatissima",
+    "Pseudo-nitzschia multiseries",
+    "Pseudo-nitzschia pungens",
+    "Skeletonema costatum",
+    "Skeletonema marinoi",
+    "Skeletonema tropicum",
+    "Tetrahymena utriculariae"
    ],
    "cand_readded": [],
    "gap_unfilled": [
@@ -14757,16 +15609,6 @@
      "refill": true
     },
     {
-     "cls": "Gnetopsida",
-     "organism": "Welwitschia mirabilis",
-     "accession": "CNA0022760",
-     "read_type": "ONT+short",
-     "n50_kb": 1481.6,
-     "busco": 83.47,
-     "repicked": false,
-     "refill": true
-    },
-    {
      "cls": "Ichthyosporea",
      "organism": "Amoebidium appalachense",
      "accession": "GCA_963693365.1",
@@ -14823,21 +15665,14 @@
    "tech": "hifi",
    "gap": "strict",
    "nov": {
-    "phylum": 5,
-    "class": 20,
-    "order": 11,
-    "family": 0,
-    "genus": 2,
+    "phylum": 23,
+    "class": 32,
+    "order": 13,
+    "family": 1,
+    "genus": 5,
     "species": 2
    },
    "nov_low": [
-    {
-     "organism": "Cyanidioschyzon merolae",
-     "rank": "genus",
-     "taxon": "Cyanidioschyzon",
-     "model": true,
-     "core_family_n": 1
-    },
     {
      "organism": "Chlorella sorokiniana",
      "rank": "genus",
@@ -14858,16 +15693,49 @@
      "taxon": "Equisetum sylvaticum",
      "model": false,
      "core_family_n": 1
+    },
+    {
+     "organism": "Mediolabrus comicus",
+     "rank": "genus",
+     "taxon": "Mediolabrus",
+     "model": false,
+     "core_family_n": 3
+    },
+    {
+     "organism": "Eucheuma denticulatum",
+     "rank": "genus",
+     "taxon": "Eucheuma",
+     "model": false,
+     "core_family_n": 1
+    },
+    {
+     "organism": "Bostrychia moritziana",
+     "rank": "genus",
+     "taxon": "Bostrychia",
+     "model": false,
+     "core_family_n": 2
+    },
+    {
+     "organism": "Kappaphycus striatus",
+     "rank": "genus",
+     "taxon": "Kappaphycus",
+     "model": false,
+     "core_family_n": 1
     }
    ],
    "n_ian": 30,
    "n_jacob": 10,
+   "n_ii": 71,
+   "n_ii_hand": 35,
+   "n_ii_pool": 36,
+   "n_ii_protist": 35,
    "n_cand_ncbi": 35,
    "n_cand_lit": 5,
+   "n_iii": 5,
    "n_models": 5,
-   "n_gap": 42,
+   "n_gap": 41,
    "n_gap_repicked": 13,
-   "n_refilled": 8,
+   "n_refilled": 7,
    "cand_classes_lost": [
     "Anthocerotopsida",
     "Aphelidea",
@@ -14877,6 +15745,7 @@
     "Eustigmatophyceae",
     "Ginkgoopsida",
     "Glaucocystophyceae",
+    "Gnetopsida",
     "Jakobea",
     "Klebsormidiophyceae",
     "Malawimonadea",
@@ -14886,8 +15755,9 @@
     "Zoopagomycetes",
     "Zygnematophyceae"
    ],
-   "n_total": 82,
-   "classes_covered": 149,
+   "n_total": 117,
+   "n_final": 3981,
+   "classes_covered": 148,
    "cand_dropped": [
     "Adiantum capillus-veneris",
     "Alsophila spinulosa",
@@ -14955,6 +15825,22 @@
     "Welwitschia mirabilis",
     "Wollemia nobilis",
     "Zygnema circumcarinatum"
+   ],
+   "pool_dropped": [
+    "Babesia gibsoni",
+    "Chaetoceros socialis",
+    "Eucampia zodiacus",
+    "Leishmania shawi",
+    "Leishmania tarentolae",
+    "Phytophthora agathidicida",
+    "Phytophthora ramorum",
+    "Pseudo-nitzschia delicatissima",
+    "Pseudo-nitzschia multiseries",
+    "Pseudo-nitzschia pungens",
+    "Skeletonema costatum",
+    "Skeletonema marinoi",
+    "Skeletonema tropicum",
+    "Tetrahymena utriculariae"
    ],
    "cand_readded": [],
    "gap_unfilled": [
@@ -15423,16 +16309,6 @@
      "read_type": "ONT",
      "n50_kb": 3900.8,
      "busco": 94.9,
-     "repicked": false,
-     "refill": true
-    },
-    {
-     "cls": "Gnetopsida",
-     "organism": "Welwitschia mirabilis",
-     "accession": "CNA0022760",
-     "read_type": "ONT+short",
-     "n50_kb": 1481.6,
-     "busco": 83.47,
      "repicked": false,
      "refill": true
     },
