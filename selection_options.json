@@ -5,32 +5,46 @@
    {
     "organism": "Homo sapiens",
     "assembly": "GRCh38_no_alt_analysis_set",
-    "accession": "GCA_000001405.15"
+    "accession": "GCA_000001405.15",
+    "n_species": 4,
+    "other": []
    },
    {
     "organism": "Homo sapiens",
     "assembly": "HG002_mat_hprc_rel2_verkko2_supp",
-    "accession": "GCA_056669285.1"
+    "accession": "GCA_056669285.1",
+    "n_species": 4,
+    "other": []
    },
    {
     "organism": "Homo sapiens",
     "assembly": "HG002_pat_hprc_rel2_verkko2_supp",
-    "accession": "GCA_056669245.1"
+    "accession": "GCA_056669245.1",
+    "n_species": 4,
+    "other": []
    },
    {
     "organism": "Homo sapiens",
     "assembly": "T2T-CHM13v2.0",
-    "accession": "GCA_009914755.4"
+    "accession": "GCA_009914755.4",
+    "n_species": 4,
+    "other": []
    },
    {
     "organism": "Arabidopsis thaliana",
     "assembly": "TAIR12",
-    "accession": "GCA_978657495.1"
+    "accession": "GCA_978657495.1",
+    "n_species": 2,
+    "other": [
+     "dtol"
+    ]
    },
    {
     "organism": "Chlamydomonas reinhardtii",
     "assembly": "ASM2610807v1",
-    "accession": "GCA_026108075.1"
+    "accession": "GCA_026108075.1",
+    "n_species": 1,
+    "other": []
    }
   ],
   "collection": {
