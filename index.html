@@ -74,6 +74,9 @@ button.small{font:inherit;font-size:12px;padding:4px 10px;border-radius:6px;bord
 details summary{cursor:pointer;font-weight:600}
 #treebox{height:78vh;border:1px solid var(--line);border-radius:8px;background:var(--surface);margin-top:12px;position:relative;overflow:hidden}
 #treebox svg{width:100%;height:100%;cursor:grab}
+.selbar{display:flex;flex-direction:column;gap:6px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.btnlike{display:inline-block;font-size:12px;padding:4px 10px;border-radius:6px;border:1px solid var(--axis);background:var(--surface);color:var(--ink)}
+#treebox .cb{cursor:pointer}
 #tip{position:fixed;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--axis);border-radius:6px;padding:6px 9px;font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,.15);display:none;max-width:320px;z-index:5}
 .tlegend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--ink2);align-items:center}
 .tlegend svg{vertical-align:middle}
@@ -184,6 +187,17 @@ details summary{cursor:pointer;font-weight:600}
       <span><svg width="22" height="12"><rect x="1" y="1" width="20" height="10" rx="3" fill="none" stroke="var(--axis)" stroke-width=".8"/></svg> fails</span>
       <span><svg width="22" height="12"><defs><pattern id="hNAleg" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="4" stroke="var(--axis)" stroke-width="1.2"/></pattern></defs><rect x="1" y="1" width="20" height="10" rx="3" fill="url(#hNAleg)" stroke="var(--axis)" stroke-width=".8"/></svg> not available</span>
       <span class="muted">Reads: PacBio? = PacBio, type not recorded · PacBio* = Sanger ToL PacBio (HiFi)</span>
+    </div>
+    <div class="selbar" style="margin-top:10px">
+      <span><b>Final selection:</b> <span id="selCount"></span></span>
+      <span class="row" style="gap:6px;flex-wrap:wrap">
+        <button class="small" id="selPlan" title="Tick everything the plan keeps (all rounds, redundant ones unticked)">Reset to plan</button>
+        <button class="small" id="selAll">Tick all</button><button class="small" id="selNone">Untick all</button>
+        <button class="small" id="selCsv"><b>Download selection (CSV)</b></button>
+        <button class="small" id="selCopy">Copy list</button>
+        <label class="small" style="cursor:pointer" title="Restore a selection from a CSV downloaded here"><input type="file" id="selLoad" accept=".csv,.tsv,.txt" style="display:none"><span class="btnlike">Load CSV…</span></label>
+      </span>
+      <span class="muted">Tick the box next to each genome to keep it. Your ticks are saved in this browser; when done, download the CSV and send it over.</span>
     </div>
     <div class="muted" style="margin-top:6px">Schematic: NCBI taxonomy with the Burki et al. 2020 backbone; branch lengths mean nothing. Scroll to zoom, drag to pan, hover for details, click a genome to open it in the table.</div>
   </div>
@@ -328,6 +342,55 @@ function metricVals(gg, s) {   // text shown in each column; pass/fail comes fro
   return {c: S.c, txt: [gg.n50_kb == null ? "n/a" : fmtKb(gg.n50_kb), gg.busco_c == null ? "n/a" : fmtN(gg.busco_c) + "%",
     shortRT(gg.read_type) || "n/a", gg.aun_kb == null ? "n/a" : fmtKb(gg.aun_kb)]};
 }
+// ---------------- final selection (tick boxes) ----------------
+const SELKEY = "dtolplus_final_selection_v1", CBW = 44;
+const gkey = g => g.organism + "|" + g.accession;
+let SEL = new Set();
+const inPlan = g => /^[123] /.test(g.round || "") && !g.redundant;
+function selSave() { try { localStorage.setItem(SELKEY, JSON.stringify([...SEL])); } catch (e) {} }
+function selLoad() { try { const v = JSON.parse(localStorage.getItem(SELKEY)); if (Array.isArray(v)) { SEL = new Set(v); return true; } } catch (e) {} return false; }
+function selPlan() { SEL = new Set(G.filter(inPlan).map(gkey)); }
+function selUpdate() {
+  selSave();
+  const sel = G.filter(g => SEL.has(gkey(g))), by = {};
+  sel.forEach(g => { const r = (g.round || "").replace(/^\d · /, ""); by[r] = (by[r] || 0) + 1; });
+  $("#selCount").innerHTML = `<b>${sel.length}</b> ticked` + (sel.length ? " (" + Object.entries(by).map(([r, n]) => `${r} ${n}`).join(" · ") + ")" : "");
+  if (tSel) tSel.selectAll(".cb").each(function (d) { const gg = treeGenome(d.data), on = gg && SEL.has(gkey(gg));
+    const el = d3.select(this); el.select(".box").attr("fill", on ? "var(--blue)" : "var(--surface)").attr("stroke", on ? "var(--blue)" : "var(--ink2)");
+    el.select(".tick").attr("display", on ? null : "none"); });
+}
+function selRows() {
+  const s = state();
+  return G.filter(g => SEL.has(gkey(g))).map(g => { const S = score(g, s);
+    return {organism: g.organism, accession: g.accession, round: g.round, set: g.set, source: g.source, group: g.group, cls: g.cls, order: g.order, family: g.family,
+      score: S.sc, read_type: g.read_type, n50_kb: g.n50_kb, aun_kb: g.aun_kb, busco_c: g.busco_c, busco_pub: g.busco_pub, size_mb: g.size_mb, level: g.level,
+      data_source: g.data_source, url: g.url, host: g.host, redundant_flag: g.redundant || ""}; });
+}
+function selCsv() {
+  const rows = selRows(); if (!rows.length) { alert("Nothing ticked yet."); return; }
+  const k = Object.keys(rows[0]), esc = v => v == null ? "" : /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : v;
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([[k.join(",")].concat(rows.map(r => k.map(x => esc(r[x])).join(","))).join("\n")], {type: "text/csv"}));
+  a.download = `dtol_plus_final_selection_${rows.length}.csv`; a.click();
+}
+function selCopy() {
+  const txt = selRows().map(r => `${r.organism}\t${r.accession}\t${r.round}`).join("\n");
+  navigator.clipboard.writeText(txt).then(() => { $("#selCopy").textContent = "Copied ✓"; setTimeout(() => $("#selCopy").textContent = "Copy list", 1500); },
+    () => alert("Copy failed; use Download instead."));
+}
+function selFromFile(f) {
+  f.text().then(t => { const keys = new Set(G.map(gkey)), lines = t.split(/\r?\n/).filter(Boolean), hdr = lines[0].split(/[,\t]/);
+    const io = hdr.indexOf("organism"), ia = hdr.indexOf("accession"); if (io < 0) { alert("No 'organism' column found."); return; }
+    const pick = new Set();
+    const split = l => { const out = []; let cur = "", q = false;
+      for (let i = 0; i < l.length; i++) { const ch = l[i];
+        if (q) { if (ch === '"' && l[i + 1] === '"') { cur += '"'; i++; } else if (ch === '"') q = false; else cur += ch; }
+        else if (ch === '"') q = true; else if (ch === "," || ch === "\t") { out.push(cur); cur = ""; } else cur += ch; }
+      out.push(cur); return out; };
+    lines.slice(1).forEach(l => { const c = split(l);
+      const g = G.find(x => x.organism === c[io] && (ia < 0 || x.accession === c[ia])); if (g) pick.add(gkey(g)); });
+    SEL = pick; selUpdate(); alert(`Loaded ${pick.size} genomes.`); });
+}
 function treeGenome(d) { return d.t === "cand" ? byOrg[d.k] : d.t === "fill" ? byAcc[d.k] : null; }
 function drawTree() {
   if (!TREE || !window.d3) return;
@@ -357,16 +420,23 @@ function drawTree() {
   svg.append("defs").html(`<pattern id="hatchNA" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="var(--surface)"/><line x1="0" y1="0" x2="0" y2="4" stroke="var(--axis)" stroke-width="1.2"/></pattern>`);
   const top = d3.min(root.leaves(), d => d.x) - 14;
   const hdr = g.append("g").attr("transform", `translate(${W + labW},${top})`);
-  MCOLS.forEach((m, i) => hdr.append("text").attr("x", MX[i] + MW[i] / 2).attr("text-anchor", "middle").attr("font-size", 10.5)
+  hdr.append("text").attr("x", 7).attr("text-anchor", "middle").attr("font-size", 10.5).attr("font-weight", 600).attr("fill", "var(--ink2)").text("Keep");
+  MCOLS.forEach((m, i) => hdr.append("text").attr("x", CBW + MX[i] + MW[i] / 2).attr("text-anchor", "middle").attr("font-size", 10.5)
     .attr("font-weight", 600).attr("fill", "var(--ink2)").attr("class", "mh").attr("data-i", i).text(m));
   const withG = tips.filter(d => treeGenome(d.data));
   withG.append("line").attr("class", "lead").attr("y1", 0).attr("y2", 0).attr("x1", d => 9 + 6.2 * labLen(d) + 6).attr("x2", labW - 4)
     .attr("stroke", "var(--line)").attr("stroke-dasharray", "1,3");
-  const cells = withG.append("g").attr("class", "met").attr("transform", `translate(${labW},0)`)
+  const cb = withG.append("g").attr("class", "cb").attr("transform", `translate(${labW},0)`)
+    .on("click", (ev, d) => { ev.stopPropagation(); const k = gkey(treeGenome(d.data)); SEL.has(k) ? SEL.delete(k) : SEL.add(k); selUpdate(); })
+    .on("mousemove", ev => { ev.stopPropagation(); $("#tip").style.display = "none"; });
+  cb.append("rect").attr("x", -6).attr("y", -8).attr("width", 26).attr("height", 16).attr("fill", "transparent");
+  cb.append("rect").attr("class", "box").attr("x", 1).attr("y", -6).attr("width", 12).attr("height", 12).attr("rx", 2.5).attr("stroke-width", 1.3);
+  cb.append("path").attr("class", "tick").attr("d", "M3.5,0.2L6,2.8L10.8,-2.8").attr("fill", "none").attr("stroke", "#fff").attr("stroke-width", 1.8).attr("stroke-linecap", "round").attr("stroke-linejoin", "round");
+  const cells = withG.append("g").attr("class", "met").attr("transform", `translate(${labW + CBW},0)`)
     .selectAll("g").data(d => MCOLS.map((m, i) => ({i, d}))).join("g").attr("transform", c => `translate(${MX[c.i]},0)`);
   cells.append("rect").attr("x", 0).attr("y", -6.5).attr("width", c => MW[c.i] - 4).attr("height", 13).attr("rx", 3);
   cells.append("text").attr("x", c => (MW[c.i] - 4) / 2).attr("dy", "0.35em").attr("text-anchor", "middle").attr("font-size", 10);
-  tMetW = labW + MX[3] + MW[3];
+  tMetW = labW + CBW + MX[3] + MW[3];
   tips.style("cursor", d => treeGenome(d.data) ? "pointer" : "default")
     .on("mousemove", (ev, d) => { const gg = treeGenome(d.data), t = $("#tip"); t.style.display = "block";
       t.style.left = (ev.clientX + 14) + "px"; t.style.top = (ev.clientY + 10) + "px";
@@ -382,7 +452,7 @@ function drawTree() {
       $("#tip").style.display = "none"; $("#q").value = gg.organism;
       document.querySelectorAll("#sets input").forEach(x => { if (x.value === gg.set) x.checked = true; });
       document.querySelector('.tab[data-p="explore"]').click(); render(); });
-  colorTree();
+  colorTree(); selUpdate();
   tZoom = d3.zoom().scaleExtent([0.1, 4]).on("zoom", e => g.attr("transform", e.transform));
   svg.call(tZoom); fitTree(W + tMetW + 20, H);
 }
@@ -446,7 +516,14 @@ fetch("data.json").then(r => r.json()).then(d => {
     sortDir = sortKey === k ? -sortDir : (k === "organism" || k === "group" ? 1 : -1); sortKey = k; render(); });
   $("#built").textContent = `${G.length} genomes. Data built ${d.meta.built || ""}.`;
   reset();
-  G.forEach(g => { if (g.set !== "class gap-filler") byOrg[g.organism] = g; else byAcc[g.accession] = g; });
+  G.forEach(g => { if (g.set === "class gap-filler") byAcc[g.accession] = g;
+    else if (!byOrg[g.organism] || g.set === "candidate") byOrg[g.organism] = g; });   // the candidate wins over a downsampled duplicate (Cryptomeria)
+  if (!selLoad()) selPlan(); selUpdate();
+  $("#selPlan").onclick = () => { if (confirm("Replace your ticks with the plan's selection?")) { selPlan(); selUpdate(); } };
+  $("#selAll").onclick = () => { G.filter(g => g.set !== "downsampled gymnosperm").forEach(g => SEL.add(gkey(g))); selUpdate(); };
+  $("#selNone").onclick = () => { if (confirm("Untick every genome?")) { SEL.clear(); selUpdate(); } };
+  $("#selCsv").onclick = selCsv; $("#selCopy").onclick = selCopy;
+  $("#selLoad").onchange = e => { if (e.target.files[0]) selFromFile(e.target.files[0]); e.target.value = ""; };
   fetch("tree.json").then(r => r.json()).then(t => { TREE = t;
     const tb = document.querySelector(`.tab[data-p="${location.hash.slice(1)}"]`); if (tb) tb.click(); else drawTree(); });
   ["#tCand", "#tFill", "#tDtol", "#tNone"].forEach(id => $(id).addEventListener("change", drawTree));
