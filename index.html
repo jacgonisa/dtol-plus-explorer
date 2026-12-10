@@ -203,6 +203,15 @@ details summary{cursor:pointer;font-weight:600}
       </div>
       <div class="row"><button class="small" id="tFit">Fit</button><button class="small" id="tIn">+</button><button class="small" id="tOut">−</button></div>
     </div>
+    <div class="selbar" style="margin-top:10px" id="tRuleBar">
+      <span><b>Show a selection rule:</b></span>
+      <span class="row" style="gap:6px;flex-wrap:wrap">
+        <select id="tRuleTech"><option value="">no rule: every proposed genome</option></select>
+        <select id="tRuleGap" disabled></select>
+        <button class="small" id="tRuleTick" disabled title="Replace your ticks with exactly the genomes this rule adds">Tick this rule's genomes</button>
+      </span>
+      <span id="tRuleInfo" class="muted">Pick a technology rule for steps (i)-(ii) and a gap-filler rule for step (iii) (same grid as the Selection rules tab). Genomes the rule leaves out are greyed and struck through; gap-fillers switch to the assembly the rule picks (↺).</span>
+    </div>
     <div class="tlegend" style="margin-top:8px">
       <span>Score (thresholds from the Explore tab):</span><span id="tScoreLeg"></span>
       <span><svg width="12" height="12"><rect x="1" y="1" width="10" height="10" fill="var(--ink2)"/></svg> candidate</span>
@@ -272,7 +281,7 @@ details summary{cursor:pointer;font-weight:600}
 <script>
 const $ = s => document.querySelector(s);
 const DEF = {n50: 1000, busco: 80, aun: 1000};
-const SETCOL = {"candidate": "var(--blue)", "duplicate assembly": "var(--grey)", "class gap-filler": "var(--violet)"};
+const SETCOL = {"candidate": "var(--blue)", "duplicate assembly": "var(--grey)", "class gap-filler": "var(--violet)", "alternative assembly": "var(--grey)"};
 const SCOL = ["var(--s0)", "var(--s1)", "var(--s2)", "var(--s3)", "var(--s4)"];
 let G = [], GORDER = [], PLAN = null, sortKey = "score", sortDir = -1;
 const logToKb = v => v <= 0 ? 0 : Math.round(Math.pow(10, v));      // slider 0..5 -> 1 kb .. 100 Mb
@@ -419,7 +428,45 @@ function selFromFile(f) {
       const g = G.find(x => x.organism === c[io] && (ia < 0 || x.accession === c[ia])); if (g) pick.add(gkey(g)); });
     SEL = pick; selUpdate(); alert(`Loaded ${pick.size} genomes.`); });
 }
-function treeGenome(d) { return d.t === "cand" ? byOrg[d.k] : d.t === "fill" ? byAcc[d.k] : null; }
+let RULE = null;   // {cell, gapByCls, dropped:Set, refillByCls}
+function setRule() {
+  const t = $("#tRuleTech").value, gp = $("#tRuleGap").value;
+  $("#tRuleGap").disabled = $("#tRuleTick").disabled = !t;
+  if (!t || !OPT) { RULE = null; $("#tRuleInfo").innerHTML = $("#tRuleInfo").dataset.help; drawTree(); return; }
+  const c = OPT.grid.find(r => r.tech === t && r.gap === gp), gapByCls = {}, refillByCls = {};
+  c.gap_list.forEach(x => { (x.refill ? refillByCls : gapByCls)[x.cls] = x; });
+  RULE = {cell: c, gapByCls, refillByCls, dropped: new Set(c.cand_dropped)};
+  $("#tRuleInfo").innerHTML = `<b>${c.n_total}</b> genomes added (${c.n_cand_ncbi + c.n_cand_lit} hand-picked + ${c.n_gap} gap-fillers) · <b>${c.classes_covered}</b>/${OPT.n_classes} classes · ` +
+    `out: ${c.cand_dropped.length} hand-picked, ${c.gap_unfilled.length + c.cand_classes_lost.length} classes left empty · ${c.n_gap_repicked} gap-fillers switched to another assembly (↺)`;
+  drawTree();
+}
+function ruleGenomes() {   // the genomes a rule adds, as data.json records
+  const c = RULE.cell, out = G.filter(g => g.set === "candidate" && !RULE.dropped.has(g.organism));
+  c.gap_list.forEach(x => { const g = G.find(y => y.accession === x.accession && (y.set !== "candidate" || RULE.dropped.has(y.organism))); if (g && !out.includes(g)) out.push(g); });
+  return out;
+}
+function tipRule(d) {   // null = no rule; else {in, note}
+  if (!RULE) return null;
+  if (d.t === "cand") { const g = byOrg[d.k]; if (!g || !RULE.dropped.has(g.organism)) return {in: true, note: ""};
+    const r = RULE.refillByCls[g.cls];
+    if (r && r.accession === g.accession) return {in: true, note: "  (via step iii)"};
+    return {in: false, note: "  (out: technology)" + (r ? `  → class kept with ${r.organism}` : "")}; }
+  if (d.t === "fill") { const g = byAcc[d.k], x = g && RULE.gapByCls[g.cls];
+    return x ? {in: true, note: x.accession !== g.accession ? "  ↺" : ""} : {in: false, note: "  (class left empty)"}; }
+  return null;
+}
+function tipLabel(d) {
+  if (d.t === "fill" && RULE) { const g = byAcc[d.k], x = g && RULE.gapByCls[g.cls];
+    if (x && x.accession !== g.accession) return `${x.organism.split(" ").slice(0, 2).join(" ")}  (${g.cls})`; }
+  return d.l;
+}
+function treeGenome(d) {
+  if (d.t === "cand") return byOrg[d.k];
+  if (d.t !== "fill") return null;
+  const g = byAcc[d.k];
+  if (RULE && g) { const x = RULE.gapByCls[g.cls]; if (x && x.accession !== g.accession) return G.find(y => y.accession === x.accession) || g; }
+  return g;
+}
 function drawTree() {
   if (!TREE || !window.d3) return;
   const show = {cand: $("#tCand").checked, fill: $("#tFill").checked, dtol: $("#tDtol").checked, none: $("#tNone").checked};
@@ -443,7 +490,7 @@ function drawTree() {
   tips.append("path").attr("class", "mk");
   tips.append("text").attr("x", 9).attr("dy", "0.35em").attr("font-size", 11).attr("class", "lb");
   // ---- the four scoring metrics, in aligned columns to the right of the labels
-  const labLen = d => { const gg = treeGenome(d.data); return (d.data.l || "").length + (gg && gg.sole && d.data.t === "cand" ? 3 : 0) + (gg && gg.redundant ? 13 : 0); };
+  const labLen = d => { const gg = treeGenome(d.data), r = tipRule(d.data); return (tipLabel(d.data) || "").length + (gg && gg.sole && d.data.t === "cand" ? 3 : 0) + (r ? r.note.length : 0); };
   const labW = 9 + 6.2 * Math.max(10, ...root.leaves().map(labLen)) + 16;
   svg.append("defs").html(`<pattern id="hatchNA" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="var(--surface)"/><line x1="0" y1="0" x2="0" y2="4" stroke="var(--axis)" stroke-width="1.2"/></pattern>`);
   const top = d3.min(root.leaves(), d => d.x) - 14;
@@ -474,7 +521,8 @@ function drawTree() {
         ["N50", "BUSCO", "long reads", "auN"].map((n, i) => `${n} ${S.c[i] == null ? "n/a" : S.c[i] ? "✓" : "✗"}`).join(", ") +
         `<br>N50 ${fmtKb(gg.n50_kb)} · auN ${fmtKb(gg.aun_kb)} · BUSCO ${fmtN(gg.busco_c)}% · ${gg.read_type || "–"}` +
         (gg.busco_pub ? `<br><span style="color:var(--ink2)">Published BUSCO: ${gg.busco_pub}</span>` : "") +
-        (gg.host ? `<br><span style="color:var(--hostline)">${gg.host}</span>` : "") + (gg.sole ? `<br>${gg.sole}` : ""); })
+        (gg.host ? `<br><span style="color:var(--hostline)">${gg.host}</span>` : "") + (gg.sole ? `<br>${gg.sole}` : "") +
+        (tipRule(d.data) ? `<br><b>Rule: ${tipRule(d.data).in ? "kept" : "left out"}</b>${tipRule(d.data).note}` : ""); })
     .on("mouseleave", () => $("#tip").style.display = "none")
     .on("click", (ev, d) => { const gg = treeGenome(d.data); if (!gg) return;
       $("#tip").style.display = "none"; $("#q").value = gg.organism;
@@ -493,13 +541,16 @@ function colorTree() {
   if (!tSel) return; const s = state();
   $("#tScoreLeg").innerHTML = SCOL.map((c, i) => `<span class="badge s${i}" style="background:${c};margin-right:2px">${i}</span>`).join("");
   tSel.select(".mk").attr("d", d => d.data.t === "cand" ? "M-4,-4H4V4H-4Z" : d.data.t === "fill" ? "M0,-5L5,0L0,5L-5,0Z" : d3.symbol(d3.symbolCircle, 40)())
-    .attr("fill", d => { const gg = treeGenome(d.data);
+    .attr("fill", d => { const gg = treeGenome(d.data), r = tipRule(d.data);
+      if (r && !r.in) return "none";
       if (gg) return SCOL[Math.min(4, Math.floor(score(gg, s).sc))];
       return d.data.t === "dtol" ? "var(--grey)" : "none"; })
-    .attr("stroke", d => d.data.t === "none" ? "var(--axis)" : "none").attr("stroke-width", 1.5);
-  tSel.select(".lb").text(d => { const gg = treeGenome(d.data); return d.data.l + (gg && gg.sole && d.data.t === "cand" ? "  ★" : "") + (gg && gg.redundant ? "  (redundant)" : ""); })
-    .attr("fill", d => { const gg = treeGenome(d.data);
-      if (gg && gg.redundant) return "var(--axis)";
+    .attr("stroke", d => d.data.t === "none" || (tipRule(d.data) && !tipRule(d.data).in) ? "var(--axis)" : "none").attr("stroke-width", 1.5);
+  tSel.attr("opacity", d => { const r = tipRule(d.data); return r && !r.in ? 0.45 : 1; });
+  tSel.select(".lb").text(d => { const gg = treeGenome(d.data), r = tipRule(d.data); return tipLabel(d.data) + (gg && gg.sole && d.data.t === "cand" ? "  ★" : "") + (r ? r.note : ""); })
+    .attr("text-decoration", d => { const r = tipRule(d.data); return r && !r.in ? "line-through" : null; })
+    .attr("fill", d => { const gg = treeGenome(d.data), r = tipRule(d.data);
+      if (r && !r.in) return "var(--axis)";
       if (gg && gg.host) return "var(--hostline)";
       return d.data.t === "fill" ? "var(--violet)" : d.data.t === "cand" ? "var(--ink)" : d.data.t === "none" ? "var(--axis)" : "var(--ink2)"; })
     .attr("font-style", d => (d.data.t === "cand" || d.data.t === "fill") ? "italic" : "normal");
@@ -544,7 +595,9 @@ function ruleRender() {
     Object.keys(T).map(t => `<tr><td><b>${T[t]}</b></td>${Object.keys(R).map(g => { const c = cell(t, g);
       return `<td class="cell ${t === optSel.tech && g === optSel.gap ? "on" : ""}" data-t="${t}" data-g="${g}"><b>${c.n_total}</b> genomes<br><span class="muted">${c.classes_covered} classes</span></td>`; }).join("")}</tr>`).join("") + "</tbody>";
   document.querySelectorAll("#ruleGrid td.cell").forEach(td => td.onclick = () => { optSel = {tech: td.dataset.t, gap: td.dataset.g}; ruleRender(); });
-  $("#ruleFoot").innerHTML = `For comparison, the current plan (Plan tab) adds <b>${OPT.current.n_total}</b> genomes, but its gap-fillers were chosen by assembly level first, which cannot be written as one clean rule (see notes).` +
+  setTimeout(() => { const b = $("#ruleToTree"); if (b) b.onclick = () => { $("#tRuleTech").value = optSel.tech; $("#tRuleGap").value = optSel.gap;
+    document.querySelector('.tab[data-p="tree"]').click(); setRule(); }; }, 0);
+  $("#ruleFoot").innerHTML = `<button class="small" id="ruleToTree"><b>Show this rule on the tree</b></button> ` + `For comparison, the current plan (Plan tab) adds <b>${OPT.current.n_total}</b> genomes, but its gap-fillers were chosen by assembly level first, which cannot be written as one clean rule (see notes).` +
     (OPT.repick_busco_missing.length ? ` <b style="color:var(--hostline)">BUSCO still running for ${OPT.repick_busco_missing.length} re-picked assemblies: numbers with a BUSCO threshold will change slightly.</b>` : "");
   const c = cell(optSel.tech, optSel.gap), core = OPT.core, ct = core.collection, rt = core.read_type;
   const hifiCore = (rt["HiFi"] || 0) + (rt["HiFi+ONT"] || 0);
@@ -564,15 +617,16 @@ function ruleRender() {
   const novTxt = `Of the ${nh} genomes added in (i) and (ii), ${list([[nv.phylum + nv.class, "belong to a phylum or class"], [nv.order, "to an order"], [nv.family, "to a family"]].filter(x => x[0]).map(x => x[0] + " " + x[1]))} with no genome in the core (NCBI Taxonomy)` +
     (low.length ? `; the other ${low.length} add a genus or species to a family with at most ${Math.max(...low.map(x => x.core_family_n))} genomes in the core (${list(low.map(x => it(x.organism)))}). ` : ". ");
   const refill = c.n_refilled ? ` Classes whose only hand-picked genome failed the technology rule in (i) or (ii) were treated in the same way.` : "";
-  $("#para").innerHTML = `The DTOL+ core comprises ${fmtI(core.n)} chromosome-level eukaryotic genome assemblies from the Darwin Tree of Life project (${fmtI(ct.dtol)}) and the Vertebrate Genomes Project (${fmtI(ct.vgp)}), plus ${ct.protists} protist and ${ct.reference} reference genomes. ` +
-    `${fmtI(hifiCore)} of them (${(100 * hifiCore / core.n).toFixed(1)}%) were assembled from PacBio HiFi reads; assemblies built from ONT reads alone (${core.excluded["ONT only assembly"]}) or PacBio CLR reads alone (${core.excluded["CLR assembly"]}) were excluded. ` +
-    `To extend phylogenetic coverage, particularly among early-diverging eukaryotic lineages, we added genomes in three steps. ` +
-    `We first compiled candidate genomes for lineages with no or few genomes in the core by searching NCBI Assembly and the literature. ` +
-    `(i) We added the ${c.n_cand_ncbi} candidates deposited in NCBI that were ${techTxt}. ` +
-    `(ii) We added ${c.n_cand_lit} further candidates meeting the same criterion that are available only from their original publications.${models} ` +
-    novTxt +
-    `(iii) For each eukaryotic class in NCBI Taxonomy that was still unrepresented and had a genome assembly in NCBI, we took the assembly built from long reads (PacBio HiFi or ONT) with the highest contig N50, or, if none was built from long reads, the assembly with the highest contig N50${gapTxt}.${refill} This step added ${c.n_gap} genomes. ` +
-    `In total we added ${c.n_total} genomes, for a final set of ${fmtI(core.n + c.n_total)} eukaryotic genomes representing ${c.classes_covered} of the ${OPT.n_classes} eukaryotic classes in NCBI Taxonomy; ${OPT.n_no_genome} classes have no genome assembly available.`;
+  const ontWhy = /lr/.test(optSel.tech) ? "; ONT was accepted for these because many early-diverging lineages have no HiFi assembly" : "";
+  const addTech = optSel.tech === "hifi" ? "were likewise required to be assembled from PacBio HiFi reads" : optSel.tech === "any" ? "were included regardless of sequencing technology" : `were required to be ${techTxt}${ontWhy}`;
+  $("#para").innerHTML = `We assembled the genome set in three steps, aiming to cover as much of eukaryotic diversity as possible, particularly early-diverging lineages. ` +
+    `(i) Assemblies deposited in NCBI. We retrieved all chromosome-level eukaryotic assemblies of the Darwin Tree of Life (${fmtI(ct.dtol)}) and Vertebrate Genomes (${fmtI(ct.vgp)}) projects, together with ${ct.protists} protist and ${ct.reference} reference genomes (${fmtI(core.n)} assemblies, the DTOL+ core). ` +
+    `${fmtI(hifiCore)} of these (${(100 * hifiCore / core.n).toFixed(1)}%) were assembled from PacBio HiFi reads; project assemblies built from ONT reads alone (${core.excluded["ONT only assembly"]}) or PacBio CLR reads alone (${core.excluded["CLR assembly"]}) were excluded. ` +
+    `We then searched NCBI Assembly and the literature for lineages with no or few genomes in the core, and added ${c.n_cand_ncbi} further NCBI assemblies; these ${addTech}. ` +
+    `(ii) Assemblies from the literature. We added ${c.n_cand_lit} assemblies of such lineages that meet the same criterion but are available only from their original publications.${models} ` +
+    novTxt.replace("added in (i) and (ii)", "added to the core in (i) and (ii)") +
+    `(iii) Filling the remaining classes. For each eukaryotic class in NCBI Taxonomy that was still unrepresented and had a genome assembly in NCBI, we took the assembly built from long reads (PacBio HiFi or ONT) with the highest contig N50, or, if none was built from long reads, the assembly with the highest contig N50${gapTxt}.${refill} This step added ${c.n_gap} genomes. ` +
+    `The final set comprises ${fmtI(core.n + c.n_total)} eukaryotic genomes (${fmtI(core.n)} core + ${c.n_cand_ncbi} + ${c.n_cand_lit} + ${c.n_gap}), representing ${c.classes_covered} of the ${OPT.n_classes} eukaryotic classes in NCBI Taxonomy; ${OPT.n_no_genome} classes have no genome assembly available.`;
   $("#ruleDropped").innerHTML = (c.cand_dropped.length ? `<b>${c.cand_dropped.length}</b> left out: ` + c.cand_dropped.map(o => `<i>${o}</i>`).join(", ") : "none") +
     (c.cand_readded.length ? `<br><br>Back in because the genome they lost to (redundancy) is now out: ${c.cand_readded.map(o => `<i>${o}</i>`).join(", ")}` : "") +
     (c.cand_classes_lost.length ? `<br><br>Classes lost (no assembly passes step iii either): ${c.cand_classes_lost.join(", ")}` : "");
@@ -587,7 +641,7 @@ function ruleNotes() {
   const core = OPT.core, rt = core.read_type;
   $("#ruleNotes").innerHTML = [
     `<b>Gap-fillers were not picked by one clean rule.</b> The original pick ranked assembly level first (chromosome > scaffold > contig), so a short-read scaffold assembly beat a HiFi contig assembly of the same class with a 100-fold higher contig N50 (e.g. Diplura: <i>Campodea augens</i>, short reads, contig N50 33 kb, vs <i>Occasjapyx japonicus</i>, HiFi, 15.5 Mb). All options here use one rule instead: long reads first, then the highest contig N50. That changes the genome in <b>${OPT.repick.length}</b> of the 120 classes; BUSCO and auN for the new picks come from the same local compleasm run.`,
-    `<b>ONT is treated differently in the core and in the additions.</b> The core excluded ${core.excluded["ONT only assembly"]} ONT-only assemblies, but the "HiFi or ONT" rule accepts them in the additions. Only "PacBio HiFi only" matches the core exactly; otherwise the Methods should say that ONT was accepted for the additions because many early-diverging lineages have no HiFi assembly.`,
+    `<b>ONT is treated differently in the core and in the additions.</b> The core excluded ${core.excluded["ONT only assembly"]} ONT-only assemblies, but the "HiFi or ONT" rule accepts them in the additions. Only "PacBio HiFi only" matches the core exactly. With an ONT-accepting rule the paragraph says why ONT was accepted for the additions; the fully consistent alternative is to bring the ${core.excluded["ONT only assembly"]} ONT-only DToL/VGP assemblies back into the core.`,
     `<b>The core is not 100% HiFi either</b>: ${(rt["CLR"] || 0) + (rt["CLR+ONT"] || 0)} protist assemblies are PacBio CLR and the human reference is Sanger, so the paragraph says "${((rt["HiFi"] + rt["HiFi+ONT"]) / core.n * 100).toFixed(1)}% HiFi" rather than "all HiFi".`,
     `<b>Read type of our own <i>Draparnaldia erecta</i> assembly is not recorded here</b>, so it fails the HiFi/ONT rules (it passes "or chromosome-level"). Tell me the technology and the numbers will update.`,
     `<b>PacBio with no recorded read type</b> (e.g. <i>Morchella sextelata</i>, <i>Sphaeropteris lepifera</i>) does not count as HiFi; neither does CLR.`,
@@ -595,11 +649,18 @@ function ruleNotes() {
     `<b>Thresholds:</b> contig N50 from NCBI or the paper; BUSCO = complete (single + duplicated, duplication never penalised), eukaryota_odb10 with compleasm 0.2.10 for NCBI assemblies.`
   ].map(t => `<div class="note">${t}</div>`).join("");
 }
-fetch("selection_options.json").then(r => r.json()).then(o => { OPT = o; ruleNotes(); ruleRender(); });
+fetch("selection_options.json").then(r => r.json()).then(o => { OPT = o; ruleNotes(); ruleRender();
+  $("#tRuleInfo").dataset.help = $("#tRuleInfo").innerHTML;
+  Object.entries(o.tech).forEach(([k, v]) => $("#tRuleTech").insertAdjacentHTML("beforeend", `<option value="${k}">(i)+(ii): ${v}</option>`));
+  Object.entries(o.gaprule).forEach(([k, v]) => $("#tRuleGap").insertAdjacentHTML("beforeend", `<option value="${k}">(iii): ${v}</option>`));
+  $("#tRuleTech").onchange = $("#tRuleGap").onchange = setRule;
+  $("#tRuleTick").onclick = () => { if (!RULE) return; const gs = ruleGenomes();
+    if (SEL.size && !confirm(`Replace your ${SEL.size} ticks with the ${gs.length} genomes this rule adds?`)) return;
+    SEL = new Set(gs.map(gkey)); selUpdate(); }; });
 $("#paraCopy") && ($("#paraCopy").onclick = () => navigator.clipboard.writeText($("#para").innerText).then(() => { $("#paraCopy").textContent = "Copied ✓"; setTimeout(() => $("#paraCopy").textContent = "Copy text", 1500); }));
 fetch("data.json").then(r => r.json()).then(d => {
   G = d.genomes; GORDER = d.meta.groups; PLAN = d.meta.plan;
-  $("#sets").innerHTML = Object.keys(d.meta.sets).map(s => `<label><input type="checkbox" value="${s}" ${s === "duplicate assembly" ? "" : "checked"}> ${s} (${d.meta.sets[s]})</label>`).join("");
+  $("#sets").innerHTML = Object.keys(d.meta.sets).map(s => `<label><input type="checkbox" value="${s}" ${s === "duplicate assembly" || s === "alternative assembly" ? "" : "checked"}> ${s} (${d.meta.sets[s]})</label>`).join("");
   d.meta.groups.filter(g => G.some(x => x.group === g)).forEach(g => $("#group").insertAdjacentHTML("beforeend", `<option>${g}</option>`));
   sync("n50", "n50n", logToKb, kbToLog); sync("aun", "aunn", logToKb, kbToLog); sync("busco", "buscon", v => v, v => v);
   document.querySelectorAll("#explore input, #explore select").forEach(e => e.addEventListener("change", render));
@@ -613,7 +674,7 @@ fetch("data.json").then(r => r.json()).then(d => {
     else if (!byOrg[g.organism] || g.set === "candidate") byOrg[g.organism] = g; });   // the candidate wins over a downsampled duplicate (Cryptomeria)
   if (!selLoad()) selPlan(); selUpdate();
   $("#selPlan").onclick = () => { if (confirm("Replace your ticks with the plan's selection?")) { selPlan(); selUpdate(); } };
-  $("#selAll").onclick = () => { G.filter(g => g.set !== "duplicate assembly").forEach(g => SEL.add(gkey(g))); selUpdate(); };
+  $("#selAll").onclick = () => { G.filter(g => g.set !== "duplicate assembly" && g.set !== "alternative assembly").forEach(g => SEL.add(gkey(g))); selUpdate(); };
   $("#selNone").onclick = () => { if (confirm("Untick every genome?")) { SEL.clear(); selUpdate(); } };
   $("#selCsv").onclick = selCsv; $("#selCopy").onclick = selCopy;
   $("#selLoad").onchange = e => { if (e.target.files[0]) selFromFile(e.target.files[0]); e.target.value = ""; };
