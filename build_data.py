@@ -78,6 +78,11 @@ def busco_pick(r):
     if c is not None: return c, num(r.get("BUSCO2_D_pct")), txt(r.get("BUSCO2_lineage"))
     return None, None, ""
 
+# literature-only genomes have no NCBI_class in the workbook: fill it from NCBI Taxonomy (genus -> class)
+CLS_FIX = {"Ginkgo": "Ginkgoopsida", "Pinus": "Pinopsida", "Metasequoia": "Pinopsida", "Welwitschia": "Gnetopsida",
+           "Huperzia": "Lycopodiopsida", "Isoetes": "Lycopodiopsida", "Selaginella": "Lycopodiopsida",
+           "Alsophila": "Polypodiopsida", "Gymnosphaera": "Polypodiopsida", "Sphaeropteris": "Polypodiopsida",
+           "Draparnaldia": "Chlorophyceae"}
 recs = []
 xl = os.path.join(D, "to_add_candidates.xlsx")
 for sheet, setname in [("Ian+Jacob_candidates", "candidate"), ("gymnosperms_downsampled", "downsampled gymnosperm")]:
@@ -86,7 +91,7 @@ for sheet, setname in [("Ian+Jacob_candidates", "candidate"), ("gymnosperms_down
     for _, r in df.iterrows():
         r = r.to_dict(); c, d, bl = busco_pick(r)
         recs.append(dict(set=setname, source=r["source"], group=txt(r["group"]), lineage=txt(r["lineage"]),
-                         cls=txt(r.get("NCBI_class")), order=txt(r.get("NCBI_order")), family=txt(r.get("NCBI_family")),
+                         cls=txt(r.get("NCBI_class")) or CLS_FIX.get(str(r["organism"]).split()[0], ""), order=txt(r.get("NCBI_order")), family=txt(r.get("NCBI_family")),
                          organism=txt(r["organism"]), accession=txt(r["accession"]), url=txt(r["url"]), data_source=txt(r["data_source"]),
                          level=txt(r["level"]), read_type=txt(r["read_type"]), tech=txt(r["sequencing_tech"]),
                          size_mb=num(r["total_length_Mb"]), n50_kb=num(r["contig_N50_kb"]), aun_kb=num(r["contig_auN_kb"]),
