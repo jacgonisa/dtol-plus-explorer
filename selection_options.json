@@ -113,7 +113,7 @@
      "accession": "GCA_061259985.1",
      "read_type": "HiFi",
      "n50_kb": 15511.7,
-     "busco": null,
+     "busco": 98.43,
      "repicked": true,
      "refill": false
     },
@@ -133,7 +133,7 @@
      "accession": "GCA_047678235.1",
      "read_type": "ONT",
      "n50_kb": 2136.7,
-     "busco": null,
+     "busco": 96.47,
      "repicked": true,
      "refill": false
     },
@@ -413,7 +413,7 @@
      "accession": "GCA_057556755.1",
      "read_type": "HiFi",
      "n50_kb": 7468.1,
-     "busco": null,
+     "busco": 82.35,
      "repicked": true,
      "refill": false
     },
@@ -433,7 +433,7 @@
      "accession": "GCA_030141605.1",
      "read_type": "ONT",
      "n50_kb": 296.1,
-     "busco": null,
+     "busco": 90.2,
      "repicked": true,
      "refill": false
     },
@@ -443,7 +443,7 @@
      "accession": "GCA_019054805.1",
      "read_type": "ONT",
      "n50_kb": 6365.4,
-     "busco": null,
+     "busco": 90.98,
      "repicked": true,
      "refill": false
     },
@@ -493,7 +493,7 @@
      "accession": "GCA_026023805.1",
      "read_type": "other",
      "n50_kb": 1285.2,
-     "busco": null,
+     "busco": 94.9,
      "repicked": true,
      "refill": false
     },
@@ -583,7 +583,7 @@
      "accession": "GCA_018127085.1",
      "read_type": "ONT",
      "n50_kb": 505.4,
-     "busco": null,
+     "busco": 89.41,
      "repicked": true,
      "refill": false
     },
@@ -663,7 +663,7 @@
      "accession": "GCA_002104905.1",
      "read_type": "other",
      "n50_kb": 106.0,
-     "busco": null,
+     "busco": 95.69,
      "repicked": true,
      "refill": false
     },
@@ -703,7 +703,7 @@
      "accession": "GCA_024345325.1",
      "read_type": "other",
      "n50_kb": 5242.9,
-     "busco": null,
+     "busco": 90.19,
      "repicked": true,
      "refill": false
     },
@@ -733,7 +733,7 @@
      "accession": "GCA_055755435.1",
      "read_type": "HiFi",
      "n50_kb": 2282.9,
-     "busco": null,
+     "busco": 89.8,
      "repicked": true,
      "refill": false
     },
@@ -783,7 +783,7 @@
      "accession": "GCA_023105745.2",
      "read_type": "HiFi",
      "n50_kb": 37086.1,
-     "busco": null,
+     "busco": 88.62,
      "repicked": true,
      "refill": false
     },
@@ -813,7 +813,7 @@
      "accession": "GCA_982436725.1",
      "read_type": "ONT",
      "n50_kb": 627.7,
-     "busco": null,
+     "busco": 82.75,
      "repicked": true,
      "refill": false
     },
@@ -823,7 +823,7 @@
      "accession": "GCA_051624525.1",
      "read_type": "ONT",
      "n50_kb": 427.4,
-     "busco": null,
+     "busco": 83.92,
      "repicked": true,
      "refill": false
     },
@@ -853,7 +853,7 @@
      "accession": "GCA_051363225.1",
      "read_type": "HiFi",
      "n50_kb": 1415.8,
-     "busco": null,
+     "busco": 81.57,
      "repicked": true,
      "refill": false
     },
@@ -873,7 +873,7 @@
      "accession": "GCA_052426225.1",
      "read_type": "HiFi",
      "n50_kb": 2525.0,
-     "busco": null,
+     "busco": 81.96,
      "repicked": true,
      "refill": false
     },
@@ -883,7 +883,7 @@
      "accession": "GCA_025766305.1",
      "read_type": "other",
      "n50_kb": 991.1,
-     "busco": null,
+     "busco": 89.02,
      "repicked": true,
      "refill": false
     },
@@ -923,7 +923,7 @@
      "accession": "GCA_977110975.1",
      "read_type": "ONT",
      "n50_kb": 1877.2,
-     "busco": null,
+     "busco": 94.9,
      "repicked": true,
      "refill": false
     },
@@ -933,7 +933,7 @@
      "accession": "GCA_016946835.1",
      "read_type": "other",
      "n50_kb": 1031.8,
-     "busco": null,
+     "busco": 85.89,
      "repicked": true,
      "refill": false
     },
@@ -1013,7 +1013,7 @@
      "accession": "GCA_043381265.1",
      "read_type": "HiFi",
      "n50_kb": 46603.9,
-     "busco": null,
+     "busco": 94.9,
      "repicked": true,
      "refill": false
     },
@@ -1113,7 +1113,7 @@
      "accession": "GCA_017506865.1",
      "read_type": "other",
      "n50_kb": 768.6,
-     "busco": null,
+     "busco": 74.91,
      "repicked": true,
      "refill": false
     },
@@ -1153,7 +1153,7 @@
      "accession": "GCA_019918135.1",
      "read_type": "other",
      "n50_kb": 143.0,
-     "busco": null,
+     "busco": 36.86,
      "repicked": true,
      "refill": false
     },
@@ -1223,7 +1223,7 @@
      "accession": "GCA_055256115.1",
      "read_type": "other",
      "n50_kb": 12.3,
-     "busco": null,
+     "busco": 30.19,
      "repicked": true,
      "refill": false
     },
@@ -1243,7 +1243,7 @@
      "accession": "GCA_003024175.1",
      "read_type": "other",
      "n50_kb": 115.2,
-     "busco": null,
+     "busco": 80.39,
      "repicked": true,
      "refill": false
     },
@@ -1263,7 +1263,7 @@
      "accession": "GCA_019828595.1",
      "read_type": "ONT",
      "n50_kb": 2604.0,
-     "busco": null,
+     "busco": 83.53,
      "repicked": true,
      "refill": false
     }
@@ -1278,16 +1278,15 @@
    "n_cand_ncbi": 79,
    "n_cand_lit": 5,
    "n_models": 5,
-   "n_gap": 81,
-   "n_gap_repicked": 8,
+   "n_gap": 85,
+   "n_gap_repicked": 22,
    "n_refilled": 0,
    "cand_classes_lost": [],
-   "n_total": 165,
-   "classes_covered": 212,
+   "n_total": 169,
+   "classes_covered": 216,
    "cand_dropped": [],
    "cand_readded": [],
    "gap_unfilled": [
-    "Diplura",
     "Ostracoda",
     "Pauropoda",
     "Protura",
@@ -1297,7 +1296,6 @@
     "Neolectomycetes",
     "Atractiellomycetes",
     "Classiculomycetes",
-    "Geminibasidiomycetes",
     "Caulochytriomycetes",
     "Dimargaritomycetes",
     "Monoblepharidomycetes",
@@ -1313,7 +1311,6 @@
     "Phaeothamniophyceae",
     "Pinguiophyceae",
     "Synurophyceae",
-    "Xanthophyceae",
     "Marosporida",
     "Coscinodiscophyceae",
     "Imbricatea",
@@ -1324,7 +1321,6 @@
     "Phyllopharyngea",
     "Ascetosporea",
     "Anisonemea",
-    "Variosea",
     "Selenaionea"
    ],
    "gap_list": [
@@ -1369,6 +1365,16 @@
      "refill": false
     },
     {
+     "cls": "Diplura",
+     "organism": "Occasjapyx japonicus",
+     "accession": "GCA_061259985.1",
+     "read_type": "HiFi",
+     "n50_kb": 15511.7,
+     "busco": 98.43,
+     "repicked": true,
+     "refill": false
+    },
+    {
      "cls": "Ichthyostraca",
      "organism": "Raillietiella orientalis",
      "accession": "GCA_036172245.1",
@@ -1380,12 +1386,12 @@
     },
     {
      "cls": "Merostomata",
-     "organism": "Carcinoscorpius rotundicauda",
-     "accession": "GCA_011833715.1",
-     "read_type": "CLR",
-     "n50_kb": 7608.0,
-     "busco": 95.29,
-     "repicked": false,
+     "organism": "Limulus polyphemus",
+     "accession": "GCA_047678235.1",
+     "read_type": "ONT",
+     "n50_kb": 2136.7,
+     "busco": 96.47,
+     "repicked": true,
      "refill": false
     },
     {
@@ -1620,12 +1626,12 @@
     },
     {
      "cls": "Hexactinellida",
-     "organism": "Bolosoma cyanae",
-     "accession": "GCA_964258925.1",
+     "organism": "Farrea occa",
+     "accession": "GCA_057556755.1",
      "read_type": "HiFi",
-     "n50_kb": 1079.3,
-     "busco": 81.96,
-     "repicked": false,
+     "n50_kb": 7468.1,
+     "busco": 82.35,
+     "repicked": true,
      "refill": false
     },
     {
@@ -1640,22 +1646,22 @@
     },
     {
      "cls": "Priapulimorpha",
-     "organism": "Halicryptus spinulosus",
-     "accession": "GCA_062075710.1",
-     "read_type": "CLR",
-     "n50_kb": 1027.2,
-     "busco": 96.07000000000001,
-     "repicked": false,
+     "organism": "Tubiluchus corallicola",
+     "accession": "GCA_030141605.1",
+     "read_type": "ONT",
+     "n50_kb": 296.1,
+     "busco": 90.2,
+     "repicked": true,
      "refill": false
     },
     {
      "cls": "Eurotatoria",
-     "organism": "Adineta vaga",
-     "accession": "GCA_021613535.1",
-     "read_type": "no tech recorded",
-     "n50_kb": 14694.4,
-     "busco": 87.84,
-     "repicked": false,
+     "organism": "Brachionus manjavacas",
+     "accession": "GCA_019054805.1",
+     "read_type": "ONT",
+     "n50_kb": 6365.4,
+     "busco": 90.98,
+     "repicked": true,
      "refill": false
     },
     {
@@ -1694,7 +1700,7 @@
      "accession": "GCA_026023805.1",
      "read_type": "other",
      "n50_kb": 1285.2,
-     "busco": null,
+     "busco": 94.9,
      "repicked": true,
      "refill": false
     },
@@ -1764,7 +1770,7 @@
      "accession": "GCA_018127085.1",
      "read_type": "ONT",
      "n50_kb": 505.4,
-     "busco": null,
+     "busco": 89.41,
      "repicked": true,
      "refill": false
     },
@@ -1844,7 +1850,7 @@
      "accession": "GCA_002104905.1",
      "read_type": "other",
      "n50_kb": 106.0,
-     "busco": null,
+     "busco": 95.69,
      "repicked": true,
      "refill": false
     },
@@ -1860,12 +1866,12 @@
     },
     {
      "cls": "Cystobasidiomycetes",
-     "organism": "Cystobasidium minutum MCA 4210",
-     "accession": "GCA_039999085.1",
-     "read_type": "short-read",
-     "n50_kb": 1853.4,
-     "busco": 89.8,
-     "repicked": false,
+     "organism": "Cystobasidium tubakii",
+     "accession": "GCA_024345325.1",
+     "read_type": "other",
+     "n50_kb": 5242.9,
+     "busco": 90.19,
+     "repicked": true,
      "refill": false
     },
     {
@@ -1886,6 +1892,16 @@
      "n50_kb": 9859.0,
      "busco": 77.65,
      "repicked": false,
+     "refill": false
+    },
+    {
+     "cls": "Geminibasidiomycetes",
+     "organism": "Basidioascus undulatus",
+     "accession": "GCA_055755435.1",
+     "read_type": "HiFi",
+     "n50_kb": 2282.9,
+     "busco": 89.8,
+     "repicked": true,
      "refill": false
     },
     {
@@ -1934,7 +1950,7 @@
      "accession": "GCA_023105745.2",
      "read_type": "HiFi",
      "n50_kb": 37086.1,
-     "busco": null,
+     "busco": 88.62,
      "repicked": true,
      "refill": false
     },
@@ -1960,22 +1976,22 @@
     },
     {
      "cls": "Wallemiomycetes",
-     "organism": "Wallemia ichthyophaga EXF-994",
-     "accession": "GCA_000400465.1",
-     "read_type": "short-read",
-     "n50_kb": 346.9,
-     "busco": 80.78,
-     "repicked": false,
+     "organism": "Wallemia mellicola",
+     "accession": "GCA_982436725.1",
+     "read_type": "ONT",
+     "n50_kb": 627.7,
+     "busco": 82.75,
+     "repicked": true,
      "refill": false
     },
     {
      "cls": "Blastocladiomycetes",
-     "organism": "Allomyces arbusculus",
-     "accession": "GCA_027604705.1",
-     "read_type": "short-read",
-     "n50_kb": 162.3,
-     "busco": 79.61,
-     "repicked": false,
+     "organism": "Sorochytrium milnesiophthora",
+     "accession": "GCA_051624525.1",
+     "read_type": "ONT",
+     "n50_kb": 427.4,
+     "busco": 83.92,
+     "repicked": true,
      "refill": false
     },
     {
@@ -1994,7 +2010,7 @@
      "accession": "GCA_051363225.1",
      "read_type": "HiFi",
      "n50_kb": 1415.8,
-     "busco": null,
+     "busco": 81.57,
      "repicked": true,
      "refill": false
     },
@@ -2004,18 +2020,18 @@
      "accession": "GCA_052426225.1",
      "read_type": "HiFi",
      "n50_kb": 2525.0,
-     "busco": null,
+     "busco": 81.96,
      "repicked": true,
      "refill": false
     },
     {
      "cls": "Kickxellomycetes",
-     "organism": "Coemansia sp. RSA 986",
-     "accession": "GCA_027577295.1",
-     "read_type": "short-read",
-     "n50_kb": 171.0,
-     "busco": 87.84,
-     "repicked": false,
+     "organism": "Coemansia spiralis",
+     "accession": "GCA_025766305.1",
+     "read_type": "other",
+     "n50_kb": 991.1,
+     "busco": 89.02,
+     "repicked": true,
      "refill": false
     },
     {
@@ -2031,11 +2047,11 @@
     {
      "cls": "Umbelopsidomycetes",
      "organism": "Umbelopsis vinacea",
-     "accession": "GCA_016758895.1",
-     "read_type": "CLR",
-     "n50_kb": 1328.1,
-     "busco": 93.72,
-     "repicked": false,
+     "accession": "GCA_977110975.1",
+     "read_type": "ONT",
+     "n50_kb": 1877.2,
+     "busco": 94.9,
+     "repicked": true,
      "refill": false
     },
     {
@@ -2044,7 +2060,7 @@
      "accession": "GCA_016946835.1",
      "read_type": "other",
      "n50_kb": 1031.8,
-     "busco": null,
+     "busco": 85.89,
      "repicked": true,
      "refill": false
     },
@@ -2071,11 +2087,11 @@
     {
      "cls": "Tetraphidopsida",
      "organism": "Tetraphis pellucida",
-     "accession": "GCA_050084375.1",
-     "read_type": "ONT",
-     "n50_kb": 19709.2,
-     "busco": 93.72,
-     "repicked": false,
+     "accession": "GCA_043381265.1",
+     "read_type": "HiFi",
+     "n50_kb": 46603.9,
+     "busco": 94.9,
+     "repicked": true,
      "refill": false
     },
     {
@@ -2109,6 +2125,16 @@
      "refill": false
     },
     {
+     "cls": "Xanthophyceae",
+     "organism": "Tribonema minus",
+     "accession": "GCA_017506865.1",
+     "read_type": "other",
+     "n50_kb": 768.6,
+     "busco": 74.91,
+     "repicked": true,
+     "refill": false
+    },
+    {
      "cls": "Melosirophyceae",
      "organism": "Paralia guyana",
      "accession": "GCA_041146295.1",
@@ -2129,12 +2155,22 @@
      "refill": false
     },
     {
+     "cls": "Variosea",
+     "organism": "Planoprotostelium fungivorum",
+     "accession": "GCA_003024175.1",
+     "read_type": "other",
+     "n50_kb": 115.2,
+     "busco": 80.39,
+     "repicked": true,
+     "refill": false
+    },
+    {
      "cls": "Saprolegniomycetes",
      "organism": "Aphanomyces cochlioides",
      "accession": "GCA_019828595.1",
      "read_type": "ONT",
      "n50_kb": 2604.0,
-     "busco": null,
+     "busco": 83.53,
      "repicked": true,
      "refill": false
     }
@@ -2259,7 +2295,7 @@
      "accession": "GCA_061259985.1",
      "read_type": "HiFi",
      "n50_kb": 15511.7,
-     "busco": null,
+     "busco": 98.43,
      "repicked": true,
      "refill": false
     },
@@ -2279,7 +2315,7 @@
      "accession": "GCA_047678235.1",
      "read_type": "ONT",
      "n50_kb": 2136.7,
-     "busco": null,
+     "busco": 96.47,
      "repicked": true,
      "refill": false
     },
@@ -2499,7 +2535,7 @@
      "accession": "GCA_057556755.1",
      "read_type": "HiFi",
      "n50_kb": 7468.1,
-     "busco": null,
+     "busco": 82.35,
      "repicked": true,
      "refill": false
     },
@@ -2519,7 +2555,7 @@
      "accession": "GCA_030141605.1",
      "read_type": "ONT",
      "n50_kb": 296.1,
-     "busco": null,
+     "busco": 90.2,
      "repicked": true,
      "refill": false
     },
@@ -2529,7 +2565,7 @@
      "accession": "GCA_019054805.1",
      "read_type": "ONT",
      "n50_kb": 6365.4,
-     "busco": null,
+     "busco": 90.98,
      "repicked": true,
      "refill": false
     },
@@ -2569,7 +2605,7 @@
      "accession": "GCA_018127085.1",
      "read_type": "ONT",
      "n50_kb": 505.4,
-     "busco": null,
+     "busco": 89.41,
      "repicked": true,
      "refill": false
     },
@@ -2619,7 +2655,7 @@
      "accession": "GCA_055755435.1",
      "read_type": "HiFi",
      "n50_kb": 2282.9,
-     "busco": null,
+     "busco": 89.8,
      "repicked": true,
      "refill": false
     },
@@ -2639,7 +2675,7 @@
      "accession": "GCA_023105745.2",
      "read_type": "HiFi",
      "n50_kb": 37086.1,
-     "busco": null,
+     "busco": 88.62,
      "repicked": true,
      "refill": false
     },
@@ -2649,7 +2685,7 @@
      "accession": "GCA_982436725.1",
      "read_type": "ONT",
      "n50_kb": 627.7,
-     "busco": null,
+     "busco": 82.75,
      "repicked": true,
      "refill": false
     },
@@ -2659,7 +2695,7 @@
      "accession": "GCA_051624525.1",
      "read_type": "ONT",
      "n50_kb": 427.4,
-     "busco": null,
+     "busco": 83.92,
      "repicked": true,
      "refill": false
     },
@@ -2669,7 +2705,7 @@
      "accession": "GCA_051363225.1",
      "read_type": "HiFi",
      "n50_kb": 1415.8,
-     "busco": null,
+     "busco": 81.57,
      "repicked": true,
      "refill": false
     },
@@ -2679,7 +2715,7 @@
      "accession": "GCA_052426225.1",
      "read_type": "HiFi",
      "n50_kb": 2525.0,
-     "busco": null,
+     "busco": 81.96,
      "repicked": true,
      "refill": false
     },
@@ -2689,7 +2725,7 @@
      "accession": "GCA_977110975.1",
      "read_type": "ONT",
      "n50_kb": 1877.2,
-     "busco": null,
+     "busco": 94.9,
      "repicked": true,
      "refill": false
     },
@@ -2699,7 +2735,7 @@
      "accession": "GCA_043381265.1",
      "read_type": "HiFi",
      "n50_kb": 46603.9,
-     "busco": null,
+     "busco": 94.9,
      "repicked": true,
      "refill": false
     },
@@ -2789,7 +2825,7 @@
      "accession": "GCA_019828595.1",
      "read_type": "ONT",
      "n50_kb": 2604.0,
-     "busco": null,
+     "busco": 83.53,
      "repicked": true,
      "refill": false
     }
@@ -2804,19 +2840,17 @@
    "n_cand_ncbi": 79,
    "n_cand_lit": 5,
    "n_models": 5,
-   "n_gap": 29,
-   "n_gap_repicked": 4,
+   "n_gap": 34,
+   "n_gap_repicked": 11,
    "n_refilled": 0,
    "cand_classes_lost": [],
-   "n_total": 113,
-   "classes_covered": 160,
+   "n_total": 118,
+   "classes_covered": 165,
    "cand_dropped": [],
    "cand_readded": [],
    "gap_unfilled": [
     "Palaeacanthocephala",
     "Branchiopoda",
-    "Diplura",
-    "Merostomata",
     "Ostracoda",
     "Pauropoda",
     "Protura",
@@ -2831,7 +2865,6 @@
     "Udeonychophora",
     "Uniplacotomia",
     "Priapulimorpha",
-    "Eurotatoria",
     "Pararotatoria",
     "Alloascoideomycetes",
     "Arthoniomycetes",
@@ -2856,7 +2889,6 @@
     "Classiculomycetes",
     "Cystobasidiomycetes",
     "Exobasidiomycetes",
-    "Geminibasidiomycetes",
     "Mixiomycetes",
     "Moniliellomycetes",
     "Peribolosporomycetes",
@@ -2871,7 +2903,6 @@
     "Hyaloraphidiomycetes",
     "Monoblepharidomycetes",
     "Endogonomycetes",
-    "Umbelopsidomycetes",
     "Neocallimastigomycetes",
     "Olpidiomycetes",
     "Sanchytriomycetes",
@@ -2927,6 +2958,16 @@
      "refill": false
     },
     {
+     "cls": "Diplura",
+     "organism": "Occasjapyx japonicus",
+     "accession": "GCA_061259985.1",
+     "read_type": "HiFi",
+     "n50_kb": 15511.7,
+     "busco": 98.43,
+     "repicked": true,
+     "refill": false
+    },
+    {
      "cls": "Ichthyostraca",
      "organism": "Raillietiella orientalis",
      "accession": "GCA_036172245.1",
@@ -2934,6 +2975,16 @@
      "n50_kb": 3222.7,
      "busco": 91.37,
      "repicked": false,
+     "refill": false
+    },
+    {
+     "cls": "Merostomata",
+     "organism": "Limulus polyphemus",
+     "accession": "GCA_047678235.1",
+     "read_type": "ONT",
+     "n50_kb": 2136.7,
+     "busco": 96.47,
+     "repicked": true,
      "refill": false
     },
     {
@@ -3078,12 +3129,12 @@
     },
     {
      "cls": "Hexactinellida",
-     "organism": "Bolosoma cyanae",
-     "accession": "GCA_964258925.1",
+     "organism": "Farrea occa",
+     "accession": "GCA_057556755.1",
      "read_type": "HiFi",
-     "n50_kb": 1079.3,
-     "busco": 81.96,
-     "repicked": false,
+     "n50_kb": 7468.1,
+     "busco": 82.35,
+     "repicked": true,
      "refill": false
     },
     {
@@ -3094,6 +3145,16 @@
      "n50_kb": 1297.4,
      "busco": 94.9,
      "repicked": false,
+     "refill": false
+    },
+    {
+     "cls": "Eurotatoria",
+     "organism": "Brachionus manjavacas",
+     "accession": "GCA_019054805.1",
+     "read_type": "ONT",
+     "n50_kb": 6365.4,
+     "busco": 90.98,
+     "repicked": true,
      "refill": false
     },
     {
@@ -3137,6 +3198,16 @@
      "refill": false
     },
     {
+     "cls": "Geminibasidiomycetes",
+     "organism": "Basidioascus undulatus",
+     "accession": "GCA_055755435.1",
+     "read_type": "HiFi",
+     "n50_kb": 2282.9,
+     "busco": 89.8,
+     "repicked": true,
+     "refill": false
+    },
+    {
      "cls": "Malasseziomycetes",
      "organism": "Malassezia pachydermatis",
      "accession": "GCA_047368035.1",
@@ -3152,7 +3223,7 @@
      "accession": "GCA_023105745.2",
      "read_type": "HiFi",
      "n50_kb": 37086.1,
-     "busco": null,
+     "busco": 88.62,
      "repicked": true,
      "refill": false
     },
@@ -3162,7 +3233,7 @@
      "accession": "GCA_051363225.1",
      "read_type": "HiFi",
      "n50_kb": 1415.8,
-     "busco": null,
+     "busco": 81.57,
      "repicked": true,
      "refill": false
     },
@@ -3172,18 +3243,28 @@
      "accession": "GCA_052426225.1",
      "read_type": "HiFi",
      "n50_kb": 2525.0,
-     "busco": null,
+     "busco": 81.96,
+     "repicked": true,
+     "refill": false
+    },
+    {
+     "cls": "Umbelopsidomycetes",
+     "organism": "Umbelopsis vinacea",
+     "accession": "GCA_977110975.1",
+     "read_type": "ONT",
+     "n50_kb": 1877.2,
+     "busco": 94.9,
      "repicked": true,
      "refill": false
     },
     {
      "cls": "Tetraphidopsida",
      "organism": "Tetraphis pellucida",
-     "accession": "GCA_050084375.1",
-     "read_type": "ONT",
-     "n50_kb": 19709.2,
-     "busco": 93.72,
-     "repicked": false,
+     "accession": "GCA_043381265.1",
+     "read_type": "HiFi",
+     "n50_kb": 46603.9,
+     "busco": 94.9,
+     "repicked": true,
      "refill": false
     },
     {
@@ -3192,7 +3273,7 @@
      "accession": "GCA_019828595.1",
      "read_type": "ONT",
      "n50_kb": 2604.0,
-     "busco": null,
+     "busco": 83.53,
      "repicked": true,
      "refill": false
     }
@@ -3286,7 +3367,7 @@
      "accession": "GCA_061259985.1",
      "read_type": "HiFi",
      "n50_kb": 15511.7,
-     "busco": null,
+     "busco": 98.43,
      "repicked": true,
      "refill": false
     },
@@ -3306,7 +3387,7 @@
      "accession": "GCA_047678235.1",
      "read_type": "ONT",
      "n50_kb": 2136.7,
-     "busco": null,
+     "busco": 96.47,
      "repicked": true,
      "refill": false
     },
@@ -3586,7 +3667,7 @@
      "accession": "GCA_057556755.1",
      "read_type": "HiFi",
      "n50_kb": 7468.1,
-     "busco": null,
+     "busco": 82.35,
      "repicked": true,
      "refill": false
     },
@@ -3606,7 +3687,7 @@
      "accession": "GCA_030141605.1",
      "read_type": "ONT",
      "n50_kb": 296.1,
-     "busco": null,
+     "busco": 90.2,
      "repicked": true,
      "refill": false
     },
@@ -3616,7 +3697,7 @@
      "accession": "GCA_019054805.1",
      "read_type": "ONT",
      "n50_kb": 6365.4,
-     "busco": null,
+     "busco": 90.98,
      "repicked": true,
      "refill": false
     },
@@ -3666,7 +3747,7 @@
      "accession": "GCA_026023805.1",
      "read_type": "other",
      "n50_kb": 1285.2,
-     "busco": null,
+     "busco": 94.9,
      "repicked": true,
      "refill": false
     },
@@ -3756,7 +3837,7 @@
      "accession": "GCA_018127085.1",
      "read_type": "ONT",
      "n50_kb": 505.4,
-     "busco": null,
+     "busco": 89.41,
      "repicked": true,
      "refill": false
     },
@@ -3836,7 +3917,7 @@
      "accession": "GCA_002104905.1",
      "read_type": "other",
      "n50_kb": 106.0,
-     "busco": null,
+     "busco": 95.69,
      "repicked": true,
      "refill": false
     },
@@ -3876,7 +3957,7 @@
      "accession": "GCA_024345325.1",
      "read_type": "other",
      "n50_kb": 5242.9,
-     "busco": null,
+     "busco": 90.19,
      "repicked": true,
      "refill": false
     },
@@ -3906,7 +3987,7 @@
      "accession": "GCA_055755435.1",
      "read_type": "HiFi",
      "n50_kb": 2282.9,
-     "busco": null,
+     "busco": 89.8,
      "repicked": true,
      "refill": false
     },
@@ -3956,7 +4037,7 @@
      "accession": "GCA_023105745.2",
      "read_type": "HiFi",
      "n50_kb": 37086.1,
-     "busco": null,
+     "busco": 88.62,
      "repicked": true,
      "refill": false
     },
@@ -3986,7 +4067,7 @@
      "accession": "GCA_982436725.1",
      "read_type": "ONT",
      "n50_kb": 627.7,
-     "busco": null,
+     "busco": 82.75,
      "repicked": true,
      "refill": false
     },
@@ -3996,7 +4077,7 @@
      "accession": "GCA_051624525.1",
      "read_type": "ONT",
      "n50_kb": 427.4,
-     "busco": null,
+     "busco": 83.92,
      "repicked": true,
      "refill": false
     },
@@ -4026,7 +4107,7 @@
      "accession": "GCA_051363225.1",
      "read_type": "HiFi",
      "n50_kb": 1415.8,
-     "busco": null,
+     "busco": 81.57,
      "repicked": true,
      "refill": false
     },
@@ -4046,7 +4127,7 @@
      "accession": "GCA_052426225.1",
      "read_type": "HiFi",
      "n50_kb": 2525.0,
-     "busco": null,
+     "busco": 81.96,
      "repicked": true,
      "refill": false
     },
@@ -4056,7 +4137,7 @@
      "accession": "GCA_025766305.1",
      "read_type": "other",
      "n50_kb": 991.1,
-     "busco": null,
+     "busco": 89.02,
      "repicked": true,
      "refill": false
     },
@@ -4096,7 +4177,7 @@
      "accession": "GCA_977110975.1",
      "read_type": "ONT",
      "n50_kb": 1877.2,
-     "busco": null,
+     "busco": 94.9,
      "repicked": true,
      "refill": false
     },
@@ -4106,7 +4187,7 @@
      "accession": "GCA_016946835.1",
      "read_type": "other",
      "n50_kb": 1031.8,
-     "busco": null,
+     "busco": 85.89,
      "repicked": true,
      "refill": false
     },
@@ -4186,7 +4267,7 @@
      "accession": "GCA_043381265.1",
      "read_type": "HiFi",
      "n50_kb": 46603.9,
-     "busco": null,
+     "busco": 94.9,
      "repicked": true,
      "refill": false
     },
@@ -4286,7 +4367,7 @@
      "accession": "GCA_017506865.1",
      "read_type": "other",
      "n50_kb": 768.6,
-     "busco": null,
+     "busco": 74.91,
      "repicked": true,
      "refill": false
     },
@@ -4326,7 +4407,7 @@
      "accession": "GCA_019918135.1",
      "read_type": "other",
      "n50_kb": 143.0,
-     "busco": null,
+     "busco": 36.86,
      "repicked": true,
      "refill": false
     },
@@ -4396,7 +4477,7 @@
      "accession": "GCA_055256115.1",
      "read_type": "other",
      "n50_kb": 12.3,
-     "busco": null,
+     "busco": 30.19,
      "repicked": true,
      "refill": false
     },
@@ -4416,7 +4497,7 @@
      "accession": "GCA_003024175.1",
      "read_type": "other",
      "n50_kb": 115.2,
-     "busco": null,
+     "busco": 80.39,
      "repicked": true,
      "refill": false
     },
@@ -4436,7 +4517,7 @@
      "accession": "GCA_019828595.1",
      "read_type": "ONT",
      "n50_kb": 2604.0,
-     "busco": null,
+     "busco": 83.53,
      "repicked": true,
      "refill": false
     },
@@ -4446,7 +4527,7 @@
      "accession": "GCA_036784855.1",
      "read_type": "ONT",
      "n50_kb": 256.6,
-     "busco": null,
+     "busco": 74.9,
      "repicked": true,
      "refill": true
     },
@@ -4466,7 +4547,7 @@
      "accession": "GCA_054601695.1",
      "read_type": "ONT",
      "n50_kb": 693.0,
-     "busco": null,
+     "busco": 51.37,
      "repicked": true,
      "refill": true
     },
@@ -4536,7 +4617,7 @@
      "accession": "GCA_025201365.1",
      "read_type": "other",
      "n50_kb": 741.3,
-     "busco": null,
+     "busco": 91.77,
      "repicked": true,
      "refill": true
     }
@@ -4551,18 +4632,17 @@
    "n_cand_ncbi": 57,
    "n_cand_lit": 5,
    "n_models": 5,
-   "n_gap": 86,
-   "n_gap_repicked": 10,
-   "n_refilled": 5,
+   "n_gap": 91,
+   "n_gap_repicked": 25,
+   "n_refilled": 6,
    "cand_classes_lost": [
     "Charophyceae",
-    "Chlorarachniophyceae",
     "Klebsormidiophyceae",
     "Malawimonadea",
     "Palmophyllophyceae"
    ],
-   "n_total": 148,
-   "classes_covered": 207,
+   "n_total": 153,
+   "classes_covered": 212,
    "cand_dropped": [
     "Amoeboaphelidium protococcarum",
     "Andalucia godoyi",
@@ -4589,7 +4669,6 @@
    ],
    "cand_readded": [],
    "gap_unfilled": [
-    "Diplura",
     "Ostracoda",
     "Pauropoda",
     "Protura",
@@ -4599,7 +4678,6 @@
     "Neolectomycetes",
     "Atractiellomycetes",
     "Classiculomycetes",
-    "Geminibasidiomycetes",
     "Caulochytriomycetes",
     "Dimargaritomycetes",
     "Monoblepharidomycetes",
@@ -4615,7 +4693,6 @@
     "Phaeothamniophyceae",
     "Pinguiophyceae",
     "Synurophyceae",
-    "Xanthophyceae",
     "Marosporida",
     "Coscinodiscophyceae",
     "Imbricatea",
@@ -4626,7 +4703,6 @@
     "Phyllopharyngea",
     "Ascetosporea",
     "Anisonemea",
-    "Variosea",
     "Selenaionea"
    ],
    "gap_list": [
@@ -4671,6 +4747,16 @@
      "refill": false
     },
     {
+     "cls": "Diplura",
+     "organism": "Occasjapyx japonicus",
+     "accession": "GCA_061259985.1",
+     "read_type": "HiFi",
+     "n50_kb": 15511.7,
+     "busco": 98.43,
+     "repicked": true,
+     "refill": false
+    },
+    {
      "cls": "Ichthyostraca",
      "organism": "Raillietiella orientalis",
      "accession": "GCA_036172245.1",
@@ -4682,12 +4768,12 @@
     },
     {
      "cls": "Merostomata",
-     "organism": "Carcinoscorpius rotundicauda",
-     "accession": "GCA_011833715.1",
-     "read_type": "CLR",
-     "n50_kb": 7608.0,
-     "busco": 95.29,
-     "repicked": false,
+     "organism": "Limulus polyphemus",
+     "accession": "GCA_047678235.1",
+     "read_type": "ONT",
+     "n50_kb": 2136.7,
+     "busco": 96.47,
+     "repicked": true,
      "refill": false
     },
     {
@@ -4922,12 +5008,12 @@
     },
     {
      "cls": "Hexactinellida",
-     "organism": "Bolosoma cyanae",
-     "accession": "GCA_964258925.1",
+     "organism": "Farrea occa",
+     "accession": "GCA_057556755.1",
      "read_type": "HiFi",
-     "n50_kb": 1079.3,
-     "busco": 81.96,
-     "repicked": false,
+     "n50_kb": 7468.1,
+     "busco": 82.35,
+     "repicked": true,
      "refill": false
     },
     {
@@ -4942,22 +5028,22 @@
     },
     {
      "cls": "Priapulimorpha",
-     "organism": "Halicryptus spinulosus",
-     "accession": "GCA_062075710.1",
-     "read_type": "CLR",
-     "n50_kb": 1027.2,
-     "busco": 96.07000000000001,
-     "repicked": false,
+     "organism": "Tubiluchus corallicola",
+     "accession": "GCA_030141605.1",
+     "read_type": "ONT",
+     "n50_kb": 296.1,
+     "busco": 90.2,
+     "repicked": true,
      "refill": false
     },
     {
      "cls": "Eurotatoria",
-     "organism": "Adineta vaga",
-     "accession": "GCA_021613535.1",
-     "read_type": "no tech recorded",
-     "n50_kb": 14694.4,
-     "busco": 87.84,
-     "repicked": false,
+     "organism": "Brachionus manjavacas",
+     "accession": "GCA_019054805.1",
+     "read_type": "ONT",
+     "n50_kb": 6365.4,
+     "busco": 90.98,
+     "repicked": true,
      "refill": false
     },
     {
@@ -4996,7 +5082,7 @@
      "accession": "GCA_026023805.1",
      "read_type": "other",
      "n50_kb": 1285.2,
-     "busco": null,
+     "busco": 94.9,
      "repicked": true,
      "refill": false
     },
@@ -5066,7 +5152,7 @@
      "accession": "GCA_018127085.1",
      "read_type": "ONT",
      "n50_kb": 505.4,
-     "busco": null,
+     "busco": 89.41,
      "repicked": true,
      "refill": false
     },
@@ -5146,7 +5232,7 @@
      "accession": "GCA_002104905.1",
      "read_type": "other",
      "n50_kb": 106.0,
-     "busco": null,
+     "busco": 95.69,
      "repicked": true,
      "refill": false
     },
@@ -5162,12 +5248,12 @@
     },
     {
      "cls": "Cystobasidiomycetes",
-     "organism": "Cystobasidium minutum MCA 4210",
-     "accession": "GCA_039999085.1",
-     "read_type": "short-read",
-     "n50_kb": 1853.4,
-     "busco": 89.8,
-     "repicked": false,
+     "organism": "Cystobasidium tubakii",
+     "accession": "GCA_024345325.1",
+     "read_type": "other",
+     "n50_kb": 5242.9,
+     "busco": 90.19,
+     "repicked": true,
      "refill": false
     },
     {
@@ -5188,6 +5274,16 @@
      "n50_kb": 9859.0,
      "busco": 77.65,
      "repicked": false,
+     "refill": false
+    },
+    {
+     "cls": "Geminibasidiomycetes",
+     "organism": "Basidioascus undulatus",
+     "accession": "GCA_055755435.1",
+     "read_type": "HiFi",
+     "n50_kb": 2282.9,
+     "busco": 89.8,
+     "repicked": true,
      "refill": false
     },
     {
@@ -5236,7 +5332,7 @@
      "accession": "GCA_023105745.2",
      "read_type": "HiFi",
      "n50_kb": 37086.1,
-     "busco": null,
+     "busco": 88.62,
      "repicked": true,
      "refill": false
     },
@@ -5262,22 +5358,22 @@
     },
     {
      "cls": "Wallemiomycetes",
-     "organism": "Wallemia ichthyophaga EXF-994",
-     "accession": "GCA_000400465.1",
-     "read_type": "short-read",
-     "n50_kb": 346.9,
-     "busco": 80.78,
-     "repicked": false,
+     "organism": "Wallemia mellicola",
+     "accession": "GCA_982436725.1",
+     "read_type": "ONT",
+     "n50_kb": 627.7,
+     "busco": 82.75,
+     "repicked": true,
      "refill": false
     },
     {
      "cls": "Blastocladiomycetes",
-     "organism": "Allomyces arbusculus",
-     "accession": "GCA_027604705.1",
-     "read_type": "short-read",
-     "n50_kb": 162.3,
-     "busco": 79.61,
-     "repicked": false,
+     "organism": "Sorochytrium milnesiophthora",
+     "accession": "GCA_051624525.1",
+     "read_type": "ONT",
+     "n50_kb": 427.4,
+     "busco": 83.92,
+     "repicked": true,
      "refill": false
     },
     {
@@ -5296,7 +5392,7 @@
      "accession": "GCA_051363225.1",
      "read_type": "HiFi",
      "n50_kb": 1415.8,
-     "busco": null,
+     "busco": 81.57,
      "repicked": true,
      "refill": false
     },
@@ -5306,18 +5402,18 @@
      "accession": "GCA_052426225.1",
      "read_type": "HiFi",
      "n50_kb": 2525.0,
-     "busco": null,
+     "busco": 81.96,
      "repicked": true,
      "refill": false
     },
     {
      "cls": "Kickxellomycetes",
-     "organism": "Coemansia sp. RSA 986",
-     "accession": "GCA_027577295.1",
-     "read_type": "short-read",
-     "n50_kb": 171.0,
-     "busco": 87.84,
-     "repicked": false,
+     "organism": "Coemansia spiralis",
+     "accession": "GCA_025766305.1",
+     "read_type": "other",
+     "n50_kb": 991.1,
+     "busco": 89.02,
+     "repicked": true,
      "refill": false
     },
     {
@@ -5333,11 +5429,11 @@
     {
      "cls": "Umbelopsidomycetes",
      "organism": "Umbelopsis vinacea",
-     "accession": "GCA_016758895.1",
-     "read_type": "CLR",
-     "n50_kb": 1328.1,
-     "busco": 93.72,
-     "repicked": false,
+     "accession": "GCA_977110975.1",
+     "read_type": "ONT",
+     "n50_kb": 1877.2,
+     "busco": 94.9,
+     "repicked": true,
      "refill": false
     },
     {
@@ -5346,7 +5442,7 @@
      "accession": "GCA_016946835.1",
      "read_type": "other",
      "n50_kb": 1031.8,
-     "busco": null,
+     "busco": 85.89,
      "repicked": true,
      "refill": false
     },
@@ -5373,11 +5469,11 @@
     {
      "cls": "Tetraphidopsida",
      "organism": "Tetraphis pellucida",
-     "accession": "GCA_050084375.1",
-     "read_type": "ONT",
-     "n50_kb": 19709.2,
-     "busco": 93.72,
-     "repicked": false,
+     "accession": "GCA_043381265.1",
+     "read_type": "HiFi",
+     "n50_kb": 46603.9,
+     "busco": 94.9,
+     "repicked": true,
      "refill": false
     },
     {
@@ -5411,6 +5507,16 @@
      "refill": false
     },
     {
+     "cls": "Xanthophyceae",
+     "organism": "Tribonema minus",
+     "accession": "GCA_017506865.1",
+     "read_type": "other",
+     "n50_kb": 768.6,
+     "busco": 74.91,
+     "repicked": true,
+     "refill": false
+    },
+    {
      "cls": "Melosirophyceae",
      "organism": "Paralia guyana",
      "accession": "GCA_041146295.1",
@@ -5431,12 +5537,22 @@
      "refill": false
     },
     {
+     "cls": "Variosea",
+     "organism": "Planoprotostelium fungivorum",
+     "accession": "GCA_003024175.1",
+     "read_type": "other",
+     "n50_kb": 115.2,
+     "busco": 80.39,
+     "repicked": true,
+     "refill": false
+    },
+    {
      "cls": "Saprolegniomycetes",
      "organism": "Aphanomyces cochlioides",
      "accession": "GCA_019828595.1",
      "read_type": "ONT",
      "n50_kb": 2604.0,
-     "busco": null,
+     "busco": 83.53,
      "repicked": true,
      "refill": false
     },
@@ -5446,7 +5562,17 @@
      "accession": "GCA_036784855.1",
      "read_type": "ONT",
      "n50_kb": 256.6,
-     "busco": null,
+     "busco": 74.9,
+     "repicked": true,
+     "refill": true
+    },
+    {
+     "cls": "Chlorarachniophyceae",
+     "organism": "Amorphochlora amoebiformis",
+     "accession": "GCA_054601695.1",
+     "read_type": "ONT",
+     "n50_kb": 693.0,
+     "busco": 51.37,
      "repicked": true,
      "refill": true
     },
@@ -5486,7 +5612,7 @@
      "accession": "GCA_025201365.1",
      "read_type": "other",
      "n50_kb": 741.3,
-     "busco": null,
+     "busco": 91.77,
      "repicked": true,
      "refill": true
     }
@@ -5643,7 +5769,7 @@
      "accession": "GCA_061259985.1",
      "read_type": "HiFi",
      "n50_kb": 15511.7,
-     "busco": null,
+     "busco": 98.43,
      "repicked": true,
      "refill": false
     },
@@ -5663,7 +5789,7 @@
      "accession": "GCA_047678235.1",
      "read_type": "ONT",
      "n50_kb": 2136.7,
-     "busco": null,
+     "busco": 96.47,
      "repicked": true,
      "refill": false
     },
@@ -5883,7 +6009,7 @@
      "accession": "GCA_057556755.1",
      "read_type": "HiFi",
      "n50_kb": 7468.1,
-     "busco": null,
+     "busco": 82.35,
      "repicked": true,
      "refill": false
     },
@@ -5903,7 +6029,7 @@
      "accession": "GCA_030141605.1",
      "read_type": "ONT",
      "n50_kb": 296.1,
-     "busco": null,
+     "busco": 90.2,
      "repicked": true,
      "refill": false
     },
@@ -5913,7 +6039,7 @@
      "accession": "GCA_019054805.1",
      "read_type": "ONT",
      "n50_kb": 6365.4,
-     "busco": null,
+     "busco": 90.98,
      "repicked": true,
      "refill": false
     },
@@ -5953,7 +6079,7 @@
      "accession": "GCA_018127085.1",
      "read_type": "ONT",
      "n50_kb": 505.4,
-     "busco": null,
+     "busco": 89.41,
      "repicked": true,
      "refill": false
     },
@@ -6003,7 +6129,7 @@
      "accession": "GCA_055755435.1",
      "read_type": "HiFi",
      "n50_kb": 2282.9,
-     "busco": null,
+     "busco": 89.8,
      "repicked": true,
      "refill": false
     },
@@ -6023,7 +6149,7 @@
      "accession": "GCA_023105745.2",
      "read_type": "HiFi",
      "n50_kb": 37086.1,
-     "busco": null,
+     "busco": 88.62,
      "repicked": true,
      "refill": false
     },
@@ -6033,7 +6159,7 @@
      "accession": "GCA_982436725.1",
      "read_type": "ONT",
      "n50_kb": 627.7,
-     "busco": null,
+     "busco": 82.75,
      "repicked": true,
      "refill": false
     },
@@ -6043,7 +6169,7 @@
      "accession": "GCA_051624525.1",
      "read_type": "ONT",
      "n50_kb": 427.4,
-     "busco": null,
+     "busco": 83.92,
      "repicked": true,
      "refill": false
     },
@@ -6053,7 +6179,7 @@
      "accession": "GCA_051363225.1",
      "read_type": "HiFi",
      "n50_kb": 1415.8,
-     "busco": null,
+     "busco": 81.57,
      "repicked": true,
      "refill": false
     },
@@ -6063,7 +6189,7 @@
      "accession": "GCA_052426225.1",
      "read_type": "HiFi",
      "n50_kb": 2525.0,
-     "busco": null,
+     "busco": 81.96,
      "repicked": true,
      "refill": false
     },
@@ -6073,7 +6199,7 @@
      "accession": "GCA_977110975.1",
      "read_type": "ONT",
      "n50_kb": 1877.2,
-     "busco": null,
+     "busco": 94.9,
      "repicked": true,
      "refill": false
     },
@@ -6083,7 +6209,7 @@
      "accession": "GCA_043381265.1",
      "read_type": "HiFi",
      "n50_kb": 46603.9,
-     "busco": null,
+     "busco": 94.9,
      "repicked": true,
      "refill": false
     },
@@ -6173,7 +6299,7 @@
      "accession": "GCA_019828595.1",
      "read_type": "ONT",
      "n50_kb": 2604.0,
-     "busco": null,
+     "busco": 83.53,
      "repicked": true,
      "refill": false
     },
@@ -6183,7 +6309,7 @@
      "accession": "GCA_036784855.1",
      "read_type": "ONT",
      "n50_kb": 256.6,
-     "busco": null,
+     "busco": 74.9,
      "repicked": true,
      "refill": true
     },
@@ -6193,7 +6319,7 @@
      "accession": "GCA_054601695.1",
      "read_type": "ONT",
      "n50_kb": 693.0,
-     "busco": null,
+     "busco": 51.37,
      "repicked": true,
      "refill": true
     }
@@ -6208,8 +6334,8 @@
    "n_cand_ncbi": 57,
    "n_cand_lit": 5,
    "n_models": 5,
-   "n_gap": 29,
-   "n_gap_repicked": 4,
+   "n_gap": 34,
+   "n_gap_repicked": 11,
    "n_refilled": 0,
    "cand_classes_lost": [
     "Aphelidea",
@@ -6223,8 +6349,8 @@
     "Palmophyllophyceae",
     "Zoopagomycetes"
    ],
-   "n_total": 91,
-   "classes_covered": 150,
+   "n_total": 96,
+   "classes_covered": 155,
    "cand_dropped": [
     "Amoeboaphelidium protococcarum",
     "Andalucia godoyi",
@@ -6253,8 +6379,6 @@
    "gap_unfilled": [
     "Palaeacanthocephala",
     "Branchiopoda",
-    "Diplura",
-    "Merostomata",
     "Ostracoda",
     "Pauropoda",
     "Protura",
@@ -6269,7 +6393,6 @@
     "Udeonychophora",
     "Uniplacotomia",
     "Priapulimorpha",
-    "Eurotatoria",
     "Pararotatoria",
     "Alloascoideomycetes",
     "Arthoniomycetes",
@@ -6294,7 +6417,6 @@
     "Classiculomycetes",
     "Cystobasidiomycetes",
     "Exobasidiomycetes",
-    "Geminibasidiomycetes",
     "Mixiomycetes",
     "Moniliellomycetes",
     "Peribolosporomycetes",
@@ -6309,7 +6431,6 @@
     "Hyaloraphidiomycetes",
     "Monoblepharidomycetes",
     "Endogonomycetes",
-    "Umbelopsidomycetes",
     "Neocallimastigomycetes",
     "Olpidiomycetes",
     "Sanchytriomycetes",
@@ -6365,6 +6486,16 @@
      "refill": false
     },
     {
+     "cls": "Diplura",
+     "organism": "Occasjapyx japonicus",
+     "accession": "GCA_061259985.1",
+     "read_type": "HiFi",
+     "n50_kb": 15511.7,
+     "busco": 98.43,
+     "repicked": true,
+     "refill": false
+    },
+    {
      "cls": "Ichthyostraca",
      "organism": "Raillietiella orientalis",
      "accession": "GCA_036172245.1",
@@ -6372,6 +6503,16 @@
      "n50_kb": 3222.7,
      "busco": 91.37,
      "repicked": false,
+     "refill": false
+    },
+    {
+     "cls": "Merostomata",
+     "organism": "Limulus polyphemus",
+     "accession": "GCA_047678235.1",
+     "read_type": "ONT",
+     "n50_kb": 2136.7,
+     "busco": 96.47,
+     "repicked": true,
      "refill": false
     },
     {
@@ -6516,12 +6657,12 @@
     },
     {
      "cls": "Hexactinellida",
-     "organism": "Bolosoma cyanae",
-     "accession": "GCA_964258925.1",
+     "organism": "Farrea occa",
+     "accession": "GCA_057556755.1",
      "read_type": "HiFi",
-     "n50_kb": 1079.3,
-     "busco": 81.96,
-     "repicked": false,
+     "n50_kb": 7468.1,
+     "busco": 82.35,
+     "repicked": true,
      "refill": false
     },
     {
@@ -6532,6 +6673,16 @@
      "n50_kb": 1297.4,
      "busco": 94.9,
      "repicked": false,
+     "refill": false
+    },
+    {
+     "cls": "Eurotatoria",
+     "organism": "Brachionus manjavacas",
+     "accession": "GCA_019054805.1",
+     "read_type": "ONT",
+     "n50_kb": 6365.4,
+     "busco": 90.98,
+     "repicked": true,
      "refill": false
     },
     {
@@ -6575,6 +6726,16 @@
      "refill": false
     },
     {
+     "cls": "Geminibasidiomycetes",
+     "organism": "Basidioascus undulatus",
+     "accession": "GCA_055755435.1",
+     "read_type": "HiFi",
+     "n50_kb": 2282.9,
+     "busco": 89.8,
+     "repicked": true,
+     "refill": false
+    },
+    {
      "cls": "Malasseziomycetes",
      "organism": "Malassezia pachydermatis",
      "accession": "GCA_047368035.1",
@@ -6590,7 +6751,7 @@
      "accession": "GCA_023105745.2",
      "read_type": "HiFi",
      "n50_kb": 37086.1,
-     "busco": null,
+     "busco": 88.62,
      "repicked": true,
      "refill": false
     },
@@ -6600,7 +6761,7 @@
      "accession": "GCA_051363225.1",
      "read_type": "HiFi",
      "n50_kb": 1415.8,
-     "busco": null,
+     "busco": 81.57,
      "repicked": true,
      "refill": false
     },
@@ -6610,18 +6771,28 @@
      "accession": "GCA_052426225.1",
      "read_type": "HiFi",
      "n50_kb": 2525.0,
-     "busco": null,
+     "busco": 81.96,
+     "repicked": true,
+     "refill": false
+    },
+    {
+     "cls": "Umbelopsidomycetes",
+     "organism": "Umbelopsis vinacea",
+     "accession": "GCA_977110975.1",
+     "read_type": "ONT",
+     "n50_kb": 1877.2,
+     "busco": 94.9,
      "repicked": true,
      "refill": false
     },
     {
      "cls": "Tetraphidopsida",
      "organism": "Tetraphis pellucida",
-     "accession": "GCA_050084375.1",
-     "read_type": "ONT",
-     "n50_kb": 19709.2,
-     "busco": 93.72,
-     "repicked": false,
+     "accession": "GCA_043381265.1",
+     "read_type": "HiFi",
+     "n50_kb": 46603.9,
+     "busco": 94.9,
+     "repicked": true,
      "refill": false
     },
     {
@@ -6630,7 +6801,7 @@
      "accession": "GCA_019828595.1",
      "read_type": "ONT",
      "n50_kb": 2604.0,
-     "busco": null,
+     "busco": 83.53,
      "repicked": true,
      "refill": false
     }
@@ -6736,7 +6907,7 @@
      "accession": "GCA_061259985.1",
      "read_type": "HiFi",
      "n50_kb": 15511.7,
-     "busco": null,
+     "busco": 98.43,
      "repicked": true,
      "refill": false
     },
@@ -6756,7 +6927,7 @@
      "accession": "GCA_047678235.1",
      "read_type": "ONT",
      "n50_kb": 2136.7,
-     "busco": null,
+     "busco": 96.47,
      "repicked": true,
      "refill": false
     },
@@ -7036,7 +7207,7 @@
      "accession": "GCA_057556755.1",
      "read_type": "HiFi",
      "n50_kb": 7468.1,
-     "busco": null,
+     "busco": 82.35,
      "repicked": true,
      "refill": false
     },
@@ -7056,7 +7227,7 @@
      "accession": "GCA_030141605.1",
      "read_type": "ONT",
      "n50_kb": 296.1,
-     "busco": null,
+     "busco": 90.2,
      "repicked": true,
      "refill": false
     },
@@ -7066,7 +7237,7 @@
      "accession": "GCA_019054805.1",
      "read_type": "ONT",
      "n50_kb": 6365.4,
-     "busco": null,
+     "busco": 90.98,
      "repicked": true,
      "refill": false
     },
@@ -7116,7 +7287,7 @@
      "accession": "GCA_026023805.1",
      "read_type": "other",
      "n50_kb": 1285.2,
-     "busco": null,
+     "busco": 94.9,
      "repicked": true,
      "refill": false
     },
@@ -7206,7 +7377,7 @@
      "accession": "GCA_018127085.1",
      "read_type": "ONT",
      "n50_kb": 505.4,
-     "busco": null,
+     "busco": 89.41,
      "repicked": true,
      "refill": false
     },
@@ -7286,7 +7457,7 @@
      "accession": "GCA_002104905.1",
      "read_type": "other",
      "n50_kb": 106.0,
-     "busco": null,
+     "busco": 95.69,
      "repicked": true,
      "refill": false
     },
@@ -7326,7 +7497,7 @@
      "accession": "GCA_024345325.1",
      "read_type": "other",
      "n50_kb": 5242.9,
-     "busco": null,
+     "busco": 90.19,
      "repicked": true,
      "refill": false
     },
@@ -7356,7 +7527,7 @@
      "accession": "GCA_055755435.1",
      "read_type": "HiFi",
      "n50_kb": 2282.9,
-     "busco": null,
+     "busco": 89.8,
      "repicked": true,
      "refill": false
     },
@@ -7406,7 +7577,7 @@
      "accession": "GCA_023105745.2",
      "read_type": "HiFi",
      "n50_kb": 37086.1,
-     "busco": null,
+     "busco": 88.62,
      "repicked": true,
      "refill": false
     },
@@ -7436,7 +7607,7 @@
      "accession": "GCA_982436725.1",
      "read_type": "ONT",
      "n50_kb": 627.7,
-     "busco": null,
+     "busco": 82.75,
      "repicked": true,
      "refill": false
     },
@@ -7446,7 +7617,7 @@
      "accession": "GCA_051624525.1",
      "read_type": "ONT",
      "n50_kb": 427.4,
-     "busco": null,
+     "busco": 83.92,
      "repicked": true,
      "refill": false
     },
@@ -7476,7 +7647,7 @@
      "accession": "GCA_051363225.1",
      "read_type": "HiFi",
      "n50_kb": 1415.8,
-     "busco": null,
+     "busco": 81.57,
      "repicked": true,
      "refill": false
     },
@@ -7496,7 +7667,7 @@
      "accession": "GCA_052426225.1",
      "read_type": "HiFi",
      "n50_kb": 2525.0,
-     "busco": null,
+     "busco": 81.96,
      "repicked": true,
      "refill": false
     },
@@ -7506,7 +7677,7 @@
      "accession": "GCA_025766305.1",
      "read_type": "other",
      "n50_kb": 991.1,
-     "busco": null,
+     "busco": 89.02,
      "repicked": true,
      "refill": false
     },
@@ -7546,7 +7717,7 @@
      "accession": "GCA_977110975.1",
      "read_type": "ONT",
      "n50_kb": 1877.2,
-     "busco": null,
+     "busco": 94.9,
      "repicked": true,
      "refill": false
     },
@@ -7556,7 +7727,7 @@
      "accession": "GCA_016946835.1",
      "read_type": "other",
      "n50_kb": 1031.8,
-     "busco": null,
+     "busco": 85.89,
      "repicked": true,
      "refill": false
     },
@@ -7636,7 +7807,7 @@
      "accession": "GCA_043381265.1",
      "read_type": "HiFi",
      "n50_kb": 46603.9,
-     "busco": null,
+     "busco": 94.9,
      "repicked": true,
      "refill": false
     },
@@ -7736,7 +7907,7 @@
      "accession": "GCA_017506865.1",
      "read_type": "other",
      "n50_kb": 768.6,
-     "busco": null,
+     "busco": 74.91,
      "repicked": true,
      "refill": false
     },
@@ -7776,7 +7947,7 @@
      "accession": "GCA_019918135.1",
      "read_type": "other",
      "n50_kb": 143.0,
-     "busco": null,
+     "busco": 36.86,
      "repicked": true,
      "refill": false
     },
@@ -7846,7 +8017,7 @@
      "accession": "GCA_055256115.1",
      "read_type": "other",
      "n50_kb": 12.3,
-     "busco": null,
+     "busco": 30.19,
      "repicked": true,
      "refill": false
     },
@@ -7866,7 +8037,7 @@
      "accession": "GCA_003024175.1",
      "read_type": "other",
      "n50_kb": 115.2,
-     "busco": null,
+     "busco": 80.39,
      "repicked": true,
      "refill": false
     },
@@ -7886,7 +8057,7 @@
      "accession": "GCA_019828595.1",
      "read_type": "ONT",
      "n50_kb": 2604.0,
-     "busco": null,
+     "busco": 83.53,
      "repicked": true,
      "refill": false
     },
@@ -7896,7 +8067,7 @@
      "accession": "GCA_036784855.1",
      "read_type": "ONT",
      "n50_kb": 256.6,
-     "busco": null,
+     "busco": 74.9,
      "repicked": true,
      "refill": true
     },
@@ -7916,7 +8087,7 @@
      "accession": "GCA_054601695.1",
      "read_type": "ONT",
      "n50_kb": 693.0,
-     "busco": null,
+     "busco": 51.37,
      "repicked": true,
      "refill": true
     },
@@ -7926,7 +8097,7 @@
      "accession": "GCA_041531705.1",
      "read_type": "HiFi",
      "n50_kb": 1180.6,
-     "busco": null,
+     "busco": 65.88,
      "repicked": true,
      "refill": true
     },
@@ -8006,7 +8177,7 @@
      "accession": "GCA_050495735.1",
      "read_type": "HiFi",
      "n50_kb": 7330.1,
-     "busco": null,
+     "busco": 94.12,
      "repicked": true,
      "refill": true
     },
@@ -8016,7 +8187,7 @@
      "accession": "GCA_025201365.1",
      "read_type": "other",
      "n50_kb": 741.3,
-     "busco": null,
+     "busco": 91.77,
      "repicked": true,
      "refill": true
     }
@@ -8031,19 +8202,18 @@
    "n_cand_ncbi": 50,
    "n_cand_lit": 3,
    "n_models": 5,
-   "n_gap": 88,
-   "n_gap_repicked": 10,
-   "n_refilled": 7,
+   "n_gap": 93,
+   "n_gap_repicked": 27,
+   "n_refilled": 8,
    "cand_classes_lost": [
     "Charophyceae",
-    "Chlorarachniophyceae",
     "Ginkgoopsida",
     "Klebsormidiophyceae",
     "Malawimonadea",
     "Palmophyllophyceae"
    ],
-   "n_total": 141,
-   "classes_covered": 206,
+   "n_total": 146,
+   "classes_covered": 211,
    "cand_dropped": [
     "Adiantum capillus-veneris",
     "Alsophila spinulosa",
@@ -8082,7 +8252,6 @@
     "Gymnosphaera denticulata"
    ],
    "gap_unfilled": [
-    "Diplura",
     "Ostracoda",
     "Pauropoda",
     "Protura",
@@ -8092,7 +8261,6 @@
     "Neolectomycetes",
     "Atractiellomycetes",
     "Classiculomycetes",
-    "Geminibasidiomycetes",
     "Caulochytriomycetes",
     "Dimargaritomycetes",
     "Monoblepharidomycetes",
@@ -8108,7 +8276,6 @@
     "Phaeothamniophyceae",
     "Pinguiophyceae",
     "Synurophyceae",
-    "Xanthophyceae",
     "Marosporida",
     "Coscinodiscophyceae",
     "Imbricatea",
@@ -8119,7 +8286,6 @@
     "Phyllopharyngea",
     "Ascetosporea",
     "Anisonemea",
-    "Variosea",
     "Selenaionea"
    ],
    "gap_list": [
@@ -8164,6 +8330,16 @@
      "refill": false
     },
     {
+     "cls": "Diplura",
+     "organism": "Occasjapyx japonicus",
+     "accession": "GCA_061259985.1",
+     "read_type": "HiFi",
+     "n50_kb": 15511.7,
+     "busco": 98.43,
+     "repicked": true,
+     "refill": false
+    },
+    {
      "cls": "Ichthyostraca",
      "organism": "Raillietiella orientalis",
      "accession": "GCA_036172245.1",
@@ -8175,12 +8351,12 @@
     },
     {
      "cls": "Merostomata",
-     "organism": "Carcinoscorpius rotundicauda",
-     "accession": "GCA_011833715.1",
-     "read_type": "CLR",
-     "n50_kb": 7608.0,
-     "busco": 95.29,
-     "repicked": false,
+     "organism": "Limulus polyphemus",
+     "accession": "GCA_047678235.1",
+     "read_type": "ONT",
+     "n50_kb": 2136.7,
+     "busco": 96.47,
+     "repicked": true,
      "refill": false
     },
     {
@@ -8415,12 +8591,12 @@
     },
     {
      "cls": "Hexactinellida",
-     "organism": "Bolosoma cyanae",
-     "accession": "GCA_964258925.1",
+     "organism": "Farrea occa",
+     "accession": "GCA_057556755.1",
      "read_type": "HiFi",
-     "n50_kb": 1079.3,
-     "busco": 81.96,
-     "repicked": false,
+     "n50_kb": 7468.1,
+     "busco": 82.35,
+     "repicked": true,
      "refill": false
     },
     {
@@ -8435,22 +8611,22 @@
     },
     {
      "cls": "Priapulimorpha",
-     "organism": "Halicryptus spinulosus",
-     "accession": "GCA_062075710.1",
-     "read_type": "CLR",
-     "n50_kb": 1027.2,
-     "busco": 96.07000000000001,
-     "repicked": false,
+     "organism": "Tubiluchus corallicola",
+     "accession": "GCA_030141605.1",
+     "read_type": "ONT",
+     "n50_kb": 296.1,
+     "busco": 90.2,
+     "repicked": true,
      "refill": false
     },
     {
      "cls": "Eurotatoria",
-     "organism": "Adineta vaga",
-     "accession": "GCA_021613535.1",
-     "read_type": "no tech recorded",
-     "n50_kb": 14694.4,
-     "busco": 87.84,
-     "repicked": false,
+     "organism": "Brachionus manjavacas",
+     "accession": "GCA_019054805.1",
+     "read_type": "ONT",
+     "n50_kb": 6365.4,
+     "busco": 90.98,
+     "repicked": true,
      "refill": false
     },
     {
@@ -8489,7 +8665,7 @@
      "accession": "GCA_026023805.1",
      "read_type": "other",
      "n50_kb": 1285.2,
-     "busco": null,
+     "busco": 94.9,
      "repicked": true,
      "refill": false
     },
@@ -8559,7 +8735,7 @@
      "accession": "GCA_018127085.1",
      "read_type": "ONT",
      "n50_kb": 505.4,
-     "busco": null,
+     "busco": 89.41,
      "repicked": true,
      "refill": false
     },
@@ -8639,7 +8815,7 @@
      "accession": "GCA_002104905.1",
      "read_type": "other",
      "n50_kb": 106.0,
-     "busco": null,
+     "busco": 95.69,
      "repicked": true,
      "refill": false
     },
@@ -8655,12 +8831,12 @@
     },
     {
      "cls": "Cystobasidiomycetes",
-     "organism": "Cystobasidium minutum MCA 4210",
-     "accession": "GCA_039999085.1",
-     "read_type": "short-read",
-     "n50_kb": 1853.4,
-     "busco": 89.8,
-     "repicked": false,
+     "organism": "Cystobasidium tubakii",
+     "accession": "GCA_024345325.1",
+     "read_type": "other",
+     "n50_kb": 5242.9,
+     "busco": 90.19,
+     "repicked": true,
      "refill": false
     },
     {
@@ -8681,6 +8857,16 @@
      "n50_kb": 9859.0,
      "busco": 77.65,
      "repicked": false,
+     "refill": false
+    },
+    {
+     "cls": "Geminibasidiomycetes",
+     "organism": "Basidioascus undulatus",
+     "accession": "GCA_055755435.1",
+     "read_type": "HiFi",
+     "n50_kb": 2282.9,
+     "busco": 89.8,
+     "repicked": true,
      "refill": false
     },
     {
@@ -8729,7 +8915,7 @@
      "accession": "GCA_023105745.2",
      "read_type": "HiFi",
      "n50_kb": 37086.1,
-     "busco": null,
+     "busco": 88.62,
      "repicked": true,
      "refill": false
     },
@@ -8755,22 +8941,22 @@
     },
     {
      "cls": "Wallemiomycetes",
-     "organism": "Wallemia ichthyophaga EXF-994",
-     "accession": "GCA_000400465.1",
-     "read_type": "short-read",
-     "n50_kb": 346.9,
-     "busco": 80.78,
-     "repicked": false,
+     "organism": "Wallemia mellicola",
+     "accession": "GCA_982436725.1",
+     "read_type": "ONT",
+     "n50_kb": 627.7,
+     "busco": 82.75,
+     "repicked": true,
      "refill": false
     },
     {
      "cls": "Blastocladiomycetes",
-     "organism": "Allomyces arbusculus",
-     "accession": "GCA_027604705.1",
-     "read_type": "short-read",
-     "n50_kb": 162.3,
-     "busco": 79.61,
-     "repicked": false,
+     "organism": "Sorochytrium milnesiophthora",
+     "accession": "GCA_051624525.1",
+     "read_type": "ONT",
+     "n50_kb": 427.4,
+     "busco": 83.92,
+     "repicked": true,
      "refill": false
     },
     {
@@ -8789,7 +8975,7 @@
      "accession": "GCA_051363225.1",
      "read_type": "HiFi",
      "n50_kb": 1415.8,
-     "busco": null,
+     "busco": 81.57,
      "repicked": true,
      "refill": false
     },
@@ -8799,18 +8985,18 @@
      "accession": "GCA_052426225.1",
      "read_type": "HiFi",
      "n50_kb": 2525.0,
-     "busco": null,
+     "busco": 81.96,
      "repicked": true,
      "refill": false
     },
     {
      "cls": "Kickxellomycetes",
-     "organism": "Coemansia sp. RSA 986",
-     "accession": "GCA_027577295.1",
-     "read_type": "short-read",
-     "n50_kb": 171.0,
-     "busco": 87.84,
-     "repicked": false,
+     "organism": "Coemansia spiralis",
+     "accession": "GCA_025766305.1",
+     "read_type": "other",
+     "n50_kb": 991.1,
+     "busco": 89.02,
+     "repicked": true,
      "refill": false
     },
     {
@@ -8826,11 +9012,11 @@
     {
      "cls": "Umbelopsidomycetes",
      "organism": "Umbelopsis vinacea",
-     "accession": "GCA_016758895.1",
-     "read_type": "CLR",
-     "n50_kb": 1328.1,
-     "busco": 93.72,
-     "repicked": false,
+     "accession": "GCA_977110975.1",
+     "read_type": "ONT",
+     "n50_kb": 1877.2,
+     "busco": 94.9,
+     "repicked": true,
      "refill": false
     },
     {
@@ -8839,7 +9025,7 @@
      "accession": "GCA_016946835.1",
      "read_type": "other",
      "n50_kb": 1031.8,
-     "busco": null,
+     "busco": 85.89,
      "repicked": true,
      "refill": false
     },
@@ -8866,11 +9052,11 @@
     {
      "cls": "Tetraphidopsida",
      "organism": "Tetraphis pellucida",
-     "accession": "GCA_050084375.1",
-     "read_type": "ONT",
-     "n50_kb": 19709.2,
-     "busco": 93.72,
-     "repicked": false,
+     "accession": "GCA_043381265.1",
+     "read_type": "HiFi",
+     "n50_kb": 46603.9,
+     "busco": 94.9,
+     "repicked": true,
      "refill": false
     },
     {
@@ -8904,6 +9090,16 @@
      "refill": false
     },
     {
+     "cls": "Xanthophyceae",
+     "organism": "Tribonema minus",
+     "accession": "GCA_017506865.1",
+     "read_type": "other",
+     "n50_kb": 768.6,
+     "busco": 74.91,
+     "repicked": true,
+     "refill": false
+    },
+    {
      "cls": "Melosirophyceae",
      "organism": "Paralia guyana",
      "accession": "GCA_041146295.1",
@@ -8924,12 +9120,22 @@
      "refill": false
     },
     {
+     "cls": "Variosea",
+     "organism": "Planoprotostelium fungivorum",
+     "accession": "GCA_003024175.1",
+     "read_type": "other",
+     "n50_kb": 115.2,
+     "busco": 80.39,
+     "repicked": true,
+     "refill": false
+    },
+    {
      "cls": "Saprolegniomycetes",
      "organism": "Aphanomyces cochlioides",
      "accession": "GCA_019828595.1",
      "read_type": "ONT",
      "n50_kb": 2604.0,
-     "busco": null,
+     "busco": 83.53,
      "repicked": true,
      "refill": false
     },
@@ -8939,18 +9145,28 @@
      "accession": "GCA_036784855.1",
      "read_type": "ONT",
      "n50_kb": 256.6,
-     "busco": null,
+     "busco": 74.9,
+     "repicked": true,
+     "refill": true
+    },
+    {
+     "cls": "Chlorarachniophyceae",
+     "organism": "Amorphochlora amoebiformis",
+     "accession": "GCA_054601695.1",
+     "read_type": "ONT",
+     "n50_kb": 693.0,
+     "busco": 51.37,
      "repicked": true,
      "refill": true
     },
     {
      "cls": "Eustigmatophyceae",
      "organism": "Nannochloropsis oceanica",
-     "accession": "GCA_051622145.2",
-     "read_type": "CLR",
-     "n50_kb": 1080.0,
-     "busco": 84.7,
-     "repicked": false,
+     "accession": "GCA_041531705.1",
+     "read_type": "HiFi",
+     "n50_kb": 1180.6,
+     "busco": 65.88,
+     "repicked": true,
      "refill": true
     },
     {
@@ -8985,12 +9201,12 @@
     },
     {
      "cls": "Pezizomycetes",
-     "organism": "Morchella sextelata",
-     "accession": "GCA_059756815.1",
-     "read_type": "PacBio (unresolved)",
-     "n50_kb": 1942.4,
-     "busco": 98.0,
-     "repicked": false,
+     "organism": "Tuber panzhihuanense",
+     "accession": "GCA_050495735.1",
+     "read_type": "HiFi",
+     "n50_kb": 7330.1,
+     "busco": 94.12,
+     "repicked": true,
      "refill": true
     },
     {
@@ -8999,7 +9215,7 @@
      "accession": "GCA_025201365.1",
      "read_type": "other",
      "n50_kb": 741.3,
-     "busco": null,
+     "busco": 91.77,
      "repicked": true,
      "refill": true
     }
@@ -9169,7 +9385,7 @@
      "accession": "GCA_061259985.1",
      "read_type": "HiFi",
      "n50_kb": 15511.7,
-     "busco": null,
+     "busco": 98.43,
      "repicked": true,
      "refill": false
     },
@@ -9189,7 +9405,7 @@
      "accession": "GCA_047678235.1",
      "read_type": "ONT",
      "n50_kb": 2136.7,
-     "busco": null,
+     "busco": 96.47,
      "repicked": true,
      "refill": false
     },
@@ -9409,7 +9625,7 @@
      "accession": "GCA_057556755.1",
      "read_type": "HiFi",
      "n50_kb": 7468.1,
-     "busco": null,
+     "busco": 82.35,
      "repicked": true,
      "refill": false
     },
@@ -9429,7 +9645,7 @@
      "accession": "GCA_030141605.1",
      "read_type": "ONT",
      "n50_kb": 296.1,
-     "busco": null,
+     "busco": 90.2,
      "repicked": true,
      "refill": false
     },
@@ -9439,7 +9655,7 @@
      "accession": "GCA_019054805.1",
      "read_type": "ONT",
      "n50_kb": 6365.4,
-     "busco": null,
+     "busco": 90.98,
      "repicked": true,
      "refill": false
     },
@@ -9479,7 +9695,7 @@
      "accession": "GCA_018127085.1",
      "read_type": "ONT",
      "n50_kb": 505.4,
-     "busco": null,
+     "busco": 89.41,
      "repicked": true,
      "refill": false
     },
@@ -9529,7 +9745,7 @@
      "accession": "GCA_055755435.1",
      "read_type": "HiFi",
      "n50_kb": 2282.9,
-     "busco": null,
+     "busco": 89.8,
      "repicked": true,
      "refill": false
     },
@@ -9549,7 +9765,7 @@
      "accession": "GCA_023105745.2",
      "read_type": "HiFi",
      "n50_kb": 37086.1,
-     "busco": null,
+     "busco": 88.62,
      "repicked": true,
      "refill": false
     },
@@ -9559,7 +9775,7 @@
      "accession": "GCA_982436725.1",
      "read_type": "ONT",
      "n50_kb": 627.7,
-     "busco": null,
+     "busco": 82.75,
      "repicked": true,
      "refill": false
     },
@@ -9569,7 +9785,7 @@
      "accession": "GCA_051624525.1",
      "read_type": "ONT",
      "n50_kb": 427.4,
-     "busco": null,
+     "busco": 83.92,
      "repicked": true,
      "refill": false
     },
@@ -9579,7 +9795,7 @@
      "accession": "GCA_051363225.1",
      "read_type": "HiFi",
      "n50_kb": 1415.8,
-     "busco": null,
+     "busco": 81.57,
      "repicked": true,
      "refill": false
     },
@@ -9589,7 +9805,7 @@
      "accession": "GCA_052426225.1",
      "read_type": "HiFi",
      "n50_kb": 2525.0,
-     "busco": null,
+     "busco": 81.96,
      "repicked": true,
      "refill": false
     },
@@ -9599,7 +9815,7 @@
      "accession": "GCA_977110975.1",
      "read_type": "ONT",
      "n50_kb": 1877.2,
-     "busco": null,
+     "busco": 94.9,
      "repicked": true,
      "refill": false
     },
@@ -9609,7 +9825,7 @@
      "accession": "GCA_043381265.1",
      "read_type": "HiFi",
      "n50_kb": 46603.9,
-     "busco": null,
+     "busco": 94.9,
      "repicked": true,
      "refill": false
     },
@@ -9699,7 +9915,7 @@
      "accession": "GCA_019828595.1",
      "read_type": "ONT",
      "n50_kb": 2604.0,
-     "busco": null,
+     "busco": 83.53,
      "repicked": true,
      "refill": false
     },
@@ -9709,7 +9925,7 @@
      "accession": "GCA_036784855.1",
      "read_type": "ONT",
      "n50_kb": 256.6,
-     "busco": null,
+     "busco": 74.9,
      "repicked": true,
      "refill": true
     },
@@ -9719,7 +9935,7 @@
      "accession": "GCA_054601695.1",
      "read_type": "ONT",
      "n50_kb": 693.0,
-     "busco": null,
+     "busco": 51.37,
      "repicked": true,
      "refill": true
     },
@@ -9729,7 +9945,7 @@
      "accession": "GCA_041531705.1",
      "read_type": "HiFi",
      "n50_kb": 1180.6,
-     "busco": null,
+     "busco": 65.88,
      "repicked": true,
      "refill": true
     },
@@ -9739,7 +9955,7 @@
      "accession": "GCA_050495735.1",
      "read_type": "HiFi",
      "n50_kb": 7330.1,
-     "busco": null,
+     "busco": 94.12,
      "repicked": true,
      "refill": true
     }
@@ -9754,9 +9970,9 @@
    "n_cand_ncbi": 50,
    "n_cand_lit": 3,
    "n_models": 5,
-   "n_gap": 29,
-   "n_gap_repicked": 4,
-   "n_refilled": 0,
+   "n_gap": 35,
+   "n_gap_repicked": 12,
+   "n_refilled": 1,
    "cand_classes_lost": [
     "Aphelidea",
     "Charophyceae",
@@ -9769,11 +9985,10 @@
     "Malawimonadea",
     "Mesostigmatophyceae",
     "Palmophyllophyceae",
-    "Pezizomycetes",
     "Zoopagomycetes"
    ],
-   "n_total": 82,
-   "classes_covered": 147,
+   "n_total": 88,
+   "classes_covered": 153,
    "cand_dropped": [
     "Adiantum capillus-veneris",
     "Alsophila spinulosa",
@@ -9814,8 +10029,6 @@
    "gap_unfilled": [
     "Palaeacanthocephala",
     "Branchiopoda",
-    "Diplura",
-    "Merostomata",
     "Ostracoda",
     "Pauropoda",
     "Protura",
@@ -9830,7 +10043,6 @@
     "Udeonychophora",
     "Uniplacotomia",
     "Priapulimorpha",
-    "Eurotatoria",
     "Pararotatoria",
     "Alloascoideomycetes",
     "Arthoniomycetes",
@@ -9855,7 +10067,6 @@
     "Classiculomycetes",
     "Cystobasidiomycetes",
     "Exobasidiomycetes",
-    "Geminibasidiomycetes",
     "Mixiomycetes",
     "Moniliellomycetes",
     "Peribolosporomycetes",
@@ -9870,7 +10081,6 @@
     "Hyaloraphidiomycetes",
     "Monoblepharidomycetes",
     "Endogonomycetes",
-    "Umbelopsidomycetes",
     "Neocallimastigomycetes",
     "Olpidiomycetes",
     "Sanchytriomycetes",
@@ -9926,6 +10136,16 @@
      "refill": false
     },
     {
+     "cls": "Diplura",
+     "organism": "Occasjapyx japonicus",
+     "accession": "GCA_061259985.1",
+     "read_type": "HiFi",
+     "n50_kb": 15511.7,
+     "busco": 98.43,
+     "repicked": true,
+     "refill": false
+    },
+    {
      "cls": "Ichthyostraca",
      "organism": "Raillietiella orientalis",
      "accession": "GCA_036172245.1",
@@ -9933,6 +10153,16 @@
      "n50_kb": 3222.7,
      "busco": 91.37,
      "repicked": false,
+     "refill": false
+    },
+    {
+     "cls": "Merostomata",
+     "organism": "Limulus polyphemus",
+     "accession": "GCA_047678235.1",
+     "read_type": "ONT",
+     "n50_kb": 2136.7,
+     "busco": 96.47,
+     "repicked": true,
      "refill": false
     },
     {
@@ -10077,12 +10307,12 @@
     },
     {
      "cls": "Hexactinellida",
-     "organism": "Bolosoma cyanae",
-     "accession": "GCA_964258925.1",
+     "organism": "Farrea occa",
+     "accession": "GCA_057556755.1",
      "read_type": "HiFi",
-     "n50_kb": 1079.3,
-     "busco": 81.96,
-     "repicked": false,
+     "n50_kb": 7468.1,
+     "busco": 82.35,
+     "repicked": true,
      "refill": false
     },
     {
@@ -10093,6 +10323,16 @@
      "n50_kb": 1297.4,
      "busco": 94.9,
      "repicked": false,
+     "refill": false
+    },
+    {
+     "cls": "Eurotatoria",
+     "organism": "Brachionus manjavacas",
+     "accession": "GCA_019054805.1",
+     "read_type": "ONT",
+     "n50_kb": 6365.4,
+     "busco": 90.98,
+     "repicked": true,
      "refill": false
     },
     {
@@ -10136,6 +10376,16 @@
      "refill": false
     },
     {
+     "cls": "Geminibasidiomycetes",
+     "organism": "Basidioascus undulatus",
+     "accession": "GCA_055755435.1",
+     "read_type": "HiFi",
+     "n50_kb": 2282.9,
+     "busco": 89.8,
+     "repicked": true,
+     "refill": false
+    },
+    {
      "cls": "Malasseziomycetes",
      "organism": "Malassezia pachydermatis",
      "accession": "GCA_047368035.1",
@@ -10151,7 +10401,7 @@
      "accession": "GCA_023105745.2",
      "read_type": "HiFi",
      "n50_kb": 37086.1,
-     "busco": null,
+     "busco": 88.62,
      "repicked": true,
      "refill": false
     },
@@ -10161,7 +10411,7 @@
      "accession": "GCA_051363225.1",
      "read_type": "HiFi",
      "n50_kb": 1415.8,
-     "busco": null,
+     "busco": 81.57,
      "repicked": true,
      "refill": false
     },
@@ -10171,18 +10421,28 @@
      "accession": "GCA_052426225.1",
      "read_type": "HiFi",
      "n50_kb": 2525.0,
-     "busco": null,
+     "busco": 81.96,
+     "repicked": true,
+     "refill": false
+    },
+    {
+     "cls": "Umbelopsidomycetes",
+     "organism": "Umbelopsis vinacea",
+     "accession": "GCA_977110975.1",
+     "read_type": "ONT",
+     "n50_kb": 1877.2,
+     "busco": 94.9,
      "repicked": true,
      "refill": false
     },
     {
      "cls": "Tetraphidopsida",
      "organism": "Tetraphis pellucida",
-     "accession": "GCA_050084375.1",
-     "read_type": "ONT",
-     "n50_kb": 19709.2,
-     "busco": 93.72,
-     "repicked": false,
+     "accession": "GCA_043381265.1",
+     "read_type": "HiFi",
+     "n50_kb": 46603.9,
+     "busco": 94.9,
+     "repicked": true,
      "refill": false
     },
     {
@@ -10191,9 +10451,19 @@
      "accession": "GCA_019828595.1",
      "read_type": "ONT",
      "n50_kb": 2604.0,
-     "busco": null,
+     "busco": 83.53,
      "repicked": true,
      "refill": false
+    },
+    {
+     "cls": "Pezizomycetes",
+     "organism": "Tuber panzhihuanense",
+     "accession": "GCA_050495735.1",
+     "read_type": "HiFi",
+     "n50_kb": 7330.1,
+     "busco": 94.12,
+     "repicked": true,
+     "refill": true
     }
    ]
   },
@@ -10320,7 +10590,7 @@
      "accession": "GCA_061259985.1",
      "read_type": "HiFi",
      "n50_kb": 15511.7,
-     "busco": null,
+     "busco": 98.43,
      "repicked": true,
      "refill": false
     },
@@ -10340,7 +10610,7 @@
      "accession": "GCA_047678235.1",
      "read_type": "ONT",
      "n50_kb": 2136.7,
-     "busco": null,
+     "busco": 96.47,
      "repicked": true,
      "refill": false
     },
@@ -10620,7 +10890,7 @@
      "accession": "GCA_057556755.1",
      "read_type": "HiFi",
      "n50_kb": 7468.1,
-     "busco": null,
+     "busco": 82.35,
      "repicked": true,
      "refill": false
     },
@@ -10640,7 +10910,7 @@
      "accession": "GCA_030141605.1",
      "read_type": "ONT",
      "n50_kb": 296.1,
-     "busco": null,
+     "busco": 90.2,
      "repicked": true,
      "refill": false
     },
@@ -10650,7 +10920,7 @@
      "accession": "GCA_019054805.1",
      "read_type": "ONT",
      "n50_kb": 6365.4,
-     "busco": null,
+     "busco": 90.98,
      "repicked": true,
      "refill": false
     },
@@ -10700,7 +10970,7 @@
      "accession": "GCA_026023805.1",
      "read_type": "other",
      "n50_kb": 1285.2,
-     "busco": null,
+     "busco": 94.9,
      "repicked": true,
      "refill": false
     },
@@ -10790,7 +11060,7 @@
      "accession": "GCA_018127085.1",
      "read_type": "ONT",
      "n50_kb": 505.4,
-     "busco": null,
+     "busco": 89.41,
      "repicked": true,
      "refill": false
     },
@@ -10870,7 +11140,7 @@
      "accession": "GCA_002104905.1",
      "read_type": "other",
      "n50_kb": 106.0,
-     "busco": null,
+     "busco": 95.69,
      "repicked": true,
      "refill": false
     },
@@ -10910,7 +11180,7 @@
      "accession": "GCA_024345325.1",
      "read_type": "other",
      "n50_kb": 5242.9,
-     "busco": null,
+     "busco": 90.19,
      "repicked": true,
      "refill": false
     },
@@ -10940,7 +11210,7 @@
      "accession": "GCA_055755435.1",
      "read_type": "HiFi",
      "n50_kb": 2282.9,
-     "busco": null,
+     "busco": 89.8,
      "repicked": true,
      "refill": false
     },
@@ -10990,7 +11260,7 @@
      "accession": "GCA_023105745.2",
      "read_type": "HiFi",
      "n50_kb": 37086.1,
-     "busco": null,
+     "busco": 88.62,
      "repicked": true,
      "refill": false
     },
@@ -11020,7 +11290,7 @@
      "accession": "GCA_982436725.1",
      "read_type": "ONT",
      "n50_kb": 627.7,
-     "busco": null,
+     "busco": 82.75,
      "repicked": true,
      "refill": false
     },
@@ -11030,7 +11300,7 @@
      "accession": "GCA_051624525.1",
      "read_type": "ONT",
      "n50_kb": 427.4,
-     "busco": null,
+     "busco": 83.92,
      "repicked": true,
      "refill": false
     },
@@ -11060,7 +11330,7 @@
      "accession": "GCA_051363225.1",
      "read_type": "HiFi",
      "n50_kb": 1415.8,
-     "busco": null,
+     "busco": 81.57,
      "repicked": true,
      "refill": false
     },
@@ -11080,7 +11350,7 @@
      "accession": "GCA_052426225.1",
      "read_type": "HiFi",
      "n50_kb": 2525.0,
-     "busco": null,
+     "busco": 81.96,
      "repicked": true,
      "refill": false
     },
@@ -11090,7 +11360,7 @@
      "accession": "GCA_025766305.1",
      "read_type": "other",
      "n50_kb": 991.1,
-     "busco": null,
+     "busco": 89.02,
      "repicked": true,
      "refill": false
     },
@@ -11130,7 +11400,7 @@
      "accession": "GCA_977110975.1",
      "read_type": "ONT",
      "n50_kb": 1877.2,
-     "busco": null,
+     "busco": 94.9,
      "repicked": true,
      "refill": false
     },
@@ -11140,7 +11410,7 @@
      "accession": "GCA_016946835.1",
      "read_type": "other",
      "n50_kb": 1031.8,
-     "busco": null,
+     "busco": 85.89,
      "repicked": true,
      "refill": false
     },
@@ -11220,7 +11490,7 @@
      "accession": "GCA_043381265.1",
      "read_type": "HiFi",
      "n50_kb": 46603.9,
-     "busco": null,
+     "busco": 94.9,
      "repicked": true,
      "refill": false
     },
@@ -11320,7 +11590,7 @@
      "accession": "GCA_017506865.1",
      "read_type": "other",
      "n50_kb": 768.6,
-     "busco": null,
+     "busco": 74.91,
      "repicked": true,
      "refill": false
     },
@@ -11360,7 +11630,7 @@
      "accession": "GCA_019918135.1",
      "read_type": "other",
      "n50_kb": 143.0,
-     "busco": null,
+     "busco": 36.86,
      "repicked": true,
      "refill": false
     },
@@ -11430,7 +11700,7 @@
      "accession": "GCA_055256115.1",
      "read_type": "other",
      "n50_kb": 12.3,
-     "busco": null,
+     "busco": 30.19,
      "repicked": true,
      "refill": false
     },
@@ -11450,7 +11720,7 @@
      "accession": "GCA_003024175.1",
      "read_type": "other",
      "n50_kb": 115.2,
-     "busco": null,
+     "busco": 80.39,
      "repicked": true,
      "refill": false
     },
@@ -11470,7 +11740,7 @@
      "accession": "GCA_019828595.1",
      "read_type": "ONT",
      "n50_kb": 2604.0,
-     "busco": null,
+     "busco": 83.53,
      "repicked": true,
      "refill": false
     },
@@ -11490,7 +11760,7 @@
      "accession": "GCA_036784855.1",
      "read_type": "ONT",
      "n50_kb": 256.6,
-     "busco": null,
+     "busco": 74.9,
      "repicked": true,
      "refill": true
     },
@@ -11510,7 +11780,7 @@
      "accession": "GCA_054601695.1",
      "read_type": "ONT",
      "n50_kb": 693.0,
-     "busco": null,
+     "busco": 51.37,
      "repicked": true,
      "refill": true
     },
@@ -11540,7 +11810,7 @@
      "accession": "GCA_059052045.1",
      "read_type": "ONT",
      "n50_kb": 984.0,
-     "busco": null,
+     "busco": 70.98,
      "repicked": true,
      "refill": true
     },
@@ -11550,7 +11820,7 @@
      "accession": "GCA_041531705.1",
      "read_type": "HiFi",
      "n50_kb": 1180.6,
-     "busco": null,
+     "busco": 65.88,
      "repicked": true,
      "refill": true
     },
@@ -11670,7 +11940,7 @@
      "accession": "GCA_050495735.1",
      "read_type": "HiFi",
      "n50_kb": 7330.1,
-     "busco": null,
+     "busco": 94.12,
      "repicked": true,
      "refill": true
     },
@@ -11690,7 +11960,7 @@
      "accession": "GCA_054907475.1",
      "read_type": "HiFi",
      "n50_kb": 1482.4,
-     "busco": null,
+     "busco": 87.84,
      "repicked": true,
      "refill": true
     },
@@ -11700,7 +11970,7 @@
      "accession": "GCA_025201365.1",
      "read_type": "other",
      "n50_kb": 741.3,
-     "busco": null,
+     "busco": 91.77,
      "repicked": true,
      "refill": true
     },
@@ -11710,7 +11980,7 @@
      "accession": "GCA_037447655.1",
      "read_type": "ONT",
      "n50_kb": 79.2,
-     "busco": null,
+     "busco": 73.34,
      "repicked": true,
      "refill": true
     }
@@ -11725,20 +11995,19 @@
    "n_cand_ncbi": 29,
    "n_cand_lit": 3,
    "n_models": 5,
-   "n_gap": 98,
-   "n_gap_repicked": 11,
-   "n_refilled": 17,
+   "n_gap": 103,
+   "n_gap_repicked": 29,
+   "n_refilled": 18,
    "cand_classes_lost": [
     "Charophyceae",
-    "Chlorarachniophyceae",
     "Ginkgoopsida",
     "Klebsormidiophyceae",
     "Malawimonadea",
     "Palmophyllophyceae",
     "Zygnematophyceae"
    ],
-   "n_total": 130,
-   "classes_covered": 205,
+   "n_total": 135,
+   "classes_covered": 210,
    "cand_dropped": [
     "Adiantum capillus-veneris",
     "Alsophila spinulosa",
@@ -11800,7 +12069,6 @@
     "Gymnosphaera denticulata"
    ],
    "gap_unfilled": [
-    "Diplura",
     "Ostracoda",
     "Pauropoda",
     "Protura",
@@ -11810,7 +12078,6 @@
     "Neolectomycetes",
     "Atractiellomycetes",
     "Classiculomycetes",
-    "Geminibasidiomycetes",
     "Caulochytriomycetes",
     "Dimargaritomycetes",
     "Monoblepharidomycetes",
@@ -11826,7 +12093,6 @@
     "Phaeothamniophyceae",
     "Pinguiophyceae",
     "Synurophyceae",
-    "Xanthophyceae",
     "Marosporida",
     "Coscinodiscophyceae",
     "Imbricatea",
@@ -11837,7 +12103,6 @@
     "Phyllopharyngea",
     "Ascetosporea",
     "Anisonemea",
-    "Variosea",
     "Selenaionea"
    ],
    "gap_list": [
@@ -11882,6 +12147,16 @@
      "refill": false
     },
     {
+     "cls": "Diplura",
+     "organism": "Occasjapyx japonicus",
+     "accession": "GCA_061259985.1",
+     "read_type": "HiFi",
+     "n50_kb": 15511.7,
+     "busco": 98.43,
+     "repicked": true,
+     "refill": false
+    },
+    {
      "cls": "Ichthyostraca",
      "organism": "Raillietiella orientalis",
      "accession": "GCA_036172245.1",
@@ -11893,12 +12168,12 @@
     },
     {
      "cls": "Merostomata",
-     "organism": "Carcinoscorpius rotundicauda",
-     "accession": "GCA_011833715.1",
-     "read_type": "CLR",
-     "n50_kb": 7608.0,
-     "busco": 95.29,
-     "repicked": false,
+     "organism": "Limulus polyphemus",
+     "accession": "GCA_047678235.1",
+     "read_type": "ONT",
+     "n50_kb": 2136.7,
+     "busco": 96.47,
+     "repicked": true,
      "refill": false
     },
     {
@@ -12133,12 +12408,12 @@
     },
     {
      "cls": "Hexactinellida",
-     "organism": "Bolosoma cyanae",
-     "accession": "GCA_964258925.1",
+     "organism": "Farrea occa",
+     "accession": "GCA_057556755.1",
      "read_type": "HiFi",
-     "n50_kb": 1079.3,
-     "busco": 81.96,
-     "repicked": false,
+     "n50_kb": 7468.1,
+     "busco": 82.35,
+     "repicked": true,
      "refill": false
     },
     {
@@ -12153,22 +12428,22 @@
     },
     {
      "cls": "Priapulimorpha",
-     "organism": "Halicryptus spinulosus",
-     "accession": "GCA_062075710.1",
-     "read_type": "CLR",
-     "n50_kb": 1027.2,
-     "busco": 96.07000000000001,
-     "repicked": false,
+     "organism": "Tubiluchus corallicola",
+     "accession": "GCA_030141605.1",
+     "read_type": "ONT",
+     "n50_kb": 296.1,
+     "busco": 90.2,
+     "repicked": true,
      "refill": false
     },
     {
      "cls": "Eurotatoria",
-     "organism": "Adineta vaga",
-     "accession": "GCA_021613535.1",
-     "read_type": "no tech recorded",
-     "n50_kb": 14694.4,
-     "busco": 87.84,
-     "repicked": false,
+     "organism": "Brachionus manjavacas",
+     "accession": "GCA_019054805.1",
+     "read_type": "ONT",
+     "n50_kb": 6365.4,
+     "busco": 90.98,
+     "repicked": true,
      "refill": false
     },
     {
@@ -12207,7 +12482,7 @@
      "accession": "GCA_026023805.1",
      "read_type": "other",
      "n50_kb": 1285.2,
-     "busco": null,
+     "busco": 94.9,
      "repicked": true,
      "refill": false
     },
@@ -12277,7 +12552,7 @@
      "accession": "GCA_018127085.1",
      "read_type": "ONT",
      "n50_kb": 505.4,
-     "busco": null,
+     "busco": 89.41,
      "repicked": true,
      "refill": false
     },
@@ -12357,7 +12632,7 @@
      "accession": "GCA_002104905.1",
      "read_type": "other",
      "n50_kb": 106.0,
-     "busco": null,
+     "busco": 95.69,
      "repicked": true,
      "refill": false
     },
@@ -12373,12 +12648,12 @@
     },
     {
      "cls": "Cystobasidiomycetes",
-     "organism": "Cystobasidium minutum MCA 4210",
-     "accession": "GCA_039999085.1",
-     "read_type": "short-read",
-     "n50_kb": 1853.4,
-     "busco": 89.8,
-     "repicked": false,
+     "organism": "Cystobasidium tubakii",
+     "accession": "GCA_024345325.1",
+     "read_type": "other",
+     "n50_kb": 5242.9,
+     "busco": 90.19,
+     "repicked": true,
      "refill": false
     },
     {
@@ -12399,6 +12674,16 @@
      "n50_kb": 9859.0,
      "busco": 77.65,
      "repicked": false,
+     "refill": false
+    },
+    {
+     "cls": "Geminibasidiomycetes",
+     "organism": "Basidioascus undulatus",
+     "accession": "GCA_055755435.1",
+     "read_type": "HiFi",
+     "n50_kb": 2282.9,
+     "busco": 89.8,
+     "repicked": true,
      "refill": false
     },
     {
@@ -12447,7 +12732,7 @@
      "accession": "GCA_023105745.2",
      "read_type": "HiFi",
      "n50_kb": 37086.1,
-     "busco": null,
+     "busco": 88.62,
      "repicked": true,
      "refill": false
     },
@@ -12473,22 +12758,22 @@
     },
     {
      "cls": "Wallemiomycetes",
-     "organism": "Wallemia ichthyophaga EXF-994",
-     "accession": "GCA_000400465.1",
-     "read_type": "short-read",
-     "n50_kb": 346.9,
-     "busco": 80.78,
-     "repicked": false,
+     "organism": "Wallemia mellicola",
+     "accession": "GCA_982436725.1",
+     "read_type": "ONT",
+     "n50_kb": 627.7,
+     "busco": 82.75,
+     "repicked": true,
      "refill": false
     },
     {
      "cls": "Blastocladiomycetes",
-     "organism": "Allomyces arbusculus",
-     "accession": "GCA_027604705.1",
-     "read_type": "short-read",
-     "n50_kb": 162.3,
-     "busco": 79.61,
-     "repicked": false,
+     "organism": "Sorochytrium milnesiophthora",
+     "accession": "GCA_051624525.1",
+     "read_type": "ONT",
+     "n50_kb": 427.4,
+     "busco": 83.92,
+     "repicked": true,
      "refill": false
     },
     {
@@ -12507,7 +12792,7 @@
      "accession": "GCA_051363225.1",
      "read_type": "HiFi",
      "n50_kb": 1415.8,
-     "busco": null,
+     "busco": 81.57,
      "repicked": true,
      "refill": false
     },
@@ -12517,18 +12802,18 @@
      "accession": "GCA_052426225.1",
      "read_type": "HiFi",
      "n50_kb": 2525.0,
-     "busco": null,
+     "busco": 81.96,
      "repicked": true,
      "refill": false
     },
     {
      "cls": "Kickxellomycetes",
-     "organism": "Coemansia sp. RSA 986",
-     "accession": "GCA_027577295.1",
-     "read_type": "short-read",
-     "n50_kb": 171.0,
-     "busco": 87.84,
-     "repicked": false,
+     "organism": "Coemansia spiralis",
+     "accession": "GCA_025766305.1",
+     "read_type": "other",
+     "n50_kb": 991.1,
+     "busco": 89.02,
+     "repicked": true,
      "refill": false
     },
     {
@@ -12544,11 +12829,11 @@
     {
      "cls": "Umbelopsidomycetes",
      "organism": "Umbelopsis vinacea",
-     "accession": "GCA_016758895.1",
-     "read_type": "CLR",
-     "n50_kb": 1328.1,
-     "busco": 93.72,
-     "repicked": false,
+     "accession": "GCA_977110975.1",
+     "read_type": "ONT",
+     "n50_kb": 1877.2,
+     "busco": 94.9,
+     "repicked": true,
      "refill": false
     },
     {
@@ -12557,7 +12842,7 @@
      "accession": "GCA_016946835.1",
      "read_type": "other",
      "n50_kb": 1031.8,
-     "busco": null,
+     "busco": 85.89,
      "repicked": true,
      "refill": false
     },
@@ -12584,11 +12869,11 @@
     {
      "cls": "Tetraphidopsida",
      "organism": "Tetraphis pellucida",
-     "accession": "GCA_050084375.1",
-     "read_type": "ONT",
-     "n50_kb": 19709.2,
-     "busco": 93.72,
-     "repicked": false,
+     "accession": "GCA_043381265.1",
+     "read_type": "HiFi",
+     "n50_kb": 46603.9,
+     "busco": 94.9,
+     "repicked": true,
      "refill": false
     },
     {
@@ -12622,6 +12907,16 @@
      "refill": false
     },
     {
+     "cls": "Xanthophyceae",
+     "organism": "Tribonema minus",
+     "accession": "GCA_017506865.1",
+     "read_type": "other",
+     "n50_kb": 768.6,
+     "busco": 74.91,
+     "repicked": true,
+     "refill": false
+    },
+    {
      "cls": "Melosirophyceae",
      "organism": "Paralia guyana",
      "accession": "GCA_041146295.1",
@@ -12642,12 +12937,22 @@
      "refill": false
     },
     {
+     "cls": "Variosea",
+     "organism": "Planoprotostelium fungivorum",
+     "accession": "GCA_003024175.1",
+     "read_type": "other",
+     "n50_kb": 115.2,
+     "busco": 80.39,
+     "repicked": true,
+     "refill": false
+    },
+    {
      "cls": "Saprolegniomycetes",
      "organism": "Aphanomyces cochlioides",
      "accession": "GCA_019828595.1",
      "read_type": "ONT",
      "n50_kb": 2604.0,
-     "busco": null,
+     "busco": 83.53,
      "repicked": true,
      "refill": false
     },
@@ -12667,7 +12972,17 @@
      "accession": "GCA_036784855.1",
      "read_type": "ONT",
      "n50_kb": 256.6,
-     "busco": null,
+     "busco": 74.9,
+     "repicked": true,
+     "refill": true
+    },
+    {
+     "cls": "Chlorarachniophyceae",
+     "organism": "Amorphochlora amoebiformis",
+     "accession": "GCA_054601695.1",
+     "read_type": "ONT",
+     "n50_kb": 693.0,
+     "busco": 51.37,
      "repicked": true,
      "refill": true
     },
@@ -12693,22 +13008,22 @@
     },
     {
      "cls": "Echinamoebida",
-     "organism": "Vermamoeba vermiformis",
-     "accession": "GCA_020696425.1",
-     "read_type": "ONT+short",
-     "n50_kb": 527.1,
-     "busco": 89.8,
-     "repicked": false,
+     "organism": "Echinamoeba silvestris",
+     "accession": "GCA_059052045.1",
+     "read_type": "ONT",
+     "n50_kb": 984.0,
+     "busco": 70.98,
+     "repicked": true,
      "refill": true
     },
     {
      "cls": "Eustigmatophyceae",
      "organism": "Nannochloropsis oceanica",
-     "accession": "GCA_051622145.2",
-     "read_type": "CLR",
-     "n50_kb": 1080.0,
-     "busco": 84.7,
-     "repicked": false,
+     "accession": "GCA_041531705.1",
+     "read_type": "HiFi",
+     "n50_kb": 1180.6,
+     "busco": 65.88,
+     "repicked": true,
      "refill": true
     },
     {
@@ -12783,12 +13098,12 @@
     },
     {
      "cls": "Pezizomycetes",
-     "organism": "Morchella sextelata",
-     "accession": "GCA_059756815.1",
-     "read_type": "PacBio (unresolved)",
-     "n50_kb": 1942.4,
-     "busco": 98.0,
-     "repicked": false,
+     "organism": "Tuber panzhihuanense",
+     "accession": "GCA_050495735.1",
+     "read_type": "HiFi",
+     "n50_kb": 7330.1,
+     "busco": 94.12,
+     "repicked": true,
      "refill": true
     },
     {
@@ -12807,7 +13122,7 @@
      "accession": "GCA_054907475.1",
      "read_type": "HiFi",
      "n50_kb": 1482.4,
-     "busco": null,
+     "busco": 87.84,
      "repicked": true,
      "refill": true
     },
@@ -12817,7 +13132,7 @@
      "accession": "GCA_025201365.1",
      "read_type": "other",
      "n50_kb": 741.3,
-     "busco": null,
+     "busco": 91.77,
      "repicked": true,
      "refill": true
     }
@@ -13010,7 +13325,7 @@
      "accession": "GCA_061259985.1",
      "read_type": "HiFi",
      "n50_kb": 15511.7,
-     "busco": null,
+     "busco": 98.43,
      "repicked": true,
      "refill": false
     },
@@ -13030,7 +13345,7 @@
      "accession": "GCA_047678235.1",
      "read_type": "ONT",
      "n50_kb": 2136.7,
-     "busco": null,
+     "busco": 96.47,
      "repicked": true,
      "refill": false
     },
@@ -13250,7 +13565,7 @@
      "accession": "GCA_057556755.1",
      "read_type": "HiFi",
      "n50_kb": 7468.1,
-     "busco": null,
+     "busco": 82.35,
      "repicked": true,
      "refill": false
     },
@@ -13270,7 +13585,7 @@
      "accession": "GCA_030141605.1",
      "read_type": "ONT",
      "n50_kb": 296.1,
-     "busco": null,
+     "busco": 90.2,
      "repicked": true,
      "refill": false
     },
@@ -13280,7 +13595,7 @@
      "accession": "GCA_019054805.1",
      "read_type": "ONT",
      "n50_kb": 6365.4,
-     "busco": null,
+     "busco": 90.98,
      "repicked": true,
      "refill": false
     },
@@ -13320,7 +13635,7 @@
      "accession": "GCA_018127085.1",
      "read_type": "ONT",
      "n50_kb": 505.4,
-     "busco": null,
+     "busco": 89.41,
      "repicked": true,
      "refill": false
     },
@@ -13370,7 +13685,7 @@
      "accession": "GCA_055755435.1",
      "read_type": "HiFi",
      "n50_kb": 2282.9,
-     "busco": null,
+     "busco": 89.8,
      "repicked": true,
      "refill": false
     },
@@ -13390,7 +13705,7 @@
      "accession": "GCA_023105745.2",
      "read_type": "HiFi",
      "n50_kb": 37086.1,
-     "busco": null,
+     "busco": 88.62,
      "repicked": true,
      "refill": false
     },
@@ -13400,7 +13715,7 @@
      "accession": "GCA_982436725.1",
      "read_type": "ONT",
      "n50_kb": 627.7,
-     "busco": null,
+     "busco": 82.75,
      "repicked": true,
      "refill": false
     },
@@ -13410,7 +13725,7 @@
      "accession": "GCA_051624525.1",
      "read_type": "ONT",
      "n50_kb": 427.4,
-     "busco": null,
+     "busco": 83.92,
      "repicked": true,
      "refill": false
     },
@@ -13420,7 +13735,7 @@
      "accession": "GCA_051363225.1",
      "read_type": "HiFi",
      "n50_kb": 1415.8,
-     "busco": null,
+     "busco": 81.57,
      "repicked": true,
      "refill": false
     },
@@ -13430,7 +13745,7 @@
      "accession": "GCA_052426225.1",
      "read_type": "HiFi",
      "n50_kb": 2525.0,
-     "busco": null,
+     "busco": 81.96,
      "repicked": true,
      "refill": false
     },
@@ -13440,7 +13755,7 @@
      "accession": "GCA_977110975.1",
      "read_type": "ONT",
      "n50_kb": 1877.2,
-     "busco": null,
+     "busco": 94.9,
      "repicked": true,
      "refill": false
     },
@@ -13450,7 +13765,7 @@
      "accession": "GCA_043381265.1",
      "read_type": "HiFi",
      "n50_kb": 46603.9,
-     "busco": null,
+     "busco": 94.9,
      "repicked": true,
      "refill": false
     },
@@ -13540,7 +13855,7 @@
      "accession": "GCA_019828595.1",
      "read_type": "ONT",
      "n50_kb": 2604.0,
-     "busco": null,
+     "busco": 83.53,
      "repicked": true,
      "refill": false
     },
@@ -13560,7 +13875,7 @@
      "accession": "GCA_036784855.1",
      "read_type": "ONT",
      "n50_kb": 256.6,
-     "busco": null,
+     "busco": 74.9,
      "repicked": true,
      "refill": true
     },
@@ -13570,7 +13885,7 @@
      "accession": "GCA_054601695.1",
      "read_type": "ONT",
      "n50_kb": 693.0,
-     "busco": null,
+     "busco": 51.37,
      "repicked": true,
      "refill": true
     },
@@ -13600,7 +13915,7 @@
      "accession": "GCA_059052045.1",
      "read_type": "ONT",
      "n50_kb": 984.0,
-     "busco": null,
+     "busco": 70.98,
      "repicked": true,
      "refill": true
     },
@@ -13610,7 +13925,7 @@
      "accession": "GCA_041531705.1",
      "read_type": "HiFi",
      "n50_kb": 1180.6,
-     "busco": null,
+     "busco": 65.88,
      "repicked": true,
      "refill": true
     },
@@ -13660,7 +13975,7 @@
      "accession": "GCA_050495735.1",
      "read_type": "HiFi",
      "n50_kb": 7330.1,
-     "busco": null,
+     "busco": 94.12,
      "repicked": true,
      "refill": true
     },
@@ -13680,7 +13995,7 @@
      "accession": "GCA_054907475.1",
      "read_type": "HiFi",
      "n50_kb": 1482.4,
-     "busco": null,
+     "busco": 87.84,
      "repicked": true,
      "refill": true
     },
@@ -13690,7 +14005,7 @@
      "accession": "GCA_037447655.1",
      "read_type": "ONT",
      "n50_kb": 79.2,
-     "busco": null,
+     "busco": 73.34,
      "repicked": true,
      "refill": true
     }
@@ -13705,9 +14020,9 @@
    "n_cand_ncbi": 29,
    "n_cand_lit": 3,
    "n_models": 5,
-   "n_gap": 36,
-   "n_gap_repicked": 5,
-   "n_refilled": 7,
+   "n_gap": 42,
+   "n_gap_repicked": 13,
+   "n_refilled": 8,
    "cand_classes_lost": [
     "Anthocerotopsida",
     "Aphelidea",
@@ -13722,13 +14037,12 @@
     "Malawimonadea",
     "Mesostigmatophyceae",
     "Palmophyllophyceae",
-    "Pezizomycetes",
     "Stylonematophyceae",
     "Zoopagomycetes",
     "Zygnematophyceae"
    ],
-   "n_total": 68,
-   "classes_covered": 143,
+   "n_total": 74,
+   "classes_covered": 149,
    "cand_dropped": [
     "Adiantum capillus-veneris",
     "Alsophila spinulosa",
@@ -13792,8 +14106,6 @@
    "gap_unfilled": [
     "Palaeacanthocephala",
     "Branchiopoda",
-    "Diplura",
-    "Merostomata",
     "Ostracoda",
     "Pauropoda",
     "Protura",
@@ -13808,7 +14120,6 @@
     "Udeonychophora",
     "Uniplacotomia",
     "Priapulimorpha",
-    "Eurotatoria",
     "Pararotatoria",
     "Alloascoideomycetes",
     "Arthoniomycetes",
@@ -13833,7 +14144,6 @@
     "Classiculomycetes",
     "Cystobasidiomycetes",
     "Exobasidiomycetes",
-    "Geminibasidiomycetes",
     "Mixiomycetes",
     "Moniliellomycetes",
     "Peribolosporomycetes",
@@ -13848,7 +14158,6 @@
     "Hyaloraphidiomycetes",
     "Monoblepharidomycetes",
     "Endogonomycetes",
-    "Umbelopsidomycetes",
     "Neocallimastigomycetes",
     "Olpidiomycetes",
     "Sanchytriomycetes",
@@ -13904,6 +14213,16 @@
      "refill": false
     },
     {
+     "cls": "Diplura",
+     "organism": "Occasjapyx japonicus",
+     "accession": "GCA_061259985.1",
+     "read_type": "HiFi",
+     "n50_kb": 15511.7,
+     "busco": 98.43,
+     "repicked": true,
+     "refill": false
+    },
+    {
      "cls": "Ichthyostraca",
      "organism": "Raillietiella orientalis",
      "accession": "GCA_036172245.1",
@@ -13911,6 +14230,16 @@
      "n50_kb": 3222.7,
      "busco": 91.37,
      "repicked": false,
+     "refill": false
+    },
+    {
+     "cls": "Merostomata",
+     "organism": "Limulus polyphemus",
+     "accession": "GCA_047678235.1",
+     "read_type": "ONT",
+     "n50_kb": 2136.7,
+     "busco": 96.47,
+     "repicked": true,
      "refill": false
     },
     {
@@ -14055,12 +14384,12 @@
     },
     {
      "cls": "Hexactinellida",
-     "organism": "Bolosoma cyanae",
-     "accession": "GCA_964258925.1",
+     "organism": "Farrea occa",
+     "accession": "GCA_057556755.1",
      "read_type": "HiFi",
-     "n50_kb": 1079.3,
-     "busco": 81.96,
-     "repicked": false,
+     "n50_kb": 7468.1,
+     "busco": 82.35,
+     "repicked": true,
      "refill": false
     },
     {
@@ -14071,6 +14400,16 @@
      "n50_kb": 1297.4,
      "busco": 94.9,
      "repicked": false,
+     "refill": false
+    },
+    {
+     "cls": "Eurotatoria",
+     "organism": "Brachionus manjavacas",
+     "accession": "GCA_019054805.1",
+     "read_type": "ONT",
+     "n50_kb": 6365.4,
+     "busco": 90.98,
+     "repicked": true,
      "refill": false
     },
     {
@@ -14114,6 +14453,16 @@
      "refill": false
     },
     {
+     "cls": "Geminibasidiomycetes",
+     "organism": "Basidioascus undulatus",
+     "accession": "GCA_055755435.1",
+     "read_type": "HiFi",
+     "n50_kb": 2282.9,
+     "busco": 89.8,
+     "repicked": true,
+     "refill": false
+    },
+    {
      "cls": "Malasseziomycetes",
      "organism": "Malassezia pachydermatis",
      "accession": "GCA_047368035.1",
@@ -14129,7 +14478,7 @@
      "accession": "GCA_023105745.2",
      "read_type": "HiFi",
      "n50_kb": 37086.1,
-     "busco": null,
+     "busco": 88.62,
      "repicked": true,
      "refill": false
     },
@@ -14139,7 +14488,7 @@
      "accession": "GCA_051363225.1",
      "read_type": "HiFi",
      "n50_kb": 1415.8,
-     "busco": null,
+     "busco": 81.57,
      "repicked": true,
      "refill": false
     },
@@ -14149,18 +14498,28 @@
      "accession": "GCA_052426225.1",
      "read_type": "HiFi",
      "n50_kb": 2525.0,
-     "busco": null,
+     "busco": 81.96,
+     "repicked": true,
+     "refill": false
+    },
+    {
+     "cls": "Umbelopsidomycetes",
+     "organism": "Umbelopsis vinacea",
+     "accession": "GCA_977110975.1",
+     "read_type": "ONT",
+     "n50_kb": 1877.2,
+     "busco": 94.9,
      "repicked": true,
      "refill": false
     },
     {
      "cls": "Tetraphidopsida",
      "organism": "Tetraphis pellucida",
-     "accession": "GCA_050084375.1",
-     "read_type": "ONT",
-     "n50_kb": 19709.2,
-     "busco": 93.72,
-     "repicked": false,
+     "accession": "GCA_043381265.1",
+     "read_type": "HiFi",
+     "n50_kb": 46603.9,
+     "busco": 94.9,
+     "repicked": true,
      "refill": false
     },
     {
@@ -14169,7 +14528,7 @@
      "accession": "GCA_019828595.1",
      "read_type": "ONT",
      "n50_kb": 2604.0,
-     "busco": null,
+     "busco": 83.53,
      "repicked": true,
      "refill": false
     },
@@ -14234,12 +14593,22 @@
      "refill": true
     },
     {
+     "cls": "Pezizomycetes",
+     "organism": "Tuber panzhihuanense",
+     "accession": "GCA_050495735.1",
+     "read_type": "HiFi",
+     "n50_kb": 7330.1,
+     "busco": 94.12,
+     "repicked": true,
+     "refill": true
+    },
+    {
      "cls": "Ustilaginomycetes",
      "organism": "Thecaphora frezii",
      "accession": "GCA_054907475.1",
      "read_type": "HiFi",
      "n50_kb": 1482.4,
-     "busco": null,
+     "busco": 87.84,
      "repicked": true,
      "refill": true
     }
@@ -14264,8 +14633,8 @@
    "new_n50": 15511.7,
    "new_level": "Contig",
    "new_mb": 439.4,
-   "new_busco": null,
-   "new_aun": null
+   "new_busco": 98.43,
+   "new_aun": 20964.6
   },
   {
    "cls": "Merostomata",
@@ -14284,8 +14653,8 @@
    "new_n50": 2136.7,
    "new_level": "Chromosome",
    "new_mb": 1953.7,
-   "new_busco": null,
-   "new_aun": null
+   "new_busco": 96.47,
+   "new_aun": 3367.8
   },
   {
    "cls": "Hexactinellida",
@@ -14304,8 +14673,8 @@
    "new_n50": 7468.1,
    "new_level": "Scaffold",
    "new_mb": 150.6,
-   "new_busco": null,
-   "new_aun": null
+   "new_busco": 82.35,
+   "new_aun": 8299.0
   },
   {
    "cls": "Priapulimorpha",
@@ -14324,8 +14693,8 @@
    "new_n50": 296.1,
    "new_level": "Scaffold",
    "new_mb": 345.4,
-   "new_busco": null,
-   "new_aun": null
+   "new_busco": 90.2,
+   "new_aun": 471.4
   },
   {
    "cls": "Eurotatoria",
@@ -14344,8 +14713,8 @@
    "new_n50": 6365.4,
    "new_level": "Scaffold",
    "new_mb": 114.2,
-   "new_busco": null,
-   "new_aun": null
+   "new_busco": 90.98,
+   "new_aun": 5970.1
   },
   {
    "cls": "Candelariomycetes",
@@ -14364,8 +14733,8 @@
    "new_n50": 1285.2,
    "new_level": "Contig",
    "new_mb": 33.7,
-   "new_busco": null,
-   "new_aun": null
+   "new_busco": 94.9,
+   "new_aun": 1198.1
   },
   {
    "cls": "Pneumocystomycetes",
@@ -14384,7 +14753,7 @@
    "new_n50": 505.4,
    "new_level": "Chromosome",
    "new_mb": 8.3,
-   "new_busco": null,
+   "new_busco": 89.41,
    "new_aun": 522.2
   },
   {
@@ -14404,8 +14773,8 @@
    "new_n50": 106.0,
    "new_level": "Contig",
    "new_mb": 89.5,
-   "new_busco": null,
-   "new_aun": null
+   "new_busco": 95.69,
+   "new_aun": 117.4
   },
   {
    "cls": "Cystobasidiomycetes",
@@ -14424,8 +14793,8 @@
    "new_n50": 5242.9,
    "new_level": "Contig",
    "new_mb": 21.5,
-   "new_busco": null,
-   "new_aun": null
+   "new_busco": 90.19,
+   "new_aun": 4583.8
   },
   {
    "cls": "Geminibasidiomycetes",
@@ -14444,8 +14813,8 @@
    "new_n50": 2282.9,
    "new_level": "Contig",
    "new_mb": 34.8,
-   "new_busco": null,
-   "new_aun": null
+   "new_busco": 89.8,
+   "new_aun": 2383.6
   },
   {
    "cls": "Pucciniomycetes",
@@ -14464,8 +14833,8 @@
    "new_n50": 37086.1,
    "new_level": "Chromosome",
    "new_mb": 1073.5,
-   "new_busco": null,
-   "new_aun": null
+   "new_busco": 88.62,
+   "new_aun": 36280.0
   },
   {
    "cls": "Wallemiomycetes",
@@ -14484,8 +14853,8 @@
    "new_n50": 627.7,
    "new_level": "Contig",
    "new_mb": 10.0,
-   "new_busco": null,
-   "new_aun": null
+   "new_busco": 82.75,
+   "new_aun": 639.1
   },
   {
    "cls": "Blastocladiomycetes",
@@ -14504,8 +14873,8 @@
    "new_n50": 427.4,
    "new_level": "Contig",
    "new_mb": 24.9,
-   "new_busco": null,
-   "new_aun": null
+   "new_busco": 83.92,
+   "new_aun": 492.6
   },
   {
    "cls": "Entomophthoromycetes",
@@ -14524,8 +14893,8 @@
    "new_n50": 1415.8,
    "new_level": "Contig",
    "new_mb": 44.2,
-   "new_busco": null,
-   "new_aun": null
+   "new_busco": 81.57,
+   "new_aun": 1362.3
   },
   {
    "cls": "Harpellomycetes",
@@ -14544,8 +14913,8 @@
    "new_n50": 2525.0,
    "new_level": "Contig",
    "new_mb": 27.1,
-   "new_busco": null,
-   "new_aun": null
+   "new_busco": 81.96,
+   "new_aun": 2728.7
   },
   {
    "cls": "Kickxellomycetes",
@@ -14564,8 +14933,8 @@
    "new_n50": 991.1,
    "new_level": "Contig",
    "new_mb": 18.9,
-   "new_busco": null,
-   "new_aun": null
+   "new_busco": 89.02,
+   "new_aun": 1019.4
   },
   {
    "cls": "Umbelopsidomycetes",
@@ -14584,8 +14953,8 @@
    "new_n50": 1877.2,
    "new_level": "Contig",
    "new_mb": 27.0,
-   "new_busco": null,
-   "new_aun": null
+   "new_busco": 94.9,
+   "new_aun": 1960.5
   },
   {
    "cls": "Neocallimastigomycetes",
@@ -14604,8 +14973,8 @@
    "new_n50": 1031.8,
    "new_level": "Contig",
    "new_mb": 201.0,
-   "new_busco": null,
-   "new_aun": null
+   "new_busco": 85.89,
+   "new_aun": 1211.5
   },
   {
    "cls": "Tetraphidopsida",
@@ -14624,8 +14993,8 @@
    "new_n50": 46603.9,
    "new_level": "Contig",
    "new_mb": 514.9,
-   "new_busco": null,
-   "new_aun": null
+   "new_busco": 94.9,
+   "new_aun": 39829.3
   },
   {
    "cls": "Xanthophyceae",
@@ -14644,8 +15013,8 @@
    "new_n50": 768.6,
    "new_level": "Contig",
    "new_mb": 158.3,
-   "new_busco": null,
-   "new_aun": null
+   "new_busco": 74.91,
+   "new_aun": 877.0
   },
   {
    "cls": "Imbricatea",
@@ -14664,8 +15033,8 @@
    "new_n50": 143.0,
    "new_level": "Contig",
    "new_mb": 707.1,
-   "new_busco": null,
-   "new_aun": null
+   "new_busco": 36.86,
+   "new_aun": 171.7
   },
   {
    "cls": "Ascetosporea",
@@ -14684,8 +15053,8 @@
    "new_n50": 12.3,
    "new_level": "Contig",
    "new_mb": 16.8,
-   "new_busco": null,
-   "new_aun": null
+   "new_busco": 30.19,
+   "new_aun": 20.5
   },
   {
    "cls": "Variosea",
@@ -14704,8 +15073,8 @@
    "new_n50": 115.2,
    "new_level": "Contig",
    "new_mb": 38.3,
-   "new_busco": null,
-   "new_aun": null
+   "new_busco": 80.39,
+   "new_aun": 151.1
   },
   {
    "cls": "Saprolegniomycetes",
@@ -14724,36 +15093,11 @@
    "new_n50": 2604.0,
    "new_level": "Contig",
    "new_mb": 76.2,
-   "new_busco": null,
-   "new_aun": null
+   "new_busco": 83.53,
+   "new_aun": 2491.4
   }
  ],
- "repick_busco_missing": [
-  "GCA_061259985.1",
-  "GCA_047678235.1",
-  "GCA_057556755.1",
-  "GCA_030141605.1",
-  "GCA_019054805.1",
-  "GCA_026023805.1",
-  "GCA_018127085.1",
-  "GCA_002104905.1",
-  "GCA_024345325.1",
-  "GCA_055755435.1",
-  "GCA_023105745.2",
-  "GCA_982436725.1",
-  "GCA_051624525.1",
-  "GCA_051363225.1",
-  "GCA_052426225.1",
-  "GCA_025766305.1",
-  "GCA_977110975.1",
-  "GCA_016946835.1",
-  "GCA_043381265.1",
-  "GCA_017506865.1",
-  "GCA_019918135.1",
-  "GCA_055256115.1",
-  "GCA_003024175.1",
-  "GCA_019828595.1"
- ],
+ "repick_busco_missing": [],
  "current": {
   "n_total": 204
  }
