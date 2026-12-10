@@ -617,10 +617,14 @@ function ruleRender() {
   const novTxt = `Of the ${nh} genomes added in (i) and (ii), ${list([[nv.phylum + nv.class, "belong to a phylum or class"], [nv.order, "to an order"], [nv.family, "to a family"]].filter(x => x[0]).map(x => x[0] + " " + x[1]))} with no genome in the core (NCBI Taxonomy)` +
     (low.length ? `; the other ${low.length} add a genus or species to a family with at most ${Math.max(...low.map(x => x.core_family_n))} genomes in the core (${list(low.map(x => it(x.organism)))}). ` : ". ");
   const refill = c.n_refilled ? ` Classes whose only hand-picked genome failed the technology rule in (i) or (ii) were treated in the same way.` : "";
+  const hum = core.reference.filter(r => r.organism === "Homo sapiens"), numW = n => ["zero", "one", "two", "three", "four", "five", "six"][n] || n;
+  const humName = a => /GRCh38/.test(a) ? "GRCh38" : /T2T-CHM13/.test(a) ? "T2T-CHM13" : /HG002_mat/.test(a) ? "HG002 maternal" : /HG002_pat/.test(a) ? "HG002 paternal" : a;
+  const hn = hum.map(r => humName(r.assembly)), hg = hn.filter(x => /^HG002/.test(x));
+  const humTxt = list(hn.filter(x => !/^HG002/.test(x)).concat(hg.length === 2 ? ["both haplotypes of HG002"] : hg));
   const ontWhy = /lr/.test(optSel.tech) ? "; ONT was accepted for these because many early-diverging lineages have no HiFi assembly" : "";
   const addTech = optSel.tech === "hifi" ? "were likewise required to be assembled from PacBio HiFi reads" : optSel.tech === "any" ? "were included regardless of sequencing technology" : `were required to be ${techTxt}${ontWhy}`;
   $("#para").innerHTML = `We assembled the genome set in three steps, aiming to cover as much of eukaryotic diversity as possible, particularly early-diverging lineages. ` +
-    `(i) Assemblies deposited in NCBI. We retrieved all chromosome-level eukaryotic assemblies of the Darwin Tree of Life (${fmtI(ct.dtol)}) and Vertebrate Genomes (${fmtI(ct.vgp)}) projects, together with ${ct.protists} protist and ${ct.reference} reference genomes (${fmtI(core.n)} assemblies, the DTOL+ core). ` +
+    `(i) Assemblies deposited in NCBI. We retrieved all chromosome-level eukaryotic assemblies of the Darwin Tree of Life (${fmtI(ct.dtol)}) and Vertebrate Genomes (${fmtI(ct.vgp)}) projects, ${ct.protists + ct.reference - hum.length} further eukaryotic assemblies, and ${numW(hum.length)} assemblies of the human genome (${humTxt}): ${fmtI(core.n)} assemblies in total, the DTOL+ core. ` +
     `${fmtI(hifiCore)} of these (${(100 * hifiCore / core.n).toFixed(1)}%) were assembled from PacBio HiFi reads; project assemblies built from ONT reads alone (${core.excluded["ONT only assembly"]}) or PacBio CLR reads alone (${core.excluded["CLR assembly"]}) were excluded. ` +
     `We then searched NCBI Assembly and the literature for lineages with no or few genomes in the core, and added ${c.n_cand_ncbi} further NCBI assemblies; these ${addTech}. ` +
     `(ii) Assemblies from the literature. We added ${c.n_cand_lit} assemblies of such lineages that meet the same criterion but are available only from their original publications.${models} ` +
