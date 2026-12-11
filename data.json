@@ -43,7 +43,7 @@
 "Land plants: gymnosperms",
 "Land plants: angiosperm backbone"
 ],
-"built": "2026-12-10",
+"built": "2026-12-11",
 "n": 269,
 "sets": {
 "candidate": 106,
@@ -1794,8 +1794,8 @@
 "url": "",
 "data_source": "ours (unpublished)",
 "level": "Chromosome",
-"read_type": "",
-"tech": "",
+"read_type": "ONT",
+"tech": "Oxford Nanopore",
 "size_mb": 391.7,
 "n50_kb": null,
 "aun_kb": null,

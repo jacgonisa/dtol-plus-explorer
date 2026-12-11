@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Collect every genome under discussion into site/data.json for the explorer page:
-the 97 candidates, the 10 downsampled gymnosperms and the 120 class gap-fillers.
+the candidates (incl. the gymnosperms once downsampled), one duplicate assembly and the 120 class gap-fillers.
 Scores are computed in the browser (thresholds are adjustable there)."""
 import csv, json, math, os, re
 import pandas as pd
@@ -85,11 +85,16 @@ CLS_FIX = {"Ginkgo": "Ginkgoopsida", "Pinus": "Pinopsida", "Metasequoia": "Pinop
            "Draparnaldia": "Chlorophyceae"}
 recs = []
 xl = os.path.join(D, "to_add_candidates.xlsx")
-for sheet, setname in [("Ian+Jacob_candidates", "candidate"), ("gymnosperms_downsampled", "downsampled gymnosperm")]:
+# no family/size restriction any more (Jacob, 2026-12-10): the gymnosperms once dropped by downsampling are candidates again,
+# except a second assembly of a species already on the list (Cryptomeria japonica GCA_061253115.1)
+CAND_ORG = set(pd.read_excel(xl, sheet_name="Ian+Jacob_candidates").organism.astype(str))
+for sheet in ["Ian+Jacob_candidates", "gymnosperms_downsampled"]:
     df = pd.read_excel(xl, sheet_name=sheet)
     df = df[df.source.isin(["Ian_to_add", "Jacob"])]
     for _, r in df.iterrows():
         r = r.to_dict(); c, d, bl = busco_pick(r)
+        dup = sheet == "gymnosperms_downsampled" and str(r["organism"]) in CAND_ORG
+        setname = "duplicate assembly" if dup else "candidate"
         recs.append(dict(set=setname, source=r["source"], group=txt(r["group"]), lineage=txt(r["lineage"]),
                          cls=txt(r.get("NCBI_class")) or CLS_FIX.get(str(r["organism"]).split()[0], ""), order=txt(r.get("NCBI_order")), family=txt(r.get("NCBI_family")),
                          organism=txt(r["organism"]), accession=txt(r["accession"]), url=txt(r["url"]), data_source=txt(r["data_source"]),
@@ -97,7 +102,7 @@ for sheet, setname in [("Ian+Jacob_candidates", "candidate"), ("gymnosperms_down
                          size_mb=num(r["total_length_Mb"]), n50_kb=num(r["contig_N50_kb"]), aun_kb=num(r["contig_auN_kb"]),
                          scaf_n50_kb=num(r["scaffold_N50_kb"]), busco_c=c, busco_d=d, busco_lineage=bl,
                          sole=txt(r.get("sole_lineage_rep")), host=host(r["organism"]),
-                         note=txt(r.get("downsample_reason")) or txt(r["note"]), caveat=txt(r["exception_note"]),
+                         note=(txt(r.get("downsample_reason")) if dup else txt(r["note"])), caveat=txt(r["exception_note"]),
                          gpu_h=num(r["est_Helixer_GPU_h"]), citation=txt(r["citation"])))
 gf = pd.read_csv(os.path.join(D, "class_gap_fillers.tsv"), sep="\t")
 for _, r in gf.iterrows():
@@ -114,6 +119,28 @@ for _, r in gf.iterrows():
                      busco_pub=GOAT.get(r["accession"], ""),
                      sole=f"only genome of class {r['class']}", host=host(r["organism"]), note=txt(r.get("note")),
                      caveat=txt(r["QC_flags"]), gpu_h=num(r["est_Helixer_GPU_h"]), citation=""))
+# alternative assemblies used by the Selection rules (long reads first, then contig N50): the re-picked gap-fillers
+# (local_qc/gap_repick.json) and the best NCBI assembly of each candidate-only class (local_qc/cand_class_best.json)
+_byc = {x["cls"]: x for x in recs if x["set"] == "class gap-filler"}
+_byc_cand = {}
+for x in recs:
+    if x["set"] == "candidate" and x["cls"]: _byc_cand.setdefault(x["cls"], x)
+_alts = [(a["cls"], a["new"], a["new_acc"], a["new_rt"], a["new_tech"], a["new_n50"], a["new_level"], a["new_mb"], "re-pick of the class gap-filler")
+         for a in json.load(open(os.path.join(LQ, "gap_repick.json")))]
+_alts += [(c, b["organism"], b["accession"], b["read_type"], b["tech"], b["n50_kb"], b["level"], b["mb"], "best NCBI assembly of a class covered only by candidates")
+          for c, b in json.load(open(os.path.join(LQ, "cand_class_best.json"))).items()]
+_have = {x["accession"] for x in recs}
+for cl, org, acc, rt, tech, n50, lvl, mb, why in _alts:
+    if acc in _have: continue
+    _have.add(acc); base = _byc.get(cl) or _byc_cand.get(cl) or {}
+    st, lb = local_stats(acc), local_busco(acc)
+    recs.append(dict(set="alternative assembly", source="Jacob", group=base.get("group", ""), lineage=base.get("lineage", cl), cls=cl,
+                     order="", family="", organism=org, accession=acc, url=f"https://www.ncbi.nlm.nih.gov/datasets/genome/{acc}/",
+                     data_source="NCBI", level=lvl, read_type=rt, tech=tech or "", size_mb=num(mb), n50_kb=num(n50),
+                     aun_kb=round(int(st["contig_auN"]) / 1e3, 1) if st else None, scaf_n50_kb=None,
+                     busco_c=lb[0] if lb else None, busco_d=lb[1] if lb else None,
+                     busco_lineage="eukaryota_odb10 (compleasm, run locally)" if lb else "", busco_pub=GOAT.get(acc, ""),
+                     sole="", host=host(org) or base.get("host", ""), note=why, caveat="", gpu_h=None, citation=""))
 # read type corrected from SRA run records / assembler (see read_type_evidence.tsv)
 _rf = os.path.join(D, "read_type_evidence.tsv")
 RT_FIX = {r["accession"]: r for r in csv.DictReader(open(_rf), delimiter="\t")} if os.path.exists(_rf) else {}
@@ -121,10 +148,10 @@ for x in recs:
     fx = RT_FIX.get(x["accession"])
     x["rt_evidence"] = fx["evidence"] if fx else ""
     if fx and fx["was"] != fx["now"]: x["read_type"] = fx["now"]; x["rt_evidence"] += f" (NCBI field suggested {fx['was']})"
-# ---------------- addition rounds + redundancy (keeps the final pangenome run lean: every genome counts) ----------------
+# ---------------- addition rounds ----------------
 ROUND = {"Ian_to_add": "1 · Ian", "Jacob": "2 · Jacob"}
 for x in recs:
-    x["round"] = "3 · Gap-filling" if x["set"] == "class gap-filler" else ("dropped (gymnosperm downsampling)" if x["set"] == "downsampled gymnosperm" else ROUND[x["source"]])
+    x["round"] = "3 · Gap-filling" if x["set"] == "class gap-filler" else ("dropped (second assembly of the same species)" if x["set"] == "duplicate assembly" else "alternative (Selection rules)" if x["set"] == "alternative assembly" else ROUND[x["source"]])
 def dscore(x):   # default thresholds: contig N50 >= 1 Mb, BUSCO >= 80%, HiFi/ONT/PacBio-unrecorded, auN >= 1 Mb
     lr = bool(re.search(r"HiFi|ONT|PacBio \(unresolved", x["read_type"] or ""))
     return sum([(x["n50_kb"] or 0) >= 1000, (x["busco_c"] or 0) >= 80, lr, (x["aun_kb"] or 0) >= 1000])
@@ -133,33 +160,7 @@ ndtol = {str(o): (int(n) if num(n) is not None else 0) for o, n in zip(cand.orga
 for x in recs:
     x["family_key"] = re.sub(r"\s*\(.*\)$", "", x["family"] or x["order"] or "")
     x["redundant"] = ""
-fam = {}
-for x in recs:
-    if x["set"] == "candidate" and x["family_key"]: fam.setdefault(x["family_key"], []).append(x)
-import openpyxl
-_g = list(openpyxl.load_workbook(os.path.join(os.path.dirname(D), "DTOL+_Genomes_NCBItax.xlsx"), read_only=True)["genomes"].iter_rows(values_only=True))
-dtol_in = {}
-for row in _g[1:]:
-    dd = dict(zip(_g[0], row))
-    if dd.get("NCBI_family"): dtol_in.setdefault(dd["NCBI_family"], []).append(dd["organism"])
-KEEP_ALWAYS = {"Cyanidioschyzon merolae", "Chlorella sorokiniana"}   # model organisms, kept by Jacob (2026-12-08)
-for f, xs in fam.items():
-    gym = xs[0]["group"] == "Land plants: gymnosperms"
-    slots = 2 if gym else 1
-    have = max(ndtol.get(x["organism"], 0) for x in xs)
-    free = max(slots - have, 0)
-    if len(xs) <= free: continue
-    rank = sorted(xs, key=lambda x: (-dscore(x), 0 if x["data_source"] in ("NCBI",) or "figshare" in x["data_source"] or "GWH" in x["data_source"] else 1,
-                                     x["round"], -(x["n50_kb"] or 0)))
-    keep = rank[:free]
-    for x in rank[free:]:
-        if x["organism"] in KEEP_ALWAYS: continue
-        names = dtol_in.get(f, [])[:3]
-        same_genus = any(n.split()[0] == x["organism"].split()[0] for n in names)
-        why = (f"{f}: DTOL+ already has {', '.join(names)}" + (" (same genus)" if same_genus else " (different genus: check)")) if have \
-              else f"{f}: kept {', '.join(k['organism'] for k in keep)}"
-        if have and keep: why += f"; kept {', '.join(k['organism'] for k in keep)}"
-        x["redundant"] = why
+# no redundancy removal: every hand-picked genome stays (Jacob, 2026-12-10)
 for x in recs:
     if x["url"] and not x["url"].startswith("http"):
         m = re.search(r"https?://\S+", x["url"]); x["url"] = m.group(0).rstrip(").,;") if m else ""
@@ -169,7 +170,7 @@ for rd in ["1 · Ian", "2 · Jacob", "3 · Gap-filling"]:
     xs = [x for x in recs if x["round"] == rd]; kept = [x for x in xs if not x["redundant"]]
     plan.append(dict(round=rd, proposed=len(xs), redundant=len(xs) - len(kept), kept=len(kept),
                      score4=sum(dscore(x) == 4 for x in kept), score3=sum(dscore(x) == 3 for x in kept)))
-meta = dict(plan=plan, groups=GORDER, built=datetime.date.today().isoformat(), n=len(recs), sets={s: sum(1 for x in recs if x["set"] == s) for s in ["candidate", "downsampled gymnosperm", "class gap-filler"]})
+meta = dict(plan=plan, groups=GORDER, built=datetime.date.today().isoformat(), n=len(recs), sets={s: sum(1 for x in recs if x["set"] == s) for s in ["candidate", "duplicate assembly", "class gap-filler", "alternative assembly"]})
 for x in recs:
     x.pop("gpu_h", None)   # compute cost is not the concern on the site (the final pangenome run is)
     for k in ("caveat", "note"):
