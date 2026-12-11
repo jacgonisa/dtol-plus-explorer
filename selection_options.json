@@ -227,7 +227,7 @@
    "n_iii": 14,
    "n_models": 5,
    "n_gap": 120,
-   "n_gap_repicked": 25,
+   "n_gap_repicked": 26,
    "n_refilled": 0,
    "cand_classes_lost": [],
    "n_total": 276,
@@ -441,11 +441,11 @@
     {
      "cls": "Tentaculata",
      "organism": "Mnemiopsis leidyi",
-     "accession": "GCA_963919725.1",
-     "read_type": "HiFi",
-     "n50_kb": 1017.5,
-     "busco": 85.09,
-     "repicked": false,
+     "accession": "GCA_048537945.1",
+     "read_type": "ONT",
+     "n50_kb": 3726.9,
+     "busco": null,
+     "repicked": true,
      "refill": false
     },
     {
@@ -2599,7 +2599,7 @@
    "n_iii": 14,
    "n_models": 5,
    "n_gap": 57,
-   "n_gap_repicked": 16,
+   "n_gap_repicked": 17,
    "n_refilled": 0,
    "cand_classes_lost": [],
    "n_total": 213,
@@ -2827,11 +2827,11 @@
     {
      "cls": "Tentaculata",
      "organism": "Mnemiopsis leidyi",
-     "accession": "GCA_963919725.1",
-     "read_type": "HiFi",
-     "n50_kb": 1017.5,
-     "busco": 85.09,
-     "repicked": false,
+     "accession": "GCA_048537945.1",
+     "read_type": "ONT",
+     "n50_kb": 3726.9,
+     "busco": null,
+     "repicked": true,
      "refill": false
     },
     {
@@ -3946,7 +3946,7 @@
    "n_iii": 14,
    "n_models": 5,
    "n_gap": 130,
-   "n_gap_repicked": 28,
+   "n_gap_repicked": 29,
    "n_refilled": 10,
    "cand_classes_lost": [],
    "n_total": 264,
@@ -4183,11 +4183,11 @@
     {
      "cls": "Tentaculata",
      "organism": "Mnemiopsis leidyi",
-     "accession": "GCA_963919725.1",
-     "read_type": "HiFi",
-     "n50_kb": 1017.5,
-     "busco": 85.09,
-     "repicked": false,
+     "accession": "GCA_048537945.1",
+     "read_type": "ONT",
+     "n50_kb": 3726.9,
+     "busco": null,
+     "repicked": true,
      "refill": false
     },
     {
@@ -6529,7 +6529,7 @@
    "n_iii": 14,
    "n_models": 5,
    "n_gap": 59,
-   "n_gap_repicked": 18,
+   "n_gap_repicked": 19,
    "n_refilled": 2,
    "cand_classes_lost": [
     "Charophyceae",
@@ -6789,11 +6789,11 @@
     {
      "cls": "Tentaculata",
      "organism": "Mnemiopsis leidyi",
-     "accession": "GCA_963919725.1",
-     "read_type": "HiFi",
-     "n50_kb": 1017.5,
-     "busco": 85.09,
-     "repicked": false,
+     "accession": "GCA_048537945.1",
+     "read_type": "ONT",
+     "n50_kb": 3726.9,
+     "busco": null,
+     "repicked": true,
      "refill": false
     },
     {
@@ -7913,7 +7913,7 @@
    "n_iii": 8,
    "n_models": 5,
    "n_gap": 133,
-   "n_gap_repicked": 31,
+   "n_gap_repicked": 32,
    "n_refilled": 13,
    "cand_classes_lost": [],
    "n_total": 237,
@@ -8181,11 +8181,11 @@
     {
      "cls": "Tentaculata",
      "organism": "Mnemiopsis leidyi",
-     "accession": "GCA_963919725.1",
-     "read_type": "HiFi",
-     "n50_kb": 1017.5,
-     "busco": 85.09,
-     "repicked": false,
+     "accession": "GCA_048537945.1",
+     "read_type": "ONT",
+     "n50_kb": 3726.9,
+     "busco": null,
+     "repicked": true,
      "refill": false
     },
     {
@@ -10511,7 +10511,7 @@
    "n_iii": 8,
    "n_models": 5,
    "n_gap": 61,
-   "n_gap_repicked": 20,
+   "n_gap_repicked": 21,
    "n_refilled": 4,
    "cand_classes_lost": [
     "Charophyceae",
@@ -10803,11 +10803,11 @@
     {
      "cls": "Tentaculata",
      "organism": "Mnemiopsis leidyi",
-     "accession": "GCA_963919725.1",
-     "read_type": "HiFi",
-     "n50_kb": 1017.5,
-     "busco": 85.09,
-     "repicked": false,
+     "accession": "GCA_048537945.1",
+     "read_type": "ONT",
+     "n50_kb": 3726.9,
+     "busco": null,
+     "repicked": true,
      "refill": false
     },
     {
@@ -11934,7 +11934,7 @@
    "n_iii": 5,
    "n_models": 5,
    "n_gap": 144,
-   "n_gap_repicked": 34,
+   "n_gap_repicked": 35,
    "n_refilled": 24,
    "cand_classes_lost": [],
    "n_total": 220,
@@ -12230,11 +12230,11 @@
     {
      "cls": "Tentaculata",
      "organism": "Mnemiopsis leidyi",
-     "accession": "GCA_963919725.1",
-     "read_type": "HiFi",
-     "n50_kb": 1017.5,
-     "busco": 85.09,
-     "repicked": false,
+     "accession": "GCA_048537945.1",
+     "read_type": "ONT",
+     "n50_kb": 3726.9,
+     "busco": null,
+     "repicked": true,
      "refill": false
     },
     {
@@ -14776,7 +14776,7 @@
    "n_iii": 5,
    "n_models": 5,
    "n_gap": 71,
-   "n_gap_repicked": 23,
+   "n_gap_repicked": 24,
    "n_refilled": 14,
    "cand_classes_lost": [
     "Charophyceae",
@@ -15097,11 +15097,11 @@
     {
      "cls": "Tentaculata",
      "organism": "Mnemiopsis leidyi",
-     "accession": "GCA_963919725.1",
-     "read_type": "HiFi",
-     "n50_kb": 1017.5,
-     "busco": 85.09,
-     "repicked": false,
+     "accession": "GCA_048537945.1",
+     "read_type": "ONT",
+     "n50_kb": 3726.9,
+     "busco": null,
+     "repicked": true,
      "refill": false
     },
     {
@@ -16403,6 +16403,26 @@
    "new_aun": 577.9
   },
   {
+   "cls": "Tentaculata",
+   "group": "Animals",
+   "old": "Mnemiopsis leidyi",
+   "old_acc": "GCA_963919725.1",
+   "old_rt": "HiFi",
+   "old_n50": 1017.5,
+   "old_busco": 85.09,
+   "old_level": "Scaffold",
+   "new": "Mnemiopsis leidyi",
+   "new_acc": "GCA_048537945.1",
+   "new_rt": "ONT",
+   "new_tech": "Oxford Nanopore PromethION; Illumina NextSeq",
+   "new_method": "Flye v. 2.9-b1768; 3dDNA v. 180922",
+   "new_n50": 3726.9,
+   "new_level": "Chromosome",
+   "new_mb": 208.2,
+   "new_busco": null,
+   "new_aun": 5315.7
+  },
+  {
    "cls": "Hexactinellida",
    "group": "Animals",
    "old": "Bolosoma cyanae",
@@ -16843,7 +16863,9 @@
    "new_aun": 2491.4
   }
  ],
- "repick_busco_missing": [],
+ "repick_busco_missing": [
+  "GCA_048537945.1"
+ ],
  "current": {
   "n_total": 226
  }
