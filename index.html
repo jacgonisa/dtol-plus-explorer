@@ -122,25 +122,32 @@ details summary{cursor:pointer;font-weight:600}
 
 <section class="panel" id="rules">
   <div class="card">
-    <h3 style="margin:0 0 4px">Genome selection: pick one rule per step, get the numbers and the Methods text</h3>
-    <div class="muted">Four steps: (i) the DToL and VGP project assemblies plus the human and <i>Arabidopsis</i> references (fixed);
-      (ii) curated NCBI assemblies (the hand-picked ones plus the protists and <i>Chlamydomonas</i> that used to sit in the core) and (iii) literature-only assemblies, both under the technology rule of the row;
-      (iv) one NCBI assembly for each eukaryotic class still missing, under the rule of the column. Each cell shows the <b>final number of genomes</b>, how many are added on top of (i), and the
-      <b>eukaryotic classes represented</b> (of <span class="nCls"></span> in NCBI Taxonomy). Click a cell.</div>
-    <div class="tablewrap" style="max-height:none"><table class="grid" id="ruleGrid"></table></div>
-    <div class="muted" style="margin-top:6px" id="ruleFoot"></div>
+    <h3 style="margin:0 0 4px">Genome selection (chosen 12 Dec 2026)</h3>
+    <div class="muted">Three steps. <b>(i)</b> The DToL and VGP project assemblies plus the human and <i>Arabidopsis</i> references.
+      <b>(ii)</b> Long reads only (PacBio HiFi or ONT): every curated genome built from long reads (hand-picked, the protists and <i>Chlamydomonas</i> that used to sit in the core), then one long-read assembly for each class still without a genome.
+      <b>(iii)</b> Exceptions where no long-read assembly exists: curated protists built from other technologies, the best available assembly of each class still without a genome, and the two model-yeast references.</div>
+    <div class="summary" style="margin:10px 0" id="chTiles"></div>
+    <button class="small" id="ruleToTree"><b>Show this selection on the tree</b></button>
+    <button class="small" id="chTick">Tick these genomes (for the CSV)</button>
   </div>
   <div class="card">
     <div class="row" style="justify-content:space-between"><h3 style="margin:0">Methods paragraph (draft)</h3>
       <button class="small" id="paraCopy">Copy text</button></div>
-    <div class="summary" style="margin:10px 0" id="ruleTiles"></div>
-    <div class="para" id="para"></div>
+    <div class="para" id="para" style="margin-top:10px"></div>
   </div>
-  <div class="cols2">
-    <div class="card"><h3 style="margin:0 0 6px">Genomes of steps (ii)-(iii) that fail the technology rule</h3><div id="ruleDropped" class="muted"></div></div>
-    <div class="card"><h3 style="margin:0 0 6px">Step (iv): classes and their genome</h3><div id="ruleGaps" class="muted"></div></div>
+  <div class="card">
+    <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:8px"><h3 style="margin:0">Every genome added in steps (ii) and (iii)</h3>
+      <span class="row" style="gap:6px"><select id="chStep"></select><select id="chGroup"></select><input id="chQ" placeholder="search organism or class" style="width:180px">
+      <button class="small" id="chDl">Download TSV</button></span></div>
+    <div class="muted" id="chCount" style="margin:6px 0"></div>
+    <div class="tablewrap"><table class="grid" id="chTable"></table></div>
   </div>
-  <div class="card"><h3 style="margin:0 0 6px">Things to know before choosing</h3><div id="ruleNotes"></div></div>
+  <div class="card"><h3 style="margin:0 0 6px">Curated genomes left out</h3><div id="chLeft" class="muted"></div></div>
+  <div class="card"><h3 style="margin:0 0 6px">Notes</h3><div id="ruleNotes"></div></div>
+  <div class="card"><details><summary>Earlier options: technology rule x gap-filler rule grid (superseded)</summary>
+    <div class="muted" style="margin:6px 0">The four-step version explored before the three-step scheme was chosen: one technology rule for all curated genomes (rows) and one rule for the class gap-fillers (columns). Kept for reference only.</div>
+    <div class="tablewrap" style="max-height:none"><table class="grid" id="ruleGrid"></table></div>
+    <div class="muted" style="margin-top:6px" id="ruleFoot"></div></details></div>
 </section>
 
 <section class="panel" id="explore">
@@ -434,9 +441,12 @@ function setRule() {
   const t = $("#tRuleTech").value, gp = $("#tRuleGap").value;
   $("#tRuleGap").disabled = $("#tRuleTick").disabled = !t;
   if (!t || !OPT) { RULE = null; $("#tRuleInfo").innerHTML = $("#tRuleInfo").dataset.help; drawTree(); return; }
-  const c = OPT.grid.find(r => r.tech === t && r.gap === gp), gapByCls = {}, refillByCls = {};
+  const ch = t === "chosen"; $("#tRuleGap").disabled = ch;
+  const c = ch ? OPT.chosen : OPT.grid.find(r => r.tech === t && r.gap === gp), gapByCls = {}, refillByCls = {};
   c.gap_list.forEach(x => { (x.refill ? refillByCls : gapByCls)[x.cls] = x; });
   RULE = {cell: c, gapByCls, refillByCls, dropped: new Set(c.cand_dropped)};
+  if (ch) { $("#tRuleInfo").innerHTML = `<b>Chosen selection: ${fmtI(c.n_final)}</b> genomes = ${fmtI(c.n_base)} (i) + ${c.n_ii_cur + c.n_ii_gap} (ii) long reads + ${c.n_iii_cur + c.n_iii_gap} (iii) exceptions · <b>${c.classes_covered}</b>/${OPT.n_classes} classes · ` +
+    `former core protists and <i>Chlamydomonas</i> not drawn (${c.n_ii_pool + c.n_iii_pool}) · out: ${c.cand_dropped.length} hand-picked (struck through) · ↺ = class gap-filler switched to another assembly. Full list on the Selection rules tab.`; drawTree(); return; }
   $("#tRuleInfo").innerHTML = `<b>${fmtI(c.n_final)}</b> genomes: ${fmtI(OPT.n_base)} in (i) + ${c.n_ii_hand + c.n_iii} hand-picked + ${c.n_ii_pool} former core protists/<i>Chlamydomonas</i> (not drawn; ${c.pool_dropped.length} out) + ${c.n_gap} gap-fillers · <b>${c.classes_covered}</b>/${OPT.n_classes} classes · ` +
     `out: ${c.cand_dropped.length} hand-picked, ${c.gap_unfilled.length + c.cand_classes_lost.length} classes left empty · ${c.n_gap_repicked} gap-fillers switched to another assembly (↺)`;
   drawTree();
@@ -595,74 +605,81 @@ function ruleRender() {
   $("#ruleGrid").innerHTML = `<thead><tr><th>(ii)+(iii) curated genomes: technology</th>${Object.keys(R).map(g => `<th style="text-align:center">(iv) gap-fillers:<br><span style="font-weight:400">${R[g]}</span></th>`).join("")}</tr></thead><tbody>` +
     Object.keys(T).map(t => `<tr><td><b>${T[t]}</b></td>${Object.keys(R).map(g => { const c = cell(t, g);
       return `<td class="cell ${t === optSel.tech && g === optSel.gap ? "on" : ""}" data-t="${t}" data-g="${g}"><b>${fmtI(c.n_final)}</b> genomes<br><span class="muted">+${c.n_total} on (i) · ${c.classes_covered} classes</span></td>`; }).join("")}</tr>`).join("") + "</tbody>";
-  document.querySelectorAll("#ruleGrid td.cell").forEach(td => td.onclick = () => { optSel = {tech: td.dataset.t, gap: td.dataset.g}; ruleRender(); });
-  setTimeout(() => { const b = $("#ruleToTree"); if (b) b.onclick = () => { $("#tRuleTech").value = optSel.tech; $("#tRuleGap").value = optSel.gap;
-    document.querySelector('.tab[data-p="tree"]').click(); setRule(); }; }, 0);
-  $("#ruleFoot").innerHTML = `<button class="small" id="ruleToTree"><b>Show this rule on the tree</b></button> ` + `For comparison, the current plan (Plan tab) adds <b>${OPT.current.n_total}</b> genomes, but its gap-fillers were chosen by assembly level first, which cannot be written as one clean rule (see notes).` +
-    (OPT.repick_busco_missing.length ? ` <b style="color:var(--hostline)">BUSCO still running for ${OPT.repick_busco_missing.length} re-picked assemblies: numbers with a BUSCO threshold will change slightly.</b>` : "");
-  const c = cell(optSel.tech, optSel.gap), core = OPT.core, ct = core.collection, rt = core.read_type;
-  const hifiCore = (rt["HiFi"] || 0) + (rt["HiFi+ONT"] || 0);
-  $("#ruleTiles").innerHTML = [[fmtI(OPT.n_base), "(i) DToL + VGP + references"], [c.n_ii, `(ii) curated NCBI (${c.n_ii_protist} core protists)`], [c.n_iii, "(iii) literature only"],
-    [c.n_gap, "(iv) class gap-fillers"], [fmtI(c.n_final), "final set"], [`${c.classes_covered}/${OPT.n_classes}`, "eukaryotic classes"]]
-    .map(([n, l]) => `<div class="tile"><div class="n">${n}</div><div class="l">${l}</div></div>`).join("");
-  const techTxt = {any: "regardless of sequencing technology", lr_chr: "either assembled from PacBio HiFi or Oxford Nanopore (ONT) long reads or scaffolded to chromosome level (as all assemblies in (i) are)",
-    lr: "assembled from PacBio HiFi or Oxford Nanopore (ONT) long reads", hifi: "assembled from PacBio HiFi reads"}[optSel.tech];
-  const waive = "the BUSCO threshold was waived for obligate parasites and symbionts, whose gene sets are naturally reduced";
-  const gapTxt = {none: ". No minimum quality threshold was applied to these genomes, because each is the only representative of its class",
-    floor: `, and kept it only if its contig N50 was at least 100 kb and its BUSCO completeness at least 50% (eukaryota_odb10, compleasm v0.2.10; ${waive})`,
-    lr: ", and kept it only if it had been assembled from long reads",
-    strict: `, and kept it only if it had been assembled from long reads, had a contig N50 of at least 1 Mb and BUSCO completeness of at least 80% (eukaryota_odb10, compleasm v0.2.10; ${waive})`}[optSel.gap];
-  const models = optSel.tech === "any" ? "" : ` Five model organisms with finished reference genomes (<i>Saccharomyces cerevisiae</i> S288C, <i>Schizosaccharomyces pombe</i>, <i>Dictyostelium discoideum</i>, <i>Cyanidioschyzon merolae</i> and <i>Chlorella sorokiniana</i>) were included regardless of technology.`;
-  const nv = c.nov, nh = c.n_ii + c.n_iii, low = c.nov_low, it = o => `<i>${o}</i>`;
-  const list = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
-  const novTxt = `Of the ${nh} genomes added in (ii) and (iii), ${list([[nv.phylum + nv.class, "belong to a phylum or class"], [nv.order, "to an order"], [nv.family, "to a family"]].filter(x => x[0]).map(x => x[0] + " " + x[1]))} with no genome in (i) (NCBI Taxonomy)` +
-    (low.length ? `; the other ${low.length} add a genus or species to a family with at most ${Math.max(...low.map(x => x.core_family_n))} genomes in (i)` + (low.length <= 8 ? ` (${list(low.map(x => it(x.organism)))}). ` : ". ") : ". ");
-  const refill = c.n_refilled ? ` Classes whose only curated genome failed the technology rule in (ii) or (iii) were treated in the same way.` : "";
-  const ath = core.reference.filter(r => r.organism === "Arabidopsis thaliana");
+    $("#ruleFoot").innerHTML = `Cells: final number of genomes, genomes added on top of (i), classes represented (of ${OPT.n_classes}).`;
+}
+
+const STEPLAB = {"ii curated": "(ii) long reads: curated", "ii class": "(ii) long reads: class gap-filler",
+  "iii curated": "(iii) exception: curated protist / reference", "iii class": "(iii) exception: class with no long-read assembly"};
+function chRows() { const st = $("#chStep").value, gr = $("#chGroup").value, q = $("#chQ").value.trim().toLowerCase();
+  return OPT.chosen.rows.filter(r => (!st || r.step + " " + r.how === st) && (!gr || r.group === gr) && (!q || (r.organism + " " + r.cls).toLowerCase().includes(q))); }
+function chTable() {
+  const rows = chRows(), C = OPT.chosen;
+  $("#chCount").textContent = `${rows.length} of ${C.rows.length} genomes shown`;
+  $("#chTable").innerHTML = `<thead><tr><th>Step</th><th>Source</th><th>Group</th><th>Class</th><th>Organism</th><th>Accession</th><th>Read type</th><th>Level</th><th class="num">Contig N50</th><th class="num">BUSCO C</th></tr></thead><tbody>` +
+    rows.map(r => `<tr><td>${STEPLAB[r.step + " " + r.how]}</td><td>${r.src}</td><td>${r.group}</td><td>${r.cls}</td><td><i>${r.organism}</i></td><td>${r.accession}</td><td>${r.read_type}</td><td>${r.level || ""}</td>` +
+      `<td class="num">${r.n50_kb == null ? "" : fmtKb(r.n50_kb)}</td><td class="num">${r.busco == null ? "" : fmtN(r.busco) + "%"}</td></tr>`).join("") + "</tbody>";
+}
+function chosenRender() {
+  const C = OPT.chosen, core = OPT.core, ct = core.collection, ex = core.excluded;
+  $("#chTiles").innerHTML = [[fmtI(C.n_base), "(i) DToL + VGP + references"], [C.n_ii_cur + C.n_ii_gap, `(ii) long reads: ${C.n_ii_cur} curated + ${C.n_ii_gap} class gap-fillers`],
+    [C.n_iii_cur + C.n_iii_gap, `(iii) exceptions: ${C.n_iii_cur} curated + ${C.n_iii_gap} class representatives`], [fmtI(C.n_final), "final set"],
+    [`${C.classes_covered}/${OPT.n_classes}`, "eukaryotic classes"]].map(([n, l]) => `<div class="tile"><div class="n">${n}</div><div class="l">${l}</div></div>`).join("");
+  if (!$("#chStep").options.length) {
+    $("#chStep").innerHTML = `<option value="">all steps</option>` + Object.entries(STEPLAB).map(([k, v]) => `<option value="${k}">${v} (${C.rows.filter(r => r.step + " " + r.how === k).length})</option>`).join("");
+    $("#chGroup").innerHTML = `<option value="">all groups</option>` + [...new Set(C.rows.map(r => r.group))].sort().map(g => `<option>${g}</option>`).join("");
+    $("#chStep").onchange = $("#chGroup").onchange = $("#chQ").oninput = chTable;
+    $("#chDl").onclick = () => { const h = ["step", "how", "src", "group", "cls", "organism", "accession", "read_type", "level", "n50_kb", "busco"];
+      const t = [h.join("\t")].concat(chRows().map(r => h.map(k => r[k] == null ? "" : r[k]).join("\t"))).join("\n");
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([t], {type: "text/tab-separated-values"})); a.download = "DTOL+_selection_ii_iii.tsv"; a.click(); };
+    $("#ruleToTree").onclick = () => { $("#tRuleTech").value = "chosen"; document.querySelector('.tab[data-p="tree"]').click(); setRule(); };
+    $("#chTick").onclick = () => { $("#tRuleTech").value = "chosen"; setRule(); const gs = ruleGenomes();
+      if (SEL.size && !confirm(`Replace your ${SEL.size} ticks with the ${gs.length} genomes of this selection?`)) return;
+      SEL = new Set(gs.map(gkey)); selUpdate(); alert(`Ticked ${gs.length} genomes (the ${C.rows.length - gs.length} former core protists and Chlamydomonas are not in the explorer table).`); };
+  }
+  chTable();
   const hum = core.reference.filter(r => r.organism === "Homo sapiens"), numW = n => ["zero", "one", "two", "three", "four", "five", "six"][n] || n;
   const humName = a => /GRCh38/.test(a) ? "GRCh38" : /T2T-CHM13/.test(a) ? "T2T-CHM13" : /HG002_mat/.test(a) ? "HG002 maternal" : /HG002_pat/.test(a) ? "HG002 paternal" : a;
   const hn = hum.map(r => humName(r.assembly)), hg = hn.filter(x => /^HG002/.test(x));
+  const list = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
   const humTxt = list(hn.filter(x => !/^HG002/.test(x)).concat(hg.length === 2 ? ["both haplotypes of HG002"] : hg));
-  const ontWhy = /lr/.test(optSel.tech) ? "; we accepted ONT because many early-diverging lineages have no HiFi assembly" : "";
-  const ex = core.excluded, rt0 = core.read_type;
-  $("#para").innerHTML = `We assembled the genome set in four steps, aiming to cover as much of eukaryotic diversity as possible, particularly early-diverging lineages. ` +
+  const nv = C.nov, low = C.nov_low, ncur = C.n_ii_cur + C.n_iii_cur, rt = C.rt_iii;
+  const rtTxt = list([[rt["PacBio CLR"], "PacBio CLR"], [rt["short reads"], "short reads"], [rt["other or unrecorded"], "other or unrecorded technologies"]].filter(x => x[0]).map(x => `${x[0]} ${x[1]}`));
+  $("#para").innerHTML = `We assembled the genome set in three steps, aiming to cover as much of eukaryotic diversity as possible, particularly early-diverging lineages, with long-read assemblies wherever they exist. ` +
     `(i) Project assemblies. We retrieved from NCBI all chromosome-level eukaryotic assemblies of the Darwin Tree of Life (${fmtI(ct.dtol)}) and Vertebrate Genomes (${fmtI(ct.vgp)}) projects, all assembled from PacBio HiFi reads (alone or with ONT); assemblies of these projects built from ONT reads alone (${ex["ONT only assembly"]}) or PacBio CLR reads alone (${ex["CLR assembly"]}) were excluded. ` +
     `We added reference assemblies of two model species, which therefore appear more than once: ${numW(hum.length)} of the human genome (${humTxt}) and the <i>Arabidopsis thaliana</i> TAIR12 telomere-to-telomere assembly, alongside the Darwin Tree of Life <i>A. thaliana</i> assembly. ` +
-    `This gave ${fmtI(OPT.n_base)} assemblies representing ${OPT.n_base_classes} eukaryotic classes. ` +
-    `(ii) Curated NCBI assemblies. We searched NCBI Assembly and the literature for lineages with no or few genomes in (i) and ${optSel.tech === "any" ? `added all ${c.n_ii} NCBI assemblies found (${c.n_ii_protist} of them protists), regardless of sequencing technology` : `added the ${c.n_ii} NCBI assemblies found (${c.n_ii_protist} of them protists) that were ${techTxt}${ontWhy}`}.${models} ` +
-    `(iii) Assemblies from the literature. We added ${c.n_iii} assemblies of such lineages that meet the same criterion but are available only from their original publications. ` +
-    novTxt +
-    `(iv) Filling the remaining classes. Steps (ii) and (iii) add depth to poorly sampled lineages; to cover the remaining classes, for each eukaryotic class in NCBI Taxonomy that was still without a genome and had an assembly in NCBI, we took the assembly built from long reads (PacBio HiFi or ONT) with the highest contig N50, or, if none was built from long reads, the assembly with the highest contig N50${gapTxt}.${refill} This step added ${c.n_gap} genomes. ` +
-    `The final set comprises ${fmtI(c.n_final)} eukaryotic genomes (${fmtI(OPT.n_base)} + ${c.n_ii} + ${c.n_iii} + ${c.n_gap}), representing ${c.classes_covered} of the ${OPT.n_classes} eukaryotic classes in NCBI Taxonomy; ${OPT.n_no_genome} classes have no genome assembly available.`;
-  $("#ruleDropped").innerHTML = (c.cand_dropped.length ? `<b>${c.cand_dropped.length}</b> hand-picked left out: ` + c.cand_dropped.map(o => `<i>${o}</i>`).join(", ") : "No hand-picked genome left out") +
-    (c.pool_dropped.length ? `<br><br><b>${c.pool_dropped.length}</b> former core protists left out (PacBio CLR): ` + c.pool_dropped.map(o => `<i>${o}</i>`).join(", ") : "") +
-    (c.cand_readded.length ? `<br><br>Back in because the genome they lost to (redundancy) is now out: ${c.cand_readded.map(o => `<i>${o}</i>`).join(", ")}` : "") +
-    (c.cand_classes_lost.length ? `<br><br>Classes lost (no assembly passes step iii either): ${c.cand_classes_lost.join(", ")}` : "");
-  const rp = c.gap_list.filter(x => x.repicked), rf = c.gap_list.filter(x => x.refill);
-  $("#ruleGaps").innerHTML = `<b>${c.n_gap}</b> classes filled; <b>${c.gap_unfilled.length}</b> of the 120 missing classes stay empty under this rule` +
-    (c.gap_unfilled.length ? ` (${c.gap_unfilled.join(", ")})` : "") + "." +
-    (rf.length ? `<br><br><b>${rf.length}</b> refilled after their hand-picked genome failed: ` + rf.map(x => `${x.cls} (<i>${x.organism}</i>)`).join(", ") : "") +
-    (rp.length ? `<br><br><b>${rp.length}</b> use a different assembly than the current plan (long reads first): ` +
-      rp.map(x => `${x.cls}: <i>${x.organism}</i> ${x.accession} (${x.read_type}, contig N50 ${fmtKb(x.n50_kb)}, BUSCO ${x.busco == null ? "running" : fmtN(x.busco) + "%"})`).join("; ") : "");
+    `This gave ${fmtI(C.n_base)} assemblies representing ${OPT.n_base_classes} eukaryotic classes. ` +
+    `(ii) Long-read assemblies beyond the projects. We searched NCBI Assembly and the literature for lineages with no or few genomes in (i) and added the ${C.n_ii_cur} assemblies found that were built from PacBio HiFi or Oxford Nanopore (ONT) long reads (${C.n_ii_lit} of them available only from their original publications); we accepted ONT because many early-diverging lineages have no HiFi assembly. ` +
+    `Then, for each eukaryotic class in NCBI Taxonomy still without a genome, we added the long-read assembly in NCBI with the highest contig N50 (${C.n_ii_gap} assemblies). This brought the set to ${C.classes_after_ii} classes. ` +
+    `(iii) Exceptions where no long-read assembly exists. Many lineages, protists in particular, have no long-read assembly. We therefore added ${C.n_iii_cur - 2} curated protist assemblies built from other technologies, and the reference genomes of the model yeasts <i>Saccharomyces cerevisiae</i> S288C and <i>Schizosaccharomyces pombe</i> (${C.n_iii_cur} in total: ${rtTxt}). ` +
+    `For each class still without a genome, we added the available assembly with the highest contig N50 (${C.n_iii_gap} assemblies, ${C.n_iii_gap_protist} of them protist classes). ` +
+    `No minimum quality threshold was applied to the class representatives of (ii) and (iii), because each is the only genome of its class. ` +
+    `Of the ${ncur} curated genomes in (ii) and (iii), ${list([[nv.phylum + nv.class, "belong to a phylum or class"], [nv.order, "to an order"], [nv.family, "to a family"]].filter(x => x[0]).map(x => x[0] + " " + x[1]))} with no genome in (i) (NCBI Taxonomy)` +
+    (low.length ? `; the other ${low.length} add a genus or species to a family with at most ${Math.max(...low.map(x => x.core_family_n))} genomes in (i). ` : ". ") +
+    `The final set comprises ${fmtI(C.n_final)} eukaryotic genomes (${fmtI(C.n_base)} + ${C.n_ii_cur + C.n_ii_gap} + ${C.n_iii_cur + C.n_iii_gap}), representing ${C.classes_covered} of the ${OPT.n_classes} eukaryotic classes in NCBI Taxonomy; ${OPT.n_no_genome} classes have no genome assembly available.`;
+  $("#chLeft").innerHTML = `<b>${C.left_out.length}</b> curated genomes are not in the set:<br>` + C.left_out.map(l => `<i>${l.organism}</i> (${l.group}, ${l.read_type}): ${l.why}`).join("<br>");
 }
 function ruleNotes() {
-  const core = OPT.core, rt = core.read_type;
+  const core = OPT.core, C = OPT.chosen;
   $("#ruleNotes").innerHTML = [
-    `<b>Gap-fillers were not picked by one clean rule.</b> The original pick ranked assembly level first (chromosome > scaffold > contig), so a short-read scaffold assembly beat a HiFi contig assembly of the same class with a 100-fold higher contig N50 (e.g. Diplura: <i>Campodea augens</i>, short reads, contig N50 33 kb, vs <i>Occasjapyx japonicus</i>, HiFi, 15.5 Mb). All options here use one rule instead: long reads first, then the highest contig N50. That changes the genome in <b>${OPT.repick.length}</b> of the 120 classes; BUSCO and auN for the new picks come from the same local compleasm run.`,
-    `<b>ONT is treated differently in the core and in the additions.</b> The core excluded ${core.excluded["ONT only assembly"]} ONT-only assemblies, but the "HiFi or ONT" rule accepts them in the additions. Only "PacBio HiFi only" matches the core exactly. With an ONT-accepting rule the paragraph says why ONT was accepted for the additions; the fully consistent alternative is to bring the ${core.excluded["ONT only assembly"]} ONT-only DToL/VGP assemblies back into the core.`,
-    `<b>Step (i) is defined by project, not by "everything in NCBI".</b> The DToL and VGP assemblies are all HiFi (alone or with ONT); the only non-HiFi assembly in (i) is GRCh38 (Sanger). The ${OPT.n_pool_protists} protists and <i>Chlamydomonas</i> that used to sit in the core were a curated list (${OPT.n_pool_protists} of about 460 chromosome-level protist assemblies in NCBI), so they are judged in step (ii) with the same technology rule as the hand-picked genomes. ${(rt["CLR"] || 0) + (rt["CLR+ONT"] || 0)} of them are PacBio CLR: out under "HiFi or ONT", in under "or chromosome-level" (all are chromosome-level). Dropping them empties no class.`,
-    `<b>Why step (iv) is needed when Sanger also sequences these groups.</b> 12 of the 120 classes filled in (iv) have Wellcome Sanger Tree of Life assemblies from projects other than DToL (e.g. Aquatic Symbiosis Genomics, parasite genomics): the ctenophores <i>Bolinopsis mikado</i> and <i>Beroe abyssicola</i>, the glass sponges <i>Acanthascus</i> and <i>Bolosoma</i>, <i>Trichuris ovis</i>, <i>Schistosoma</i>, <i>Corticium</i>, <i>Themiste</i> and others. They are not in (i) because (i) takes only the DToL and VGP projects. Step (iv) considers them like every other NCBI assembly and picks by the same rule (long reads, then contig N50); some win (<i>Trichuris ovis</i>, <i>Corticium candelabrum</i>, <i>Beroe abyssicola</i> for Nuda), others lose to a more contiguous assembly from another group (Hexactinellida: <i>Farrea occa</i>, HiFi, contig N50 7.5 Mb vs <i>Acanthascus dawsoni</i>, 1.1 Mb). Sanger Tree of Life PacBio assemblies count as HiFi, as for the hand-picked genomes.`,
-    `<b>Why steps (ii) and (iv) are kept separate.</b> They do different jobs. Step (iv) guarantees breadth: exactly one genome for every class still empty, picked mechanically. Step (ii) adds depth where one genome per class is not enough: about a third of its genomes fall in classes already in (i) (ferns, diatoms, flowering plants, lycophytes, red algae), and in new classes it often adds several genomes from different orders. Folding (ii) into (iv) would keep the same number of classes but drop about 80 genomes, and the mechanical pick agrees with the hand-picked genome in only about half of the classes.`,
-    `<b>PacBio with no recorded read type</b> (e.g. <i>Morchella sextelata</i>, <i>Sphaeropteris lepifera</i>) does not count as HiFi; neither does CLR.`,
-    `<b>How "no genome in (i)" is counted:</b> for each genome added in (ii) or (iii), the highest NCBI Taxonomy rank (phylum, class, order, family, genus, species) whose taxon has no genome in (i). When that taxon has no rank (e.g. Metamonada, "Opisthokonta incertae sedis"), it counts as new at the rank below the deepest ranked taxon shared with (i), i.e. usually phylum level.`,
-    `<b>Thresholds:</b> contig N50 from NCBI or the paper; BUSCO = complete (single + duplicated, duplication never penalised), eukaryota_odb10 with compleasm 0.2.10 for NCBI assemblies.`
+    `<b>One rule for every class representative.</b> In (ii) and (iii) a class still without a genome gets the assembly with the highest contig N50, long-read assemblies first. (The first gap-filler list ranked assembly level first, so a short-read scaffold assembly could beat a HiFi contig assembly with a 100-fold higher contig N50, e.g. Diplura: <i>Campodea augens</i>, 33 kb, vs <i>Occasjapyx japonicus</i>, HiFi, 15.5 Mb. Re-picking by the rule changed ${OPT.repick.length} of the 120 classes; BUSCO and auN of the new picks come from the same local compleasm run.)`,
+    `<b>A curated genome can be its class's representative.</b> <i>Ginkgo biloba</i> (PacBio CLR, chromosome-level, contig N50 1.6 Mb) is the only Ginkgoopsida genome worth having: the best NCBI alternative is a short-read assembly with a 1 kb contig N50, so the rule picks ours. In Zoopagomycetes the rule picks <i>Syncephalis plumigaleata</i> (contig N50 741 kb) over the hand-picked <i>Piptocephalis tieghemiana</i> (77 kb).`,
+    `<b>Protist exceptions are skipped when the same species has a long-read genome.</b> <i>Nannochloropsis oceanica</i>: a HiFi assembly (hifiasm, contig N50 1.2 Mb) fills Eustigmatophyceae in (ii), so the hand-picked PacBio CLR assembly of the same species is not added in (iii).`,
+    `<b>ONT is treated differently in (i) and in (ii).</b> (i) excluded ${core.excluded["ONT only assembly"]} ONT-only DToL/VGP assemblies, but (ii) accepts ONT. The paragraph says why (many early-diverging lineages have no HiFi assembly); the fully consistent alternative is to bring the ${core.excluded["ONT only assembly"]} ONT-only DToL/VGP assemblies back into (i).`,
+    `<b>Step (i) is defined by project, not by "everything in NCBI".</b> The DToL and VGP assemblies are all HiFi (alone or with ONT); the only non-HiFi assembly in (i) is GRCh38 (Sanger). The ${OPT.n_pool_protists} protists and <i>Chlamydomonas</i> that used to sit in the core were a curated list (${OPT.n_pool_protists} of about 460 chromosome-level protist assemblies in NCBI), so they are judged like the hand-picked genomes: ${C.n_ii_pool} long-read ones in (ii), ${C.n_iii_pool} PacBio CLR ones in (iii) as protist exceptions.`,
+    `<b>Wellcome Sanger assemblies outside DToL.</b> 12 of the classes filled in (ii)-(iii) have Wellcome Sanger Tree of Life assemblies from other projects (Aquatic Symbiosis Genomics, parasite genomics): the ctenophores <i>Bolinopsis mikado</i> and <i>Beroe abyssicola</i>, the glass sponges <i>Acanthascus</i> and <i>Bolosoma</i>, <i>Trichuris ovis</i>, <i>Schistosoma</i>, <i>Corticium</i>, <i>Themiste</i> and others. They are not in (i) because (i) takes only DToL and VGP; the class rule treats them like any NCBI assembly. Some win (<i>Trichuris ovis</i>, <i>Corticium candelabrum</i>, <i>Beroe abyssicola</i> for Nuda), others lose to a more contiguous assembly (Hexactinellida: <i>Farrea occa</i>, HiFi, 7.5 Mb vs <i>Acanthascus dawsoni</i>, 1.1 Mb). Tentaculata follows the rule: the CRG <i>Mnemiopsis leidyi</i> (ONT, chromosome-level, contig N50 3.7 Mb, BUSCO 87.1%).`,
+    `<b>What counts as long reads:</b> PacBio HiFi (Sanger Tree of Life PacBio counts as HiFi) or ONT. PacBio CLR and PacBio with no recorded read type (e.g. <i>Morchella sextelata</i>, <i>Sphaeropteris lepifera</i>) do not.`,
+    `<b>Protists</b> here means every eukaryote outside animals, fungi and land plants, so algae (green, red, glaucophyte, streptophyte, brown and others) count as protists.`,
+    `<b>How "no genome in (i)" is counted:</b> for each curated genome in (ii) or (iii), the highest NCBI Taxonomy rank (phylum, class, order, family, genus, species) whose taxon has no genome in (i). When that taxon has no rank (e.g. Metamonada, "Opisthokonta incertae sedis"), it counts as new at the rank below the deepest ranked taxon shared with (i), i.e. usually phylum level.`,
+    `<b>BUSCO</b> = complete (single + duplicated; duplication never penalised), eukaryota_odb10 with compleasm 0.2.10 for NCBI assemblies, the paper's own value for literature assemblies. Not used to select anything; shown for information.`
   ].map(t => `<div class="note">${t}</div>`).join("");
 }
-fetch("selection_options.json").then(r => r.json()).then(o => { OPT = o; ruleNotes(); ruleRender();
+fetch("selection_options.json").then(r => r.json()).then(o => { OPT = o; ruleNotes(); ruleRender(); chosenRender();
   $("#tRuleInfo").dataset.help = $("#tRuleInfo").innerHTML;
-  Object.entries(o.tech).forEach(([k, v]) => $("#tRuleTech").insertAdjacentHTML("beforeend", `<option value="${k}">(ii)+(iii): ${v}</option>`));
+  $("#tRuleTech").insertAdjacentHTML("beforeend", `<option value="chosen">Chosen selection (3 steps)</option>`);
+  Object.entries(o.tech).forEach(([k, v]) => $("#tRuleTech").insertAdjacentHTML("beforeend", `<option value="${k}">earlier option: ${v}</option>`));
   Object.entries(o.gaprule).forEach(([k, v]) => $("#tRuleGap").insertAdjacentHTML("beforeend", `<option value="${k}">(iv): ${v}</option>`));
   $("#tRuleTech").onchange = $("#tRuleGap").onchange = setRule;
+  $("#tRuleTech").value = "chosen"; setRule();
   $("#tRuleTick").onclick = () => { if (!RULE) return; const gs = ruleGenomes();
     if (SEL.size && !confirm(`Replace your ${SEL.size} ticks with the ${gs.length} genomes this rule adds?`)) return;
     SEL = new Set(gs.map(gkey)); selUpdate(); }; });
