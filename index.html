@@ -131,6 +131,14 @@ details summary{cursor:pointer;font-weight:600}
     <button class="small" id="chTick">Tick these genomes (for the CSV)</button>
   </div>
   <div class="card">
+    <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:8px"><h3 style="margin:0">Tree of the selection</h3>
+      <span class="row" style="gap:10px;flex-wrap:wrap" id="stShow"></span>
+      <span class="row" style="gap:6px"><button class="small" id="stFit">Fit</button><button class="small" id="stIn">+</button><button class="small" id="stOut">−</button></span></div>
+    <div class="tlegend" style="margin:8px 0" id="stLegend"></div>
+    <div id="stBox" style="height:78vh;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)"></div>
+    <div class="muted" style="margin-top:6px">NCBI Taxonomy with the Burki et al. 2020 backbone; branch lengths mean nothing. Step (i) is collapsed to one tip per class (number of genomes in brackets). Scroll to zoom, drag to pan, hover a tip for details.</div>
+  </div>
+  <div class="card">
     <div class="row" style="justify-content:space-between"><h3 style="margin:0">Methods paragraph (draft)</h3>
       <button class="small" id="paraCopy">Copy text</button></div>
     <div class="para" id="para" style="margin-top:10px"></div>
@@ -674,6 +682,7 @@ function ruleNotes() {
   ].map(t => `<div class="note">${t}</div>`).join("");
 }
 fetch("selection_options.json").then(r => r.json()).then(o => { OPT = o; ruleNotes(); ruleRender(); chosenRender();
+  fetch("tree_selection.json").then(r => r.json()).then(t => { STREE = t; drawSelTree(); });
   $("#tRuleInfo").dataset.help = $("#tRuleInfo").innerHTML;
   $("#tRuleTech").insertAdjacentHTML("beforeend", `<option value="chosen">Chosen selection (3 steps)</option>`);
   Object.entries(o.tech).forEach(([k, v]) => $("#tRuleTech").insertAdjacentHTML("beforeend", `<option value="${k}">earlier option: ${v}</option>`));
@@ -711,10 +720,64 @@ fetch("data.json").then(r => r.json()).then(d => {
   $("#tIn").onclick = () => d3.select("#treebox svg").transition().call(tZoom.scaleBy, 1.4);
   $("#tOut").onclick = () => d3.select("#treebox svg").transition().call(tZoom.scaleBy, 1 / 1.4);
 });
+
+// ---------------- tree of the chosen selection (Selection rules tab) ----------------
+let STREE = null, stZoom = null, stDrawn = false;
+const ST = {base: ["(i) DToL + VGP + references (per class)", "var(--grey)", "circle", true], ii_cur: ["(ii) long reads: curated", "var(--blue)", "square", true],
+  ii_cls: ["(ii) long reads: class gap-filler", "var(--blue)", "diamond", true], iii_cur: ["(iii) exception: curated", "var(--orange)", "square", true],
+  iii_cls: ["(iii) exception: class representative", "var(--orange)", "diamond", true], out: ["curated, left out", "var(--grey)", "square", false],
+  none: ["class with no genome assembly", "var(--grey)", "circle", false]};
+const stMark = (k, x = 0, y = 0) => { const [, , sh] = ST[k];
+  return sh === "circle" ? `M${x - 4.5},${y}a4.5,4.5 0 1,0 9,0a4.5,4.5 0 1,0 -9,0` : sh === "square" ? `M${x - 4.5},${y - 4.5}h9v9h-9Z` : `M${x},${y - 5.5}L${x + 5.5},${y}L${x},${y + 5.5}L${x - 5.5},${y}Z`; };
+function stInit() {
+  if ($("#stShow").childElementCount) return;
+  const cnt = {}; (function w(n) { if (n.c) n.c.forEach(w); else cnt[n.t] = (cnt[n.t] || 0) + 1; })(STREE);
+  $("#stShow").innerHTML = Object.entries(ST).map(([k, v]) => `<label><input type="checkbox" data-k="${k}" ${k === "out" || k === "none" || k === "base" ? "" : ""} checked> ` +
+    `<svg width="12" height="12" style="vertical-align:-1px"><path d="${stMark(k, 6, 6)}" fill="${v[3] ? v[1] : "none"}" stroke="${v[1]}" stroke-width="${v[3] ? 0 : 1.4}"/></svg> ${v[0]} (${cnt[k] || 0})</label>`).join("");
+  $("#stShow").querySelectorAll("input").forEach(x => x.onchange = drawSelTree);
+  $("#stFit").onclick = () => stFit(); $("#stIn").onclick = () => d3.select("#stBox svg").transition().call(stZoom.scaleBy, 1.4);
+  $("#stOut").onclick = () => d3.select("#stBox svg").transition().call(stZoom.scaleBy, 1 / 1.4);
+}
+let stDims = [0, 0];
+function stFit() { const b = $("#stBox"), [w, h] = stDims, k = Math.min(1, (b.clientWidth - 20) / w);
+  d3.select("#stBox svg").call(stZoom.transform, d3.zoomIdentity.translate(10, 16).scale(k)); }
+function drawSelTree() {
+  if (!STREE || !window.d3 || !$("#rules").classList.contains("on")) return;
+  stInit(); stDrawn = true;
+  const show = {}; $("#stShow").querySelectorAll("input").forEach(x => show[x.dataset.k] = x.checked);
+  const prune = n => { if (!n.c) return show[n.t] ? n : null; const c = n.c.map(prune).filter(Boolean); if (!c.length) return null;
+    if (c.length === 1 && !n.n) return c[0]; return {n: n.n, c}; };
+  const data = prune(STREE), box = $("#stBox"); box.innerHTML = ""; if (!data) return;
+  const root = d3.hierarchy(data, d => d.c), n = root.leaves().length, H = n * 14, W = root.height * 26;
+  d3.cluster().size([H, W]).separation(() => 1)(root);
+  const svg = d3.select(box).append("svg").attr("width", "100%").attr("height", "100%"), g = svg.append("g");
+  g.append("g").selectAll("path").data(root.links()).join("path").attr("d", l => `M${l.source.y},${l.source.x}V${l.target.x}H${l.target.y}`)
+    .attr("fill", "none").attr("stroke", "var(--axis)").attr("stroke-width", 1);
+  g.append("g").selectAll("text").data(root.descendants().filter(d => d.children && d.data.n && d.depth > 0)).join("text")
+    .attr("x", d => d.y - 4).attr("y", d => d.x - 4).attr("text-anchor", "end").attr("font-size", 10).attr("font-style", "italic").attr("fill", "var(--ink2)").text(d => d.data.n);
+  const tips = g.append("g").selectAll("g").data(root.leaves()).join("g").attr("transform", d => `translate(${W},${d.x})`);
+  tips.append("path").attr("d", d => stMark(d.data.t)).attr("fill", d => ST[d.data.t][3] ? ST[d.data.t][1] : "var(--surface)")
+    .attr("stroke", d => ST[d.data.t][3] ? "var(--surface)" : ST[d.data.t][1]).attr("stroke-width", d => ST[d.data.t][3] ? 1 : 1.4);
+  const it = t => t === "base" || t === "none" ? "normal" : "italic";
+  tips.append("text").attr("x", 9).attr("dy", "0.35em").attr("font-size", 11).attr("font-style", d => it(d.data.t))
+    .attr("fill", d => d.data.t === "base" || d.data.t === "none" || d.data.t === "out" ? "var(--ink2)" : "var(--ink)")
+    .attr("text-decoration", d => d.data.t === "out" ? "line-through" : null).text(d => d.data.l);
+  tips.append("rect").attr("x", -7).attr("y", -7).attr("width", d => 16 + 6.2 * d.data.l.length).attr("height", 14).attr("fill", "transparent")
+    .on("mousemove", (ev, d) => { const t = $("#tip"), i = d.data.i || {}, k = d.data.t; t.style.display = "block";
+      t.style.left = (ev.clientX + 14) + "px"; t.style.top = (ev.clientY + 10) + "px";
+      t.innerHTML = k === "base" ? `<b>${i.name}</b><br>${i.n} genomes in step (i)` : k === "none" ? `<b>${i.name}</b><br>no genome assembly in NCBI` :
+        `<b><i>${i.organism}</i></b><br>${ST[k][0]}<br>${i.src || ""}${i.cls ? " · " + i.cls : ""}` + (i.accession ? `<br>${i.accession}` : "") +
+        `<br>${i.read_type || "–"}${i.level ? " · " + i.level : ""}` + (i.n50_kb != null ? ` · contig N50 ${fmtKb(i.n50_kb)}` : "") + (i.busco != null ? ` · BUSCO ${fmtN(i.busco)}%` : "") +
+        (i.why ? `<br><b>Left out:</b> ${i.why}` : ""); })
+    .on("mouseleave", () => $("#tip").style.display = "none");
+  stDims = [W + 9 + 6.2 * Math.max(...root.leaves().map(d => d.data.l.length)) + 20, H];
+  stZoom = d3.zoom().scaleExtent([0.05, 4]).on("zoom", e => g.attr("transform", e.transform)); svg.call(stZoom); stFit();
+}
 document.querySelectorAll(".tab").forEach(t => t.onclick = () => {
   document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x === t));
   document.querySelectorAll(".panel").forEach(p => p.classList.toggle("on", p.id === t.dataset.p));
   if (t.dataset.p === "tree") drawTree();
+  if (t.dataset.p === "rules") drawSelTree();
   history.replaceState(null, "", "#" + t.dataset.p);
 });
 </script>
